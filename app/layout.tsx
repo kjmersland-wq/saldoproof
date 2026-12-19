@@ -26,6 +26,12 @@ export const metadata: Metadata = {
     siteName: "SaldoProof",
     type: "website",
   },
+  applicationName: "SaldoProof",
+  appleWebApp: {
+    capable: true,
+    title: "SaldoProof",
+    statusBarStyle: "default",
+  },
 };
 
 export const viewport: Viewport = {
