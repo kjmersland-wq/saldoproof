@@ -11,7 +11,7 @@ export function HeroIntro({ dict }: { dict: Dictionary }) {
         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />
         {h.eyebrow}
       </p>
-      <h1 className="mt-6 text-[38px] font-semibold leading-[1.05] tracking-[-0.035em] text-ink [hyphens:auto] sm:text-[50px] xl:text-[56px]">
+      <h1 className="mt-6 text-[38px] font-semibold leading-[1.05] tracking-[-0.035em] text-ink sm:text-[50px] xl:text-[56px]">
         {h.titleLine1}
         <br />
         <span className="text-ink-soft">{h.titleLine2}</span>

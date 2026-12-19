@@ -6,7 +6,7 @@ export const legalFr: LegalDictionary = {
     payments: "Les paiements, factures et la TVA sont gérés par Polar Software, Inc. en tant que revendeur officiel (merchant of record).",
     links: { imprint: "Mentions légales", privacy: "Politique de confidentialité", terms: "Conditions d’utilisation", cookies: "Cookies" },
   },
-  updated: "Dernière mise à jour : {date}",
+  updated: "Dernière mise à jour : {date}",
   addressLabel: "Adresse",
   docs: {
     imprint: {
@@ -17,7 +17,7 @@ export const legalFr: LegalDictionary = {
           h: "Éditeur du service",
           p: [
             "SaldoProof (saldoproof.com) est développé et exploité par {name}, personne physique exerçant comme développeur logiciel indépendant en Pologne.",
-            "E-mail : {email}",
+            "E-mail : {email}",
           ],
         },
         {
@@ -36,14 +36,14 @@ export const legalFr: LegalDictionary = {
     },
     privacy: {
       title: "Politique de confidentialité",
-      description: "Comment SaldoProof traite vos données — en bref : vos relevés ne sont jamais conservés.",
+      description: "Comment SaldoProof traite vos données — en bref : vos relevés ne sont jamais conservés.",
       sections: [
-        { h: "Responsable du traitement", p: ["Le responsable du traitement au sens du RGPD est {name}, Pologne. Questions et demandes : {email}."] },
+        { h: "Responsable du traitement", p: ["Le responsable du traitement au sens du RGPD est {name}, Pologne. Questions et demandes : {email}."] },
         {
           h: "Relevés bancaires importés",
           p: [
             "Les PDF importés sont traités uniquement dans la mémoire du serveur afin de produire le résultat de vérification, renvoyé directement à votre navigateur. Le fichier et les données extraites sont supprimés dès l’envoi de la réponse. Ils ne sont jamais écrits sur disque, ni stockés en base de données, ni journalisés, ni utilisés pour entraîner un modèle.",
-            "Base légale : exécution du service que vous demandez (art. 6, par. 1, point b du RGPD).",
+            "Base légale : exécution du service que vous demandez (art. 6, par. 1, point b du RGPD).",
           ],
         },
         {
@@ -74,7 +74,7 @@ export const legalFr: LegalDictionary = {
         {
           h: "Vos droits",
           p: [
-            "Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition. Écrivez à {email}. Vous pouvez également introduire une réclamation auprès d’une autorité de contrôle — en Pologne, le président de l’Office de protection des données personnelles (UODO) ; en France, la CNIL.",
+            "Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition. Écrivez à {email}. Vous pouvez également introduire une réclamation auprès d’une autorité de contrôle — en Pologne, le président de l’Office de protection des données personnelles (UODO) ; en France, la CNIL.",
           ],
         },
       ],
@@ -92,7 +92,7 @@ export const legalFr: LegalDictionary = {
         {
           h: "Votre responsabilité",
           p: [
-            "N’importez que des relevés que vous êtes autorisé à traiter. Contrôlez toujours le résultat avant de l’utiliser en comptabilité. Le statut « vérifié » signifie que les montants extraits s’équilibrent ; il ne garantit pas que le relevé lui-même est authentique ou complet.",
+            "N’importez que des relevés que vous êtes autorisé à traiter. Contrôlez toujours le résultat avant de l’utiliser en comptabilité. Le statut « vérifié » signifie que les montants extraits s’équilibrent ; il ne garantit pas que le relevé lui-même est authentique ou complet.",
           ],
         },
         {
@@ -105,7 +105,7 @@ export const legalFr: LegalDictionary = {
         {
           h: "Disponibilité et responsabilité",
           p: [
-            "Nous mettons tout en œuvre pour que SaldoProof soit exact et disponible, mais le service est fourni « en l’état ». Dans la mesure permise par la loi, la responsabilité est limitée à la faute intentionnelle et à la faute lourde. Les responsabilités impératives, notamment envers les consommateurs, demeurent.",
+            "Nous mettons tout en œuvre pour que SaldoProof soit exact et disponible, mais le service est fourni « en l’état ». Dans la mesure permise par la loi, la responsabilité est limitée à la faute intentionnelle et à la faute lourde. Les responsabilités impératives, notamment envers les consommateurs, demeurent.",
           ],
         },
         { h: "Droit applicable", p: ["Les présentes conditions sont régies par le droit polonais. Les règles impératives de protection des consommateurs de votre pays de résidence restent applicables."] },
@@ -118,7 +118,7 @@ export const legalFr: LegalDictionary = {
         {
           h: "Ce que nous utilisons",
           p: [
-            "SaldoProof ne dépose aucun cookie propre et n’utilise aucun outil d’analyse ou de publicité : c’est pourquoi aucun bandeau cookies ne s’affiche.",
+            "SaldoProof ne dépose aucun cookie propre et n’utilise aucun outil d’analyse ou de publicité : c’est pourquoi aucun bandeau cookies ne s’affiche.",
             "Si vous activez une licence, la clé est conservée dans le stockage local de votre navigateur. Elle est strictement nécessaire à la fonctionnalité demandée et ne quitte votre appareil que pour être vérifiée.",
           ],
         },

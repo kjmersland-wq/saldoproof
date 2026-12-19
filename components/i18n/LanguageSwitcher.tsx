@@ -54,3 +54,35 @@ export function LanguageSwitcher({ className = "", wrap = true }: { className?: 
     </nav>
   );
 }
+
+/** Compact native picker for small screens, where the full EN · NO · … row doesn't fit the top bar. */
+export function LanguageSelect({ className = "" }: { className?: string }) {
+  const { locale, dict } = useI18n();
+  const pathname = usePathname() ?? "/";
+  const router = useRouter();
+  return (
+    <label
+      className={`relative inline-flex h-9 items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 text-[12px] font-medium text-ink-soft focus-within:border-ink ${className}`}
+    >
+      <span className="sr-only">{dict.nav.language}</span>
+      <span className="num" aria-hidden="true">
+        {LOCALE_META[locale].label}
+      </span>
+      <svg className="h-3 w-3 text-muted" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+        <path d="M3 4.5 6 7.5 9 4.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      {/* The native picker sits invisibly on top, so phones show their own language list. */}
+      <select
+        value={locale}
+        onChange={(e) => router.push(hrefFor(e.target.value as Locale, pathname) + window.location.hash, { scroll: false })}
+        className="absolute inset-0 cursor-pointer appearance-none opacity-0"
+      >
+        {LOCALES.map((l) => (
+          <option key={l} value={l} lang={LOCALE_META[l].hreflang}>
+            {LOCALE_META[l].name} ({LOCALE_META[l].label})
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}

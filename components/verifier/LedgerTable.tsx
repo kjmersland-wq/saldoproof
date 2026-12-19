@@ -29,7 +29,36 @@ export function LedgerTable({ result, onUnlock }: { result: VerifyResult; onUnlo
         <RowStrip result={result} />
       </div>
 
-      <div className="overflow-x-auto">
+      {/* Phones: one card per transaction, so amount, balance and proof stay on screen. */}
+      <ul className="divide-y divide-line/70 md:hidden">
+        {rows.map((r) => (
+          <MobileRow key={r.index} r={r} ccy={ccy} locale={locale} labels={l} />
+        ))}
+        {flagged.length > 0 && (
+          <>
+            <li className="border-y border-crimson-line bg-crimson-soft/50 px-4 py-2 text-[11.5px] font-medium text-crimson">{l.outsidePreview}</li>
+            {flagged.map((r) => (
+              <MobileRow key={`f-${r.index}`} r={r} ccy={ccy} locale={locale} labels={l} />
+            ))}
+          </>
+        )}
+        {locked > 0 &&
+          Array.from({ length: Math.min(SKELETON_ROWS, locked) }).map((_, i) => (
+            <li key={`locked-${i}`} aria-hidden="true" className="px-4 py-3.5" style={{ opacity: 1 - i * 0.14 }}>
+              <div className="flex items-center justify-between">
+                <span className="num text-[11px] text-subtle">{String(rows.length + i + 1).padStart(2, "0")}</span>
+                <Lock className="h-3.5 w-3.5 text-subtle" />
+              </div>
+              <span className="mt-2 block h-2.5 w-3/4 rounded-sm bg-line" />
+              <div className="mt-2.5 flex justify-between">
+                <span className="h-2.5 w-16 rounded-sm bg-line" />
+                <span className="h-2.5 w-20 rounded-sm bg-line" />
+              </div>
+            </li>
+          ))}
+      </ul>
+
+      <div className="hidden overflow-x-auto md:block">
         <table className="w-full min-w-[860px] border-collapse text-[12.5px]">
           <thead>
             <tr className="border-b border-line bg-canvas/70 text-left text-[10.5px] font-semibold uppercase tracking-[0.08em] text-muted">
@@ -80,7 +109,7 @@ export function LedgerTable({ result, onUnlock }: { result: VerifyResult; onUnlo
       </div>
 
       {locked > 0 && (
-        <div className="relative -mt-24 bg-gradient-to-b from-transparent via-surface/95 to-surface px-5 pb-6 pt-16 text-center">
+        <div className="relative -mt-28 bg-gradient-to-b md:-mt-24 from-transparent via-surface/95 to-surface px-5 pb-6 pt-16 text-center">
           <div className="mx-auto max-w-md">
             <p className="text-[14px] font-semibold text-ink">{plural(locale, locked, l.moreRows)}</p>
             <p className="mt-1 text-[12.5px] text-muted">{t(l.moreRowsBody, { total: result.summary.transaction_count })}</p>
@@ -119,21 +148,64 @@ function Row({ r, ccy, locale, labels }: { r: LedgerRow; ccy: string | null; loc
       <td className="num whitespace-nowrap px-3 py-2.5 text-right text-ink">{r.credit ? money(r.credit, ccy) : ""}</td>
       <td className={`num whitespace-nowrap px-3 py-2.5 text-right font-medium ${bad ? "text-crimson" : "text-ink"}`}>{money(r.balance, ccy)}</td>
       <td className="py-2.5 pl-2 pr-5 text-center">
-        {r.row_verified === null ? (
-          <span className="text-[11px] text-subtle" title={labels.noBalance}>
-            —
-          </span>
-        ) : r.row_verified ? (
-          <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-proof-soft text-proof" title={labels.rowVerified}>
-            <Check className="h-3 w-3" strokeWidth={3} />
-          </span>
-        ) : (
-          <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-crimson text-white" title={labels.rowMismatch}>
-            <X className="h-3 w-3" strokeWidth={3} />
-          </span>
-        )}
+        <ProofMark r={r} labels={labels} />
       </td>
     </tr>
+  );
+}
+
+function ProofMark({ r, labels }: { r: LedgerRow; labels: Labels }) {
+  if (r.row_verified === null)
+    return (
+      <span className="text-[11px] text-subtle" title={labels.noBalance}>
+        —
+      </span>
+    );
+  return r.row_verified ? (
+    <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-proof-soft text-proof" title={labels.rowVerified}>
+      <Check className="h-3 w-3" strokeWidth={3} />
+    </span>
+  ) : (
+    <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-crimson text-white" title={labels.rowMismatch}>
+      <X className="h-3 w-3" strokeWidth={3} />
+    </span>
+  );
+}
+
+function MobileRow({ r, ccy, locale, labels }: { r: LedgerRow; ccy: string | null; locale: Locale; labels: Labels }) {
+  const bad = r.row_verified === false;
+  const isDebit = Boolean(r.debit);
+  const value = r.debit ?? r.credit;
+  return (
+    <li className={`px-4 py-3.5 ${bad ? "bg-crimson-soft/80" : ""}`}>
+      <div className="flex items-center justify-between gap-3">
+        <span className="num text-[11.5px] text-muted">
+          <span className="text-subtle">{String(r.index).padStart(2, "0")}</span>
+          <span className="mx-1.5 text-line-strong">·</span>
+          {euDate(r.date, locale)}
+        </span>
+        <ProofMark r={r} labels={labels} />
+      </div>
+      <p className="mt-1.5 text-[13.5px] leading-snug text-ink">{r.description}</p>
+      {r.reference && <p className="num mt-0.5 truncate text-[11px] text-subtle">{r.reference}</p>}
+      {bad && (
+        <p className="num mt-1.5 text-[11.5px] text-crimson">
+          {t(labels.expected, { value: money(r.expected_balance, ccy), diff: money(r.row_diff, ccy, { signed: true }) })}
+        </p>
+      )}
+      <div className="mt-2.5 flex items-end justify-between gap-4">
+        <div className="min-w-0">
+          <span className="block text-[10px] font-semibold uppercase tracking-[0.08em] text-subtle">
+            {isDebit ? labels.cols.debit : labels.cols.credit}
+          </span>
+          <span className="num text-[13.5px] text-ink">{value ? `${isDebit ? "−" : "+"}${money(value, ccy)}` : "—"}</span>
+        </div>
+        <div className="min-w-0 text-right">
+          <span className="block text-[10px] font-semibold uppercase tracking-[0.08em] text-subtle">{labels.cols.balance}</span>
+          <span className={`num text-[13.5px] font-medium ${bad ? "text-crimson" : "text-ink"}`}>{money(r.balance, ccy)}</span>
+        </div>
+      </div>
+    </li>
   );
 }
 

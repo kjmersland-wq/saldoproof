@@ -1,5 +1,5 @@
 import { Lock } from "lucide-react";
-import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
+import { LanguageSelect, LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import type { Dictionary } from "@/dictionaries/en";
 import { type Locale, localePath } from "@/lib/i18n";
 import { Logo } from "./Logo";
@@ -29,6 +29,7 @@ export function TopBar({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             </a>
           </nav>
           <LanguageSwitcher wrap={false} className="ml-2 hidden lg:flex" />
+          <LanguageSelect className="ml-1 lg:hidden" />
           <a
             href={`${home}#verify`}
             className="ml-3 hidden whitespace-nowrap rounded-lg bg-navy px-3.5 py-2 text-[13px] font-semibold text-white shadow-sm transition-colors hover:bg-navy-hover xl:inline-flex"
