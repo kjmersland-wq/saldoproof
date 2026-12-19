@@ -59,6 +59,12 @@ export const legalPl: LegalDictionary = {
           ],
         },
         {
+          h: "Formularz kontaktowy",
+          p: [
+            "Wiadomości z formularza kontaktowego są dostarczane do naszej skrzynki przez usługę formularzy Web3Forms (web3forms.com). Imię, adres e-mail i treść wiadomości wykorzystujemy wyłącznie, aby Ci odpowiedzieć, na podstawie naszego prawnie uzasadnionego interesu w udzielaniu odpowiedzi na zapytania, i usuwamy je po zakończeniu sprawy.",
+          ],
+        },
+        {
           h: "Hosting i logi serwera",
           p: [
             "Serwis działa na infrastrukturze Vercel Inc. Podczas wizyty krótko przetwarzane są dane techniczne, takie jak adres IP, czas i adres żądanej strony, aby udostępnić serwis i chronić go przed nadużyciami (prawnie uzasadniony interes, art. 6 ust. 1 lit. f RODO). Treść żądań — w tym przesyłane pliki — nie jest logowana. Przekazywanie danych do USA odbywa się na podstawie standardowych klauzul umownych UE.",

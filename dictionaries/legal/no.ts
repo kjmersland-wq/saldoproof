@@ -59,6 +59,12 @@ export const legalNo: LegalDictionary = {
           ],
         },
         {
+          h: "Kontaktskjema",
+          p: [
+            "Meldinger fra kontaktskjemaet leveres til vår e-postkasse av skjematjenesten Web3Forms (web3forms.com). Vi bruker navn, e-postadresse og melding bare til å svare deg, med grunnlag i vår berettigede interesse i å besvare henvendelser, og sletter dem når saken er avsluttet.",
+          ],
+        },
+        {
           h: "Drift og serverlogger",
           p: [
             "Nettstedet driftes hos Vercel Inc. Når du besøker siden, behandles tekniske data som IP-adresse, tidspunkt og forespurt adresse kortvarig for å levere nettstedet og beskytte det mot misbruk (berettiget interesse, GDPR art. 6 nr. 1 bokstav f). Innholdet i forespørsler — også opplastede filer — logges ikke. Overføring til USA skjer på grunnlag av EUs standard personvernbestemmelser (SCC).",

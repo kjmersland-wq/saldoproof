@@ -14,13 +14,14 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // English lives at the root: "/" and "/legal/*" are served by the [locale]=en routes.
+  // English lives at the root: "/" and "/legal/*" and "/contact" are served by the [locale]=en routes.
   // In production Vercel routes /api/* to the Python functions; in `next dev` we proxy
   // them to `python scripts/dev_api.py`.
   async rewrites() {
     const locale = [
       { source: "/", destination: "/en" },
       { source: "/legal/:doc(imprint|privacy|terms|cookies)", destination: "/en/legal/:doc" },
+      { source: "/contact", destination: "/en/contact" },
     ];
     if (process.env.NODE_ENV !== "development") return { beforeFiles: locale };
     return {

@@ -33,6 +33,9 @@ export function Footer({ locale }: { locale: Locale }) {
           </div>
           <div className="flex flex-col gap-3 md:items-end">
             <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2">
+              <a href={`${base}/contact`} className="font-medium text-ink-soft transition-colors hover:text-ink">
+                {dict.contact.navLabel}
+              </a>
               {LEGAL_DOCS.map((doc) => (
                 <a key={doc} href={`${base}/legal/${doc}`} className="transition-colors hover:text-ink">
                   {legal.footer.links[doc]}

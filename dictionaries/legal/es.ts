@@ -59,6 +59,12 @@ export const legalEs: LegalDictionary = {
           ],
         },
         {
+          h: "Formulario de contacto",
+          p: [
+            "Los mensajes enviados con el formulario de contacto llegan a nuestro buzón a través del servicio de formularios Web3Forms (web3forms.com). Usamos tu nombre, tu correo electrónico y tu mensaje solo para responderte, sobre la base de nuestro interés legítimo en atender consultas, y los eliminamos cuando el asunto queda cerrado.",
+          ],
+        },
+        {
           h: "Alojamiento y registros del servidor",
           p: [
             "El sitio web está alojado en Vercel Inc. Durante tu visita se tratan brevemente datos técnicos como la dirección IP, la hora y la URL solicitada para mostrar el sitio y protegerlo frente a abusos (interés legítimo, art. 6.1.f RGPD). El contenido de las solicitudes, incluidos los archivos subidos, no se registra. Las transferencias a EE. UU. se basan en las cláusulas contractuales tipo de la UE.",

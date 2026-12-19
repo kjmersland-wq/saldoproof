@@ -59,6 +59,12 @@ export const legalSv: LegalDictionary = {
           ],
         },
         {
+          h: "Kontaktformulär",
+          p: [
+            "Meddelanden från kontaktformuläret levereras till vår e-postlåda av formulärtjänsten Web3Forms (web3forms.com). Vi använder ditt namn, din e-postadress och ditt meddelande endast för att svara dig, med stöd av vårt berättigade intresse av att besvara förfrågningar, och raderar dem när ärendet är avslutat.",
+          ],
+        },
+        {
           h: "Drift och serverloggar",
           p: [
             "Webbplatsen drivs hos Vercel Inc. När du besöker den behandlas tekniska uppgifter som IP-adress, tidpunkt och begärd adress kortvarigt för att leverera webbplatsen och skydda den mot missbruk (berättigat intresse, art. 6.1 f GDPR). Innehållet i förfrågningar – även uppladdade filer – loggas inte. Överföring till USA sker med stöd av EU:s standardavtalsklausuler.",

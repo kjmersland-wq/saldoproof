@@ -4,7 +4,7 @@ import { Footer } from "@/components/site/Footer";
 import { TopBar } from "@/components/site/TopBar";
 import { getDictionary } from "@/dictionaries";
 import { getLegal } from "@/dictionaries/legal";
-import { isLocale, type Locale, LOCALE_META, t } from "@/lib/i18n";
+import { isLocale, type Locale, LOCALE_META, localePath, t } from "@/lib/i18n";
 import { type LegalDoc, OPERATOR } from "@/lib/legal";
 import { alternates, pageUrl, socialImage } from "@/lib/seo";
 
@@ -81,6 +81,19 @@ export async function LegalPage({ params, doc }: { params: LocaleParams; doc: Le
                 </div>
               </section>
             ))}
+            {doc === "imprint" && (
+              <section>
+                <h2 className="text-[16px] font-semibold text-ink">{dict.contact.title}</h2>
+                <p className="mt-2.5 text-[14.5px] text-ink-soft">
+                  <a
+                    href={`${localePath(locale) === "/" ? "" : localePath(locale)}/contact`}
+                    className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+                  >
+                    {`saldoproof.com${localePath(locale) === "/" ? "" : localePath(locale)}/contact`}
+                  </a>
+                </p>
+              </section>
+            )}
             {doc === "imprint" && OPERATOR.address && (
               <section>
                 <h2 className="text-[16px] font-semibold text-ink">{legal.addressLabel}</h2>

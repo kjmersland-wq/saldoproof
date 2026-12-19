@@ -35,3 +35,10 @@ export interface LegalDictionary {
   addressLabel: string;
   docs: Record<LegalDoc, { title: string; description: string; sections: LegalSection[] }>;
 }
+
+/**
+ * Web3Forms access key for the contact form. It is a public key (it only lets a form
+ * send mail to the inbox registered with Web3Forms), so it may live in client code.
+ */
+export const WEB3FORMS_ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "d4be6d50-7283-424d-922f-ab4e770b2479";
+export const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";

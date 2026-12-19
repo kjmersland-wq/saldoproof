@@ -59,6 +59,12 @@ export const legalDa: LegalDictionary = {
           ],
         },
         {
+          h: "Kontaktformular",
+          p: [
+            "Beskeder fra kontaktformularen leveres til vores postkasse af formulartjenesten Web3Forms (web3forms.com). Vi bruger dit navn, din e-mailadresse og din besked udelukkende til at svare dig, på grundlag af vores legitime interesse i at besvare henvendelser, og sletter dem, når sagen er afsluttet.",
+          ],
+        },
+        {
           h: "Hosting og serverlogs",
           p: [
             "Hjemmesiden drives hos Vercel Inc. Når du besøger den, behandles tekniske data som IP-adresse, tidspunkt og den ønskede adresse kortvarigt for at levere siden og beskytte den mod misbrug (legitim interesse, GDPR art. 6, stk. 1, litra f). Indholdet af forespørgsler – herunder uploadede filer – logges ikke. Overførsel til USA sker på grundlag af EU’s standardkontraktbestemmelser.",

@@ -4,7 +4,7 @@ import { LEGAL_DOCS, OPERATOR } from "@/lib/legal";
 import { pageUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const suffixes = ["", ...LEGAL_DOCS.map((d) => `/legal/${d}`)];
+  const suffixes = ["", "/contact", ...LEGAL_DOCS.map((d) => `/legal/${d}`)];
   return suffixes.flatMap((suffix) =>
     LOCALES.map((locale) => ({
       url: pageUrl(locale, suffix),

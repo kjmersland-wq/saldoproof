@@ -59,6 +59,12 @@ export const legalDe: LegalDictionary = {
           ],
         },
         {
+          h: "Kontaktformular",
+          p: [
+            "Nachrichten aus dem Kontaktformular werden über den Formulardienst Web3Forms (web3forms.com) an unser Postfach zugestellt. Name, E-Mail-Adresse und Nachricht verwenden wir ausschließlich zur Beantwortung, auf Grundlage unseres berechtigten Interesses an der Bearbeitung von Anfragen (Art. 6 Abs. 1 lit. f DSGVO), und löschen sie nach Abschluss der Anfrage.",
+          ],
+        },
+        {
           h: "Hosting und Server-Logs",
           p: [
             "Die Website wird bei Vercel Inc. gehostet. Beim Aufruf werden technische Daten wie IP-Adresse, Zeitpunkt und angeforderte URL kurzzeitig verarbeitet, um die Website auszuliefern und vor Missbrauch zu schützen (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). Anfrageinhalte – einschließlich hochgeladener Dateien – werden nicht protokolliert. Übermittlungen in die USA erfolgen auf Grundlage der EU-Standardvertragsklauseln.",

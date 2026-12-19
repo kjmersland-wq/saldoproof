@@ -59,6 +59,12 @@ export const legalNl: LegalDictionary = {
           ],
         },
         {
+          h: "Contactformulier",
+          p: [
+            "Berichten via het contactformulier worden door de formulierdienst Web3Forms (web3forms.com) in onze mailbox afgeleverd. We gebruiken je naam, e-mailadres en bericht alleen om je te antwoorden, op basis van ons gerechtvaardigd belang bij het beantwoorden van vragen, en verwijderen ze zodra de vraag is afgehandeld.",
+          ],
+        },
+        {
           h: "Hosting en serverlogs",
           p: [
             "De website draait bij Vercel Inc. Bij een bezoek worden technische gegevens zoals IP-adres, tijdstip en opgevraagde URL kort verwerkt om de site te tonen en tegen misbruik te beschermen (gerechtvaardigd belang, art. 6 lid 1 sub f AVG). De inhoud van verzoeken — ook geüploade bestanden — wordt niet gelogd. Doorgifte naar de VS gebeurt op basis van de EU-modelcontractbepalingen.",

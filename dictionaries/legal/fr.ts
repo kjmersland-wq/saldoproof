@@ -59,6 +59,12 @@ export const legalFr: LegalDictionary = {
           ],
         },
         {
+          h: "Formulaire de contact",
+          p: [
+            "Les messages envoyés via le formulaire de contact sont acheminés vers notre boîte e-mail par le service de formulaires Web3Forms (web3forms.com). Nous utilisons votre nom, votre adresse e-mail et votre message uniquement pour vous répondre, sur la base de notre intérêt légitime à traiter les demandes, et les supprimons une fois la demande close.",
+          ],
+        },
+        {
           h: "Hébergement et journaux serveur",
           p: [
             "Le site est hébergé par Vercel Inc. Lors de votre visite, des données techniques telles que l’adresse IP, l’heure et l’URL demandée sont traitées brièvement pour afficher le site et le protéger contre les abus (intérêt légitime, art. 6, par. 1, point f du RGPD). Le contenu des requêtes — y compris les fichiers importés — n’est pas journalisé. Les transferts vers les États-Unis reposent sur les clauses contractuelles types de l’UE.",

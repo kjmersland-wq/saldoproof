@@ -62,6 +62,12 @@ export const legalEn: LegalDictionary = {
           ],
         },
         {
+          h: "Contact form",
+          p: [
+            "Messages sent through the contact form are delivered to our mailbox by the form service Web3Forms (web3forms.com). We use your name, email address and message only to reply to you, on the basis of our legitimate interest in answering enquiries, and delete them once the matter is closed.",
+          ],
+        },
+        {
           h: "Hosting and server logs",
           p: [
             "The website runs on Vercel Inc. When you visit, technical data such as IP address, time and requested URL is processed briefly to deliver the site and protect it from abuse (legitimate interest, Art. 6(1)(f) GDPR). Request contents — including uploaded files — are not logged. Transfers to the USA rely on the EU Standard Contractual Clauses.",
