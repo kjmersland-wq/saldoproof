@@ -257,6 +257,21 @@ export const en = {
     privacy: "PDFs are processed in memory and never stored",
     language: "Language",
   },
+  share: {
+    title: "Share SaldoProof",
+    text: "SaldoProof turns bank statement PDFs into CSV and Excel, with a balance proof to the cent.",
+    copy: "Copy link",
+    copied: "Link copied",
+    email: "Email",
+    more: "More",
+    on: "Share on {network}",
+  },
+  og: {
+    badge: "Mathematically verified",
+    tagline: "Opening + transactions = closing. To the cent.",
+    alt: "SaldoProof — bank statement PDFs to CSV and Excel, mathematically verified",
+    zero: "Zero retention · processed in memory",
+  },
   notFound: {
     title: "Page not found",
     body: "The page you're looking for doesn't exist.",

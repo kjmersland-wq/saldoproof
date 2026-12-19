@@ -104,6 +104,10 @@ English lives at `/`; `/no /sv /da /pl /de /fr /es /nl` are served by `app/[loca
 * Legal pages and footer: `dictionaries/legal/<locale>.ts`, operator details in `lib/legal.ts`.
 * Locale metadata (switcher label, hreflang, default sample currency, date style): `lib/i18n.ts`.
 
+Social cards: `/og/<locale>.png` (1200×630, rendered at build time by `app/og/[file]/route.tsx`
+from `lib/og.tsx`) are set as `og:image` and `twitter:image` on every page. The footer has
+share buttons for Facebook, LinkedIn, X, WhatsApp, Telegram, email and copy link.
+
 The language switcher navigates client-side, so a verified statement stays on screen
 (it lives only in memory, never in storage).
 

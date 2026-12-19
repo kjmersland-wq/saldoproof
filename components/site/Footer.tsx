@@ -1,4 +1,5 @@
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
+import { ShareBar } from "@/components/share/ShareBar";
 import { getDictionary } from "@/dictionaries";
 import { getLegal } from "@/dictionaries/legal";
 import { type Locale, localePath, t } from "@/lib/i18n";
@@ -28,6 +29,7 @@ export function Footer({ locale }: { locale: Locale }) {
                 {OPERATOR.email}
               </a>
             </p>
+            <ShareBar className="pt-3" />
           </div>
           <div className="flex flex-col gap-3 md:items-end">
             <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2">

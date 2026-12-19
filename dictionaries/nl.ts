@@ -254,6 +254,21 @@ export const nl: Dictionary = {
     privacy: "Pdf’s worden in het geheugen verwerkt en nooit opgeslagen",
     language: "Taal",
   },
+  share: {
+    title: "Deel SaldoProof",
+    text: "SaldoProof zet bankafschriften in pdf om naar CSV en Excel, met een saldobewijs tot op de cent.",
+    copy: "Link kopiëren",
+    copied: "Link gekopieerd",
+    email: "E-mail",
+    more: "Meer",
+    on: "Delen op {network}",
+  },
+  og: {
+    badge: "Wiskundig geverifieerd",
+    tagline: "Beginsaldo + transacties = eindsaldo. Tot op de cent.",
+    alt: "SaldoProof – bankafschriften van pdf naar CSV en Excel, wiskundig geverifieerd",
+    zero: "Geen opslag · alleen verwerkt in het geheugen",
+  },
   notFound: {
     title: "Pagina niet gevonden",
     body: "De pagina die je zoekt bestaat niet.",

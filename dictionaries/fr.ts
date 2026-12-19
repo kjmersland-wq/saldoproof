@@ -254,6 +254,21 @@ export const fr: Dictionary = {
     privacy: "Les PDF sont traités en mémoire et jamais conservés",
     language: "Langue",
   },
+  share: {
+    title: "Partager SaldoProof",
+    text: "SaldoProof convertit vos relevés bancaires PDF en CSV et Excel, avec une preuve de solde au centime près.",
+    copy: "Copier le lien",
+    copied: "Lien copié",
+    email: "E-mail",
+    more: "Plus",
+    on: "Partager sur {network}",
+  },
+  og: {
+    badge: "Vérifié mathématiquement",
+    tagline: "Solde initial + opérations = solde final. Au centime près.",
+    alt: "SaldoProof – relevés bancaires PDF vers CSV et Excel, vérifiés mathématiquement",
+    zero: "Aucune conservation · traitement en mémoire uniquement",
+  },
   notFound: {
     title: "Page introuvable",
     body: "La page que vous cherchez n’existe pas.",

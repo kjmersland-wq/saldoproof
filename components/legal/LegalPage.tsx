@@ -4,22 +4,29 @@ import { Footer } from "@/components/site/Footer";
 import { TopBar } from "@/components/site/TopBar";
 import { getDictionary } from "@/dictionaries";
 import { getLegal } from "@/dictionaries/legal";
-import { isLocale, type Locale, LOCALES, t } from "@/lib/i18n";
-import { isLegalDoc, LEGAL_DOCS, OPERATOR } from "@/lib/legal";
-import { alternates } from "@/lib/seo";
+import { isLocale, type Locale, LOCALE_META, t } from "@/lib/i18n";
+import { type LegalDoc, OPERATOR } from "@/lib/legal";
+import { alternates, pageUrl, socialImage } from "@/lib/seo";
 
-export function generateStaticParams() {
-  return LOCALES.flatMap((locale) => LEGAL_DOCS.map((doc) => ({ locale, doc })));
-}
+type LocaleParams = Promise<{ locale: string }>;
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/legal/[doc]">): Promise<Metadata> {
-  const { locale, doc } = await params;
-  if (!isLocale(locale) || !isLegalDoc(doc)) return {};
+export async function legalMetadata(params: LocaleParams, doc: LegalDoc): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
   const page = getLegal(locale).docs[doc];
   return {
     title: `${page.title} — SaldoProof`,
     description: page.description,
     alternates: alternates(locale, `/legal/${doc}`),
+    openGraph: {
+      title: `${page.title} — SaldoProof`,
+      description: page.description,
+      url: pageUrl(locale, `/legal/${doc}`),
+      siteName: "SaldoProof",
+      type: "website",
+      locale: LOCALE_META[locale].og,
+      images: [socialImage(locale, getDictionary(locale).og.alt)],
+    },
   };
 }
 
@@ -48,13 +55,10 @@ function Paragraph({ text }: { text: string }) {
   );
 }
 
-// Legal pages are fully prerendered for every locale × document; navigation into them
-// may block on the (static) payload, which keeps unknown documents a real HTTP 404.
-export const instant = false;
-
-export default async function LegalPage({ params }: PageProps<"/[locale]/legal/[doc]">) {
-  const { locale, doc } = await params;
-  if (!isLocale(locale) || !isLegalDoc(doc)) notFound();
+/** One legal document in one locale. Each document has its own static route, so unknown ones are a plain 404. */
+export async function LegalPage({ params, doc }: { params: LocaleParams; doc: LegalDoc }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
   const legal = getLegal(locale);
   const page = legal.docs[doc];

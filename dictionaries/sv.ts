@@ -254,6 +254,21 @@ export const sv: Dictionary = {
     privacy: "PDF-filer bearbetas i minnet och sparas aldrig",
     language: "Språk",
   },
+  share: {
+    title: "Dela SaldoProof",
+    text: "SaldoProof gör kontoutdrag i PDF till CSV och Excel – med saldobevis på öret.",
+    copy: "Kopiera länk",
+    copied: "Länken är kopierad",
+    email: "E-post",
+    more: "Mer",
+    on: "Dela på {network}",
+  },
+  og: {
+    badge: "Matematiskt verifierat",
+    tagline: "Ingående saldo + transaktioner = utgående saldo. På öret.",
+    alt: "SaldoProof – kontoutdrag från PDF till CSV och Excel, matematiskt verifierade",
+    zero: "Ingen lagring · behandlas endast i minnet",
+  },
   notFound: {
     title: "Sidan hittades inte",
     body: "Sidan du letar efter finns inte.",

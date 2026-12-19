@@ -263,6 +263,21 @@ export const pl: Dictionary = {
     privacy: "Pliki PDF są przetwarzane wyłącznie w pamięci RAM i nigdy nie są zapisywane",
     language: "Język",
   },
+  share: {
+    title: "Udostępnij SaldoProof",
+    text: "SaldoProof zamienia wyciągi bankowe w PDF na CSV i Excel – z dowodem salda co do grosza.",
+    copy: "Kopiuj link",
+    copied: "Link skopiowany",
+    email: "E-mail",
+    more: "Więcej",
+    on: "Udostępnij na {network}",
+  },
+  og: {
+    badge: "Zweryfikowano matematycznie",
+    tagline: "Saldo początkowe + transakcje = saldo końcowe. Co do grosza.",
+    alt: "SaldoProof – wyciągi bankowe z PDF do CSV i Excela, zweryfikowane matematycznie",
+    zero: "Bez przechowywania · przetwarzanie wyłącznie w pamięci",
+  },
   notFound: {
     title: "Nie znaleziono strony",
     body: "Strona, której szukasz, nie istnieje.",

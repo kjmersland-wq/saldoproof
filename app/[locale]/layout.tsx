@@ -3,7 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import { I18nProvider } from "@/components/i18n/I18nProvider";
 import { getDictionary } from "@/dictionaries";
 import { DEFAULT_LOCALE, isLocale, LOCALE_META, LOCALES, type Locale, SITE_URL } from "@/lib/i18n";
-import { alternates, pageUrl } from "@/lib/seo";
+import { alternates, pageUrl, socialImage } from "@/lib/seo";
 import "../globals.css";
 
 const inter = Inter({
@@ -28,7 +28,8 @@ function resolve(value: string): Locale {
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const locale = resolve((await params).locale);
-  const { meta } = getDictionary(locale);
+  const { meta, og } = getDictionary(locale);
+  const image = socialImage(locale, og.alt);
   return {
     metadataBase: new URL(SITE_URL),
     title: meta.title,
@@ -42,6 +43,13 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
       type: "website",
       locale: LOCALE_META[locale].og,
       alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => LOCALE_META[l].og),
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: meta.title,
+      description: meta.description,
+      images: [image],
     },
     applicationName: "SaldoProof",
     appleWebApp: { capable: true, title: "SaldoProof", statusBarStyle: "default" },

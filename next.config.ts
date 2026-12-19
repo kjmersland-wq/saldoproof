@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     const locale = [
       { source: "/", destination: "/en" },
-      { source: "/legal/:doc", destination: "/en/legal/:doc" },
+      { source: "/legal/:doc(imprint|privacy|terms|cookies)", destination: "/en/legal/:doc" },
     ];
     if (process.env.NODE_ENV !== "development") return { beforeFiles: locale };
     return {

@@ -254,6 +254,21 @@ export const es: Dictionary = {
     privacy: "Los PDF se procesan en memoria y nunca se guardan",
     language: "Idioma",
   },
+  share: {
+    title: "Compartir SaldoProof",
+    text: "SaldoProof convierte extractos bancarios en PDF a CSV y Excel, con prueba de saldo al céntimo.",
+    copy: "Copiar enlace",
+    copied: "Enlace copiado",
+    email: "Correo",
+    more: "Más",
+    on: "Compartir en {network}",
+  },
+  og: {
+    badge: "Verificado matemáticamente",
+    tagline: "Saldo inicial + movimientos = saldo final. Al céntimo.",
+    alt: "SaldoProof – extractos bancarios en PDF a CSV y Excel, verificados matemáticamente",
+    zero: "Sin almacenamiento · procesado solo en memoria",
+  },
   notFound: {
     title: "Página no encontrada",
     body: "La página que buscas no existe.",

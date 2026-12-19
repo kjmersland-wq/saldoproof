@@ -14,3 +14,8 @@ export function alternates(locale: Locale, suffix = ""): Metadata["alternates"] 
   languages["x-default"] = suffix ? `${SITE_URL}${suffix}` : SITE_URL;
   return { canonical: pageUrl(locale, suffix), languages };
 }
+
+/** Social card for a locale (1200×630 PNG, see app/og/[file]/route.tsx). */
+export function socialImage(locale: Locale, alt: string) {
+  return { url: `${SITE_URL}/og/${locale}.png`, width: 1200, height: 630, type: "image/png", alt };
+}

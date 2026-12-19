@@ -254,6 +254,21 @@ export const da: Dictionary = {
     privacy: "PDF-filer behandles i hukommelsen og gemmes aldrig",
     language: "Sprog",
   },
+  share: {
+    title: "Del SaldoProof",
+    text: "SaldoProof gør kontoudtog i PDF til CSV og Excel – med saldobevis på øren.",
+    copy: "Kopiér link",
+    copied: "Linket er kopieret",
+    email: "E-mail",
+    more: "Mere",
+    on: "Del på {network}",
+  },
+  og: {
+    badge: "Matematisk verificeret",
+    tagline: "Primosaldo + posteringer = ultimosaldo. På øren.",
+    alt: "SaldoProof – kontoudtog fra PDF til CSV og Excel, matematisk verificeret",
+    zero: "Ingen lagring · behandles kun i hukommelsen",
+  },
   notFound: {
     title: "Siden blev ikke fundet",
     body: "Den side, du leder efter, findes ikke.",

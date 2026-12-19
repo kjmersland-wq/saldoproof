@@ -254,6 +254,21 @@ export const de: Dictionary = {
     privacy: "PDFs werden im Arbeitsspeicher verarbeitet und nie gespeichert",
     language: "Sprache",
   },
+  share: {
+    title: "SaldoProof teilen",
+    text: "SaldoProof wandelt Kontoauszüge im PDF-Format in CSV und Excel um – mit Saldennachweis auf den Cent.",
+    copy: "Link kopieren",
+    copied: "Link kopiert",
+    email: "E-Mail",
+    more: "Mehr",
+    on: "Auf {network} teilen",
+  },
+  og: {
+    badge: "Mathematisch geprüft",
+    tagline: "Anfangssaldo + Umsätze = Endsaldo. Auf den Cent.",
+    alt: "SaldoProof – Kontoauszüge von PDF zu CSV und Excel, mathematisch geprüft",
+    zero: "Keine Speicherung · Verarbeitung nur im Arbeitsspeicher",
+  },
   notFound: {
     title: "Seite nicht gefunden",
     body: "Die gesuchte Seite existiert nicht.",
