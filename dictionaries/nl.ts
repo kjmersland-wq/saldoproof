@@ -3,7 +3,7 @@ import type { Dictionary } from "./en";
 /** Nederlands */
 export const nl: Dictionary = {
   meta: {
-    title: "SaldoProof — Bankafschriften van PDF naar CSV en Excel, tot op de cent geverifieerd",
+    title: "Bankafschrift van pdf naar Excel en CSV, geverifieerd | SaldoProof",
     description:
       "Zet bankafschriften in PDF om naar CSV en Excel met een wiskundig saldobewijs: beginsaldo + mutaties = eindsaldo, tot op de cent. Verwerking uitsluitend in het geheugen, niets wordt opgeslagen.",
   },

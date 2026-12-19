@@ -3,7 +3,7 @@ import type { Dictionary } from "./en";
 /** Deutsch */
 export const de: Dictionary = {
   meta: {
-    title: "SaldoProof — Kontoauszüge von PDF zu CSV und Excel, auf den Cent mathematisch geprüft",
+    title: "Kontoauszug von PDF in Excel & CSV umwandeln – geprüft | SaldoProof",
     description:
       "Wandeln Sie Kontoauszüge im PDF-Format in CSV und Excel um – mit mathematischem Saldonachweis: Anfangssaldo + Umsätze = Endsaldo, auf den Cent genau. DSGVO-konforme In-Memory-Verarbeitung, keine Speicherung.",
   },

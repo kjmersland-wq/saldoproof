@@ -1,5 +1,6 @@
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { ShareBar } from "@/components/share/ShareBar";
+import { getGuides } from "@/content/guides";
 import { getDictionary } from "@/dictionaries";
 import { getLegal } from "@/dictionaries/legal";
 import { type Locale, localePath, t } from "@/lib/i18n";
@@ -10,6 +11,7 @@ export function Footer({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const legal = getLegal(locale);
   const base = localePath(locale) === "/" ? "" : localePath(locale);
+  const { ui } = getGuides(locale);
 
   return (
     <footer className="border-t border-line bg-surface">
@@ -33,6 +35,9 @@ export function Footer({ locale }: { locale: Locale }) {
           </div>
           <div className="flex flex-col gap-3 md:items-end">
             <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2">
+              <a href={`${base}/${ui.hub.slug}`} className="font-medium text-ink-soft transition-colors hover:text-ink">
+                {ui.hub.name}
+              </a>
               <a href={`${base}/contact`} className="font-medium text-ink-soft transition-colors hover:text-ink">
                 {dict.contact.navLabel}
               </a>

@@ -1,19 +1,46 @@
 import type { MetadataRoute } from "next";
+import { allGuidePaths, counterparts } from "@/content/guides";
 import { LOCALE_META, LOCALES } from "@/lib/i18n";
 import { LEGAL_DOCS, OPERATOR } from "@/lib/legal";
 import { pageUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const suffixes = ["", "/contact", ...LEGAL_DOCS.map((d) => `/legal/${d}`)];
-  return suffixes.flatMap((suffix) =>
+  const everyLocale = (suffix: string) => ({
+    ...Object.fromEntries(LOCALES.map((l) => [LOCALE_META[l].hreflang, pageUrl(l, suffix)])),
+    "x-default": pageUrl("en", suffix),
+  });
+
+  const home = LOCALES.map((locale) => ({
+    url: pageUrl(locale),
+    lastModified: OPERATOR.lastUpdated,
+    changeFrequency: "weekly" as const,
+    priority: 1,
+    alternates: { languages: everyLocale("") },
+  }));
+
+  const guides = allGuidePaths().map(({ locale, slug, key }) => {
+    const slugs = counterparts(key);
+    const languages: Record<string, string> = {};
+    for (const l of LOCALES) if (slugs[l]) languages[LOCALE_META[l].hreflang] = pageUrl(l, `/${slugs[l]}`);
+    if (slugs.en) languages["x-default"] = pageUrl("en", `/${slugs.en}`);
+    return {
+      url: pageUrl(locale, `/${slug}`),
+      lastModified: OPERATOR.lastUpdated,
+      changeFrequency: "monthly" as const,
+      priority: key === "hub" ? 0.7 : 0.8,
+      alternates: { languages },
+    };
+  });
+
+  const secondary = ["/contact", ...LEGAL_DOCS.map((d) => `/legal/${d}`)].flatMap((suffix) =>
     LOCALES.map((locale) => ({
       url: pageUrl(locale, suffix),
       lastModified: OPERATOR.lastUpdated,
-      changeFrequency: suffix ? ("yearly" as const) : ("monthly" as const),
-      priority: suffix ? 0.3 : 1,
-      alternates: {
-        languages: Object.fromEntries(LOCALES.map((l) => [LOCALE_META[l].hreflang, pageUrl(l, suffix)])),
-      },
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
+      alternates: { languages: everyLocale(suffix) },
     })),
   );
+
+  return [...home, ...guides, ...secondary];
 }

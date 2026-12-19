@@ -111,6 +111,18 @@ share buttons for Facebook, LinkedIn, X, WhatsApp, Telegram, email and copy link
 The language switcher navigates client-side, so a verified statement stays on screen
 (it lives only in memory, never in storage).
 
+## SEO and guide pages
+
+* Canonical host is `https://www.saldoproof.com` (`SITE_URL` in `lib/i18n.ts`); Vercel 308-redirects the apex to www.
+* Guide (landing) pages live in `content/guides/<locale>.ts`, written natively per language, and are served by
+  `app/[locale]/[slug]`. English guides sit at the root (`/bank-statement-to-excel`), via rewrites generated from
+  `content/guides/en-slugs.ts`. A guide's `key` links its translations for hreflang and the language switcher; bank
+  pages (e.g. `bank-dnb`) exist only in their own market.
+* Structured data (`lib/schema.ts`): Organization, WebSite, SoftwareApplication with Free/Pro/Firm offers and FAQPage on
+  the home page; WebPage, BreadcrumbList and FAQPage on every guide.
+* `app/sitemap.ts` lists every page with its hreflang alternates; `public/googleb69a69238e62ab6c.html` verifies Google
+  Search Console (keep it).
+
 ## Payments and licences (Polar.sh)
 
 Polar is merchant of record: it runs checkout, invoices and VAT.

@@ -3,7 +3,7 @@ import type { Dictionary } from "./en";
 /** Français */
 export const fr: Dictionary = {
   meta: {
-    title: "SaldoProof — Relevés bancaires PDF vers CSV et Excel, vérifiés au centime près",
+    title: "Relevé bancaire PDF en Excel et CSV, vérifié | SaldoProof",
     description:
       "Convertissez vos relevés bancaires PDF en CSV et Excel avec une preuve mathématique des soldes : solde d’ouverture + opérations = solde de clôture, au centime près. Traitement en mémoire uniquement, aucune conservation.",
   },

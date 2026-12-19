@@ -3,7 +3,7 @@ import type { Dictionary } from "./en";
 /** Dansk */
 export const da: Dictionary = {
   meta: {
-    title: "SaldoProof — Kontoudtog fra PDF til CSV og Excel, verificeret på øren",
+    title: "Kontoudtog fra PDF til Excel og CSV – verificeret | SaldoProof",
     description:
       "Konvertér kontoudtog i PDF til CSV og Excel med et matematisk saldobevis: indgående saldo + posteringer = udgående saldo, på øren. Behandles udelukkende i hukommelsen – intet gemmes.",
   },

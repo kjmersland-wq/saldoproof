@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { EN_GUIDE_SLUGS } from "./content/guides/en-slugs";
 
 const API_ORIGIN = process.env.SALDOPROOF_API_ORIGIN ?? "http://127.0.0.1:8000";
 
@@ -14,7 +15,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // English lives at the root: "/" and "/legal/*" and "/contact" are served by the [locale]=en routes.
+  // English lives at the root: "/", "/legal/*", "/contact" and the guide pages are served by the [locale]=en routes.
   // In production Vercel routes /api/* to the Python functions; in `next dev` we proxy
   // them to `python scripts/dev_api.py`.
   async rewrites() {
@@ -22,6 +23,7 @@ const nextConfig: NextConfig = {
       { source: "/", destination: "/en" },
       { source: "/legal/:doc(imprint|privacy|terms|cookies)", destination: "/en/legal/:doc" },
       { source: "/contact", destination: "/en/contact" },
+      ...EN_GUIDE_SLUGS.map((slug) => ({ source: `/${slug}`, destination: `/en/${slug}` })),
     ];
     if (process.env.NODE_ENV !== "development") return { beforeFiles: locale };
     return {

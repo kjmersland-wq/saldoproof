@@ -3,6 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { LOCALE_META, LOCALES, type Locale, localePath } from "@/lib/i18n";
 import { useI18n } from "./I18nProvider";
+import { usePageAlternates } from "./PageAlternates";
 
 /** Path of the current page without its locale prefix, e.g. "/no/legal/privacy" -> "/legal/privacy". */
 function suffixOf(pathname: string): string {
@@ -11,7 +12,9 @@ function suffixOf(pathname: string): string {
   return parts.length ? `/${parts.join("/")}` : "";
 }
 
-export function hrefFor(locale: Locale, pathname: string): string {
+export function hrefFor(locale: Locale, pathname: string, alternates?: Partial<Record<Locale, string>> | null): string {
+  const mapped = alternates?.[locale];
+  if (mapped) return mapped;
   const base = localePath(locale);
   const suffix = suffixOf(pathname);
   return suffix ? `${base === "/" ? "" : base}${suffix}` : base;
@@ -21,11 +24,12 @@ export function LanguageSwitcher({ className = "", wrap = true }: { className?: 
   const { locale, dict } = useI18n();
   const pathname = usePathname() ?? "/";
   const router = useRouter();
+  const alternates = usePageAlternates();
 
   return (
     <nav aria-label={dict.nav.language} className={`flex items-center gap-x-0.5 gap-y-1 ${wrap ? "flex-wrap" : "flex-nowrap whitespace-nowrap"} ${className}`}>
       {LOCALES.map((l, i) => {
-        const href = hrefFor(l, pathname);
+        const href = hrefFor(l, pathname, alternates);
         const active = l === locale;
         return (
           <span key={l} className="flex items-center">
@@ -60,6 +64,7 @@ export function LanguageSelect({ className = "" }: { className?: string }) {
   const { locale, dict } = useI18n();
   const pathname = usePathname() ?? "/";
   const router = useRouter();
+  const alternates = usePageAlternates();
   return (
     <label
       className={`relative inline-flex h-9 items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 text-[12px] font-medium text-ink-soft focus-within:border-ink ${className}`}
@@ -74,7 +79,7 @@ export function LanguageSelect({ className = "" }: { className?: string }) {
       {/* The native picker sits invisibly on top, so phones show their own language list. */}
       <select
         value={locale}
-        onChange={(e) => router.push(hrefFor(e.target.value as Locale, pathname) + window.location.hash, { scroll: false })}
+        onChange={(e) => router.push(hrefFor(e.target.value as Locale, pathname, alternates) + window.location.hash, { scroll: false })}
         className="absolute inset-0 cursor-pointer appearance-none opacity-0"
       >
         {LOCALES.map((l) => (

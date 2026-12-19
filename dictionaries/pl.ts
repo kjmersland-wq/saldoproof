@@ -3,7 +3,7 @@ import type { Dictionary } from "./en";
 /** Polski */
 export const pl: Dictionary = {
   meta: {
-    title: "SaldoProof — Wyciągi bankowe z PDF do CSV i Excela, zweryfikowane co do grosza",
+    title: "Wyciąg bankowy z PDF do Excela i CSV – zweryfikowany | SaldoProof",
     description:
       "Zamieniaj wyciągi bankowe w PDF na pliki CSV i Excel z matematycznym dowodem salda: saldo początkowe + operacje = saldo końcowe, co do grosza. Przetwarzanie wyłącznie w pamięci RAM — nic nie jest zapisywane.",
   },

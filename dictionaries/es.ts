@@ -3,7 +3,7 @@ import type { Dictionary } from "./en";
 /** Español */
 export const es: Dictionary = {
   meta: {
-    title: "SaldoProof — Extractos bancarios en PDF a CSV y Excel, verificados al céntimo",
+    title: "Extracto bancario de PDF a Excel y CSV, verificado | SaldoProof",
     description:
       "Convierte extractos bancarios en PDF a CSV y Excel con una prueba matemática de saldos: saldo inicial + movimientos = saldo final, al céntimo. Procesamiento solo en memoria, sin almacenamiento.",
   },

@@ -19,3 +19,17 @@ export function alternates(locale: Locale, suffix = ""): Metadata["alternates"] 
 export function socialImage(locale: Locale, alt: string) {
   return { url: `${SITE_URL}/og/${locale}.png`, width: 1200, height: 630, type: "image/png", alt };
 }
+
+/**
+ * hreflang alternates for a page that exists only in some locales, given its slug per locale.
+ * x-default points to the English version when there is one.
+ */
+export function partialAlternates(locale: Locale, slugs: Partial<Record<Locale, string>>): Metadata["alternates"] {
+  const languages: Record<string, string> = {};
+  for (const l of LOCALES) {
+    const slug = slugs[l];
+    if (slug) languages[LOCALE_META[l].hreflang] = pageUrl(l, `/${slug}`);
+  }
+  if (slugs.en) languages["x-default"] = pageUrl("en", `/${slugs.en}`);
+  return { canonical: pageUrl(locale, `/${slugs[locale]}`), languages };
+}

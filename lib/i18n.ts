@@ -3,7 +3,8 @@
 export const LOCALES = ["en", "no", "sv", "da", "pl", "de", "fr", "es", "nl"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
-export const SITE_URL = "https://saldoproof.com";
+/** Vercel serves www and 308-redirects the apex to it, so every canonical URL uses www. */
+export const SITE_URL = "https://www.saldoproof.com";
 
 export type SampleCode = "nok" | "sek" | "dkk" | "eur" | "pln";
 
