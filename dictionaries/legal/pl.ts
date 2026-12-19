@@ -68,7 +68,13 @@ export const legalPl: LegalDictionary = {
           h: "Hosting i logi serwera",
           p: [
             "Serwis działa na infrastrukturze Vercel Inc. Podczas wizyty krótko przetwarzane są dane techniczne, takie jak adres IP, czas i adres żądanej strony, aby udostępnić serwis i chronić go przed nadużyciami (prawnie uzasadniony interes, art. 6 ust. 1 lit. f RODO). Treść żądań — w tym przesyłane pliki — nie jest logowana. Przekazywanie danych do USA odbywa się na podstawie standardowych klauzul umownych UE.",
-            "Czcionki są serwowane z naszej własnej domeny. Nie używamy narzędzi analitycznych, reklamowych ani śledzących.",
+            "Czcionki są serwowane z naszej własnej domeny. Nie używamy narzędzi reklamowych.",
+          ],
+        },
+        {
+          h: "Statystyki (MMPboard)",
+          p: [
+            "Korzystamy z MMPboard (mmpboard.com), aby liczyć wyświetlenia stron, kliknięcia najważniejszych przycisków i kilka zdarzeń, takich jak zakończona weryfikacja lub aktywowana licencja. Zdarzenia nigdy nie zawierają treści wyciągów, kwot, numerów rachunków ani kluczy licencyjnych. Statystyki pomagają nam ulepszać usługę (prawnie uzasadniony interes, art. 6 ust. 1 lit. f RODO).",
           ],
         },
         {
@@ -113,12 +119,12 @@ export const legalPl: LegalDictionary = {
     },
     cookies: {
       title: "Pliki cookie",
-      description: "SaldoProof nie używa śledzących plików cookie.",
+      description: "SaldoProof nie używa reklamowych plików cookie.",
       sections: [
         {
           h: "Z czego korzystamy",
           p: [
-            "SaldoProof nie zapisuje własnych plików cookie i nie korzysta z narzędzi analitycznych ani reklamowych — dlatego nie wyświetlamy banera cookie.",
+            "SaldoProof nie zapisuje plików cookie do celów reklamowych. Do statystyk odwiedzin używamy MMPboard, które wczytuje niewielki skrypt z mmpboard.com i rejestruje wyświetlenia stron oraz kliknięcia. Szczegóły znajdziesz w polityce prywatności.",
             "Jeśli aktywujesz licencję, klucz jest przechowywany w pamięci lokalnej przeglądarki. Jest on niezbędny do działania funkcji, o którą prosisz, i opuszcza Twoje urządzenie wyłącznie w celu weryfikacji.",
           ],
         },

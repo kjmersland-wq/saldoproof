@@ -3,6 +3,7 @@
 import { ArrowRight, CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { useI18n } from "@/components/i18n/I18nProvider";
+import { track } from "@/lib/analytics";
 import { localePath, t } from "@/lib/i18n";
 import { OPERATOR, WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from "@/lib/legal";
 
@@ -55,6 +56,7 @@ export function ContactForm() {
       if (!res.ok || !json?.success) throw new Error("rejected");
       form.reset();
       setState({ kind: "sent", email });
+      track("contact_sent", { locale });
     } catch {
       setState({ kind: "error" });
     }
@@ -136,6 +138,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={busy}
+          data-mmp-click="Contact submit"
           className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-navy px-5 py-2.5 text-[14px] font-semibold text-white shadow-sm transition-colors hover:bg-navy-hover disabled:opacity-70"
         >
           {busy ? <LoaderCircle className="h-4 w-4 animate-spin" /> : null}

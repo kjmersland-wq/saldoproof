@@ -68,7 +68,13 @@ export const legalFr: LegalDictionary = {
           h: "Hébergement et journaux serveur",
           p: [
             "Le site est hébergé par Vercel Inc. Lors de votre visite, des données techniques telles que l’adresse IP, l’heure et l’URL demandée sont traitées brièvement pour afficher le site et le protéger contre les abus (intérêt légitime, art. 6, par. 1, point f du RGPD). Le contenu des requêtes — y compris les fichiers importés — n’est pas journalisé. Les transferts vers les États-Unis reposent sur les clauses contractuelles types de l’UE.",
-            "Les polices sont servies depuis notre propre domaine. Nous n’utilisons aucun outil d’analyse, de publicité ou de pistage.",
+            "Les polices sont servies depuis notre propre domaine. Nous n’utilisons aucun outil publicitaire.",
+          ],
+        },
+        {
+          h: "Statistiques (MMPboard)",
+          p: [
+            "Nous utilisons MMPboard (mmpboard.com) pour compter les pages vues, les clics sur les principaux boutons et quelques événements, comme une vérification terminée ou une licence activée. Ces événements ne contiennent jamais le contenu des relevés, de montants, de numéros de compte ni de clés de licence. Ces statistiques nous aident à améliorer le service (intérêt légitime, art. 6, par. 1, point f du RGPD).",
           ],
         },
         {
@@ -113,12 +119,12 @@ export const legalFr: LegalDictionary = {
     },
     cookies: {
       title: "Cookies",
-      description: "SaldoProof n’utilise aucun cookie de suivi.",
+      description: "SaldoProof n’utilise aucun cookie publicitaire.",
       sections: [
         {
           h: "Ce que nous utilisons",
           p: [
-            "SaldoProof ne dépose aucun cookie propre et n’utilise aucun outil d’analyse ou de publicité : c’est pourquoi aucun bandeau cookies ne s’affiche.",
+            "SaldoProof ne dépose aucun cookie publicitaire. Pour les statistiques de fréquentation, nous utilisons MMPboard, qui charge un petit script depuis mmpboard.com et enregistre les pages vues et les clics. Les détails figurent dans la politique de confidentialité.",
             "Si vous activez une licence, la clé est conservée dans le stockage local de votre navigateur. Elle est strictement nécessaire à la fonctionnalité demandée et ne quitte votre appareil que pour être vérifiée.",
           ],
         },

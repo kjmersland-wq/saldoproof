@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
 import { I18nProvider } from "@/components/i18n/I18nProvider";
 import { getDictionary } from "@/dictionaries";
 import { DEFAULT_LOCALE, isLocale, LOCALE_META, LOCALES, type Locale, SITE_URL } from "@/lib/i18n";
+import { MMP_SCRIPT_SRC, MMP_SITE_KEY } from "@/lib/analytics";
 import { alternates, pageUrl, socialImage } from "@/lib/seo";
 import "../globals.css";
 
@@ -68,6 +70,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         <I18nProvider locale={locale} dict={getDictionary(locale)}>
           {children}
         </I18nProvider>
+        <Script src={MMP_SCRIPT_SRC} data-site={MMP_SITE_KEY} strategy="afterInteractive" />
       </body>
     </html>
   );

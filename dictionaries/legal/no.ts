@@ -68,7 +68,13 @@ export const legalNo: LegalDictionary = {
           h: "Drift og serverlogger",
           p: [
             "Nettstedet driftes hos Vercel Inc. Når du besøker siden, behandles tekniske data som IP-adresse, tidspunkt og forespurt adresse kortvarig for å levere nettstedet og beskytte det mot misbruk (berettiget interesse, GDPR art. 6 nr. 1 bokstav f). Innholdet i forespørsler — også opplastede filer — logges ikke. Overføring til USA skjer på grunnlag av EUs standard personvernbestemmelser (SCC).",
-            "Skrifttypene leveres fra vårt eget domene. Vi bruker ingen analyse-, annonse- eller sporingsverktøy.",
+            "Skrifttypene leveres fra vårt eget domene. Vi bruker ingen annonseverktøy.",
+          ],
+        },
+        {
+          h: "Statistikk (MMPboard)",
+          p: [
+            "Vi bruker MMPboard (mmpboard.com) til å telle sidevisninger, klikk på de viktigste knappene og noen få hendelser, som en fullført verifisering eller en aktivert lisens. Hendelsene inneholder aldri innhold fra kontoutskrifter, beløp, kontonumre eller lisensnøkler. Statistikken hjelper oss å forbedre tjenesten (berettiget interesse, GDPR art. 6 nr. 1 bokstav f).",
           ],
         },
         {
@@ -113,12 +119,12 @@ export const legalNo: LegalDictionary = {
     },
     cookies: {
       title: "Informasjonskapsler",
-      description: "SaldoProof bruker ingen sporingskapsler.",
+      description: "SaldoProof bruker ingen reklamekapsler.",
       sections: [
         {
           h: "Hva vi bruker",
           p: [
-            "SaldoProof setter ingen egne informasjonskapsler og bruker ingen analyse- eller annonseverktøy. Derfor ser du heller ikke noe samtykkebanner.",
+            "SaldoProof setter ingen informasjonskapsler for reklame. Til besøksstatistikk bruker vi MMPboard, som laster et lite skript fra mmpboard.com og registrerer sidevisninger og klikk. Se personvernerklæringen for detaljer.",
             "Aktiverer du en lisens, lagres nøkkelen i nettleserens lokale lagring. Den er nødvendig for funksjonen du har bedt om, og forlater aldri enheten din annet enn for å bli kontrollert.",
           ],
         },

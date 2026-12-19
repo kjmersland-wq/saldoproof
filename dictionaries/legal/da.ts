@@ -68,7 +68,13 @@ export const legalDa: LegalDictionary = {
           h: "Hosting og serverlogs",
           p: [
             "Hjemmesiden drives hos Vercel Inc. Når du besøger den, behandles tekniske data som IP-adresse, tidspunkt og den ønskede adresse kortvarigt for at levere siden og beskytte den mod misbrug (legitim interesse, GDPR art. 6, stk. 1, litra f). Indholdet af forespørgsler – herunder uploadede filer – logges ikke. Overførsel til USA sker på grundlag af EU’s standardkontraktbestemmelser.",
-            "Skrifttyperne leveres fra vores eget domæne. Vi bruger ingen analyse-, annonce- eller sporingsværktøjer.",
+            "Skrifttyperne leveres fra vores eget domæne. Vi bruger ingen annonceværktøjer.",
+          ],
+        },
+        {
+          h: "Statistik (MMPboard)",
+          p: [
+            "Vi bruger MMPboard (mmpboard.com) til at tælle sidevisninger, klik på de vigtigste knapper og nogle få hændelser, fx en gennemført verificering eller en aktiveret licens. Hændelserne indeholder aldrig indhold fra kontoudtog, beløb, kontonumre eller licensnøgler. Statistikken hjælper os med at forbedre tjenesten (legitim interesse, GDPR art. 6, stk. 1, litra f).",
           ],
         },
         {
@@ -113,12 +119,12 @@ export const legalDa: LegalDictionary = {
     },
     cookies: {
       title: "Cookies",
-      description: "SaldoProof bruger ingen sporingscookies.",
+      description: "SaldoProof bruger ingen reklamecookies.",
       sections: [
         {
           h: "Hvad vi bruger",
           p: [
-            "SaldoProof sætter ingen egne cookies og bruger ingen analyse- eller annonceværktøjer. Derfor er der heller ingen cookiebanner.",
+            "SaldoProof sætter ingen cookies til reklame. Til besøgsstatistik bruger vi MMPboard, som indlæser et lille script fra mmpboard.com og registrerer sidevisninger og klik. Se privatlivspolitikken for detaljer.",
             "Hvis du aktiverer en licens, gemmes nøglen i browserens lokale lager. Den er nødvendig for den funktion, du har bedt om, og forlader kun din enhed for at blive kontrolleret.",
           ],
         },

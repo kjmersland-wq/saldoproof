@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useI18n } from "@/components/i18n/I18nProvider";
+import { track } from "@/lib/analytics";
 import { startCheckout } from "@/lib/checkout";
 import type { Plan } from "@/lib/license";
 
@@ -16,7 +17,11 @@ export function CheckoutButton({ plan, featured, label }: { plan: Plan; featured
     <div className="mt-7">
       <button
         type="button"
-        onClick={() => setUnavailable(!startCheckout(plan, locale))}
+        data-mmp-click={plan === "firm" ? "Checkout Firm" : "Checkout Pro"}
+        onClick={() => {
+          track("checkout_started", { plan, locale, from: "pricing" });
+          setUnavailable(!startCheckout(plan, locale));
+        }}
         className={`w-full rounded-lg px-4 py-2.5 text-center text-[13px] font-semibold transition-colors ${
           featured ? "bg-navy text-white hover:bg-navy-hover" : "border border-line text-ink hover:border-ink"
         }`}

@@ -7,6 +7,7 @@
  */
 
 import { useSyncExternalStore } from "react";
+import { track } from "./analytics";
 
 export type Plan = "pro" | "firm";
 
@@ -95,5 +96,6 @@ export async function activateLicense(rawKey: string): Promise<ActivationResult>
     activatedAt: new Date().toISOString(),
   };
   store(license);
+  track("license_activated", { plan: license.plan, mode: license.mode });
   return { ok: true, license };
 }

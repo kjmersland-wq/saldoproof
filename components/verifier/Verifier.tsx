@@ -2,6 +2,7 @@
 
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { useI18n } from "@/components/i18n/I18nProvider";
+import { track } from "@/lib/analytics";
 import { VerifyFailure, verifyPdf, verifySample } from "@/lib/api";
 import { session, type Source } from "@/lib/session";
 import type { VerifyResult } from "@/lib/types";
@@ -10,7 +11,7 @@ import { Dropzone } from "./Dropzone";
 import { ProModal } from "./ProModal";
 
 export function Verifier({ intro }: { intro: ReactNode }) {
-  const { dict } = useI18n();
+  const { locale, dict } = useI18n();
   const [busy, setBusy] = useState(false);
   const [errorCode, setErrorCode] = useState<string | null>(null);
   // Restored from the in-memory session after a client-side language switch.
@@ -41,14 +42,22 @@ export function Verifier({ intro }: { intro: ReactNode }) {
       await minDelay;
       scrollOnResult.current = true;
       setResult(res);
+      track("verification_completed", {
+        status: res.status,
+        rows: res.summary.transaction_count,
+        currency: res.statement.currency,
+        source: src.kind === "file" ? "upload" : `sample-${src.code}`,
+        locale,
+      });
     } catch (e) {
       await minDelay;
       setResult(null);
       setErrorCode(e instanceof VerifyFailure ? e.code : "generic");
+      track("verification_failed", { code: e instanceof VerifyFailure ? e.code : "generic", locale });
     } finally {
       setBusy(false);
     }
-  }, []);
+  }, [locale]);
 
   useEffect(() => {
     if (result && scrollOnResult.current) {

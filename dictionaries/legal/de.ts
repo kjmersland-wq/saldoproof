@@ -68,7 +68,13 @@ export const legalDe: LegalDictionary = {
           h: "Hosting und Server-Logs",
           p: [
             "Die Website wird bei Vercel Inc. gehostet. Beim Aufruf werden technische Daten wie IP-Adresse, Zeitpunkt und angeforderte URL kurzzeitig verarbeitet, um die Website auszuliefern und vor Missbrauch zu schützen (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). Anfrageinhalte – einschließlich hochgeladener Dateien – werden nicht protokolliert. Übermittlungen in die USA erfolgen auf Grundlage der EU-Standardvertragsklauseln.",
-            "Schriften werden von unserer eigenen Domain ausgeliefert. Wir setzen keine Analyse-, Werbe- oder Tracking-Werkzeuge ein.",
+            "Schriften werden von unserer eigenen Domain ausgeliefert. Wir setzen keine Werbe-Werkzeuge ein.",
+          ],
+        },
+        {
+          h: "Statistik (MMPboard)",
+          p: [
+            "Wir nutzen MMPboard (mmpboard.com), um Seitenaufrufe, Klicks auf die wichtigsten Schaltflächen und einige Ereignisse zu zählen, etwa eine abgeschlossene Prüfung oder eine aktivierte Lizenz. Diese Ereignisse enthalten niemals Inhalte von Kontoauszügen, Beträge, Kontonummern oder Lizenzschlüssel. Die Statistik hilft uns, den Dienst zu verbessern (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO).",
           ],
         },
         {
@@ -113,12 +119,12 @@ export const legalDe: LegalDictionary = {
     },
     cookies: {
       title: "Cookies",
-      description: "SaldoProof verwendet keine Tracking-Cookies.",
+      description: "SaldoProof verwendet keine Werbe-Cookies.",
       sections: [
         {
           h: "Was wir verwenden",
           p: [
-            "SaldoProof setzt keine eigenen Cookies und nutzt keine Analyse- oder Werbe-Tools – deshalb gibt es auch kein Cookie-Banner.",
+            "SaldoProof setzt keine Cookies zu Werbezwecken. Für die Besucherstatistik nutzen wir MMPboard; dabei wird ein kleines Skript von mmpboard.com geladen, das Seitenaufrufe und Klicks erfasst. Einzelheiten finden Sie in der Datenschutzerklärung.",
             "Wenn Sie eine Lizenz aktivieren, wird der Schlüssel im lokalen Speicher Ihres Browsers abgelegt. Er ist für die angeforderte Funktion unbedingt erforderlich und verlässt Ihr Gerät nur zur Prüfung.",
           ],
         },

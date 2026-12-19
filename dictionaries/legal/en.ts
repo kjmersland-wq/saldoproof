@@ -71,7 +71,13 @@ export const legalEn: LegalDictionary = {
           h: "Hosting and server logs",
           p: [
             "The website runs on Vercel Inc. When you visit, technical data such as IP address, time and requested URL is processed briefly to deliver the site and protect it from abuse (legitimate interest, Art. 6(1)(f) GDPR). Request contents — including uploaded files — are not logged. Transfers to the USA rely on the EU Standard Contractual Clauses.",
-            "Fonts are served from our own domain. We use no analytics, advertising or tracking tools.",
+            "Fonts are served from our own domain. We use no advertising tools.",
+          ],
+        },
+        {
+          h: "Statistics (MMPboard)",
+          p: [
+            "We use MMPboard (mmpboard.com) to count page views, clicks on key buttons and a few events, such as a completed verification or an activated licence. These events never contain statement contents, amounts, account numbers or licence keys. The statistics help us improve the service (legitimate interest, Art. 6(1)(f) GDPR).",
           ],
         },
         {
@@ -122,12 +128,12 @@ export const legalEn: LegalDictionary = {
     },
     cookies: {
       title: "Cookies",
-      description: "SaldoProof uses no tracking cookies.",
+      description: "SaldoProof uses no advertising cookies.",
       sections: [
         {
           h: "What we use",
           p: [
-            "SaldoProof sets no cookies of its own and uses no analytics or advertising trackers, so there is no cookie banner.",
+            "SaldoProof sets no advertising cookies. For visitor statistics we use MMPboard, which loads a small script from mmpboard.com and records page views and clicks; see the privacy policy for details.",
             "If you activate a licence, the key is kept in your browser’s local storage. It is strictly necessary for the feature you asked for and never leaves your device except to be validated.",
           ],
         },

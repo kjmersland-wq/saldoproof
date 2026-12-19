@@ -123,6 +123,7 @@ export function Dropzone({ busy, busyLabel, error, onFile, onSample }: Props) {
             type="button"
             disabled={busy}
             onClick={() => onSample(sample)}
+            data-mmp-click="Load sample"
             className="flex w-full items-center justify-between gap-3 rounded-lg bg-navy px-4 py-3 text-left text-white shadow-sm transition-colors hover:bg-navy-hover disabled:opacity-60"
           >
             <span className="flex items-center gap-3">
@@ -140,6 +141,7 @@ export function Dropzone({ busy, busyLabel, error, onFile, onSample }: Props) {
             type="button"
             disabled={busy}
             onClick={() => onSample("nok-tampered")}
+            data-mmp-click="Load tampered sample"
             className="mt-2 w-full rounded-md px-2 py-1.5 text-[12px] font-medium text-muted transition-colors hover:text-ink"
           >
             {e.tampered}

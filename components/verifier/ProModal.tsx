@@ -3,6 +3,7 @@
 import { BadgeCheck, Check, KeyRound, Loader2, Lock, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/components/i18n/I18nProvider";
+import { track } from "@/lib/analytics";
 import { PRICES, startCheckout } from "@/lib/checkout";
 import { plural, t } from "@/lib/i18n";
 import { type ActivationReason, activateLicense, clearLicense, type Plan, useLicense } from "@/lib/license";
@@ -129,7 +130,11 @@ export function ProModal({ totalRows, onClose, onActivated }: Props) {
           <div className="px-6 pb-5">
             <button
               type="button"
-              onClick={() => setNotice(startCheckout(plan, locale) ? null : m.checkoutUnavailable)}
+              data-mmp-click={plan === "firm" ? "Checkout Firm" : "Checkout Pro"}
+              onClick={() => {
+                track("checkout_started", { plan, locale, from: "modal" });
+                setNotice(startCheckout(plan, locale) ? null : m.checkoutUnavailable);
+              }}
               className="w-full rounded-lg bg-navy px-4 py-3 text-[14px] font-semibold text-white shadow-sm transition-colors hover:bg-navy-hover"
             >
               {m.checkout} · {t(dict.pricing.start, { plan: planName(plan) })}

@@ -68,7 +68,13 @@ export const legalSv: LegalDictionary = {
           h: "Drift och serverloggar",
           p: [
             "Webbplatsen drivs hos Vercel Inc. När du besöker den behandlas tekniska uppgifter som IP-adress, tidpunkt och begärd adress kortvarigt för att leverera webbplatsen och skydda den mot missbruk (berättigat intresse, art. 6.1 f GDPR). Innehållet i förfrågningar – även uppladdade filer – loggas inte. Överföring till USA sker med stöd av EU:s standardavtalsklausuler.",
-            "Typsnitten levereras från vår egen domän. Vi använder inga analys-, annons- eller spårningsverktyg.",
+            "Typsnitten levereras från vår egen domän. Vi använder inga annonsverktyg.",
+          ],
+        },
+        {
+          h: "Statistik (MMPboard)",
+          p: [
+            "Vi använder MMPboard (mmpboard.com) för att räkna sidvisningar, klick på de viktigaste knapparna och ett fåtal händelser, till exempel en slutförd verifiering eller en aktiverad licens. Händelserna innehåller aldrig innehåll från kontoutdrag, belopp, kontonummer eller licensnycklar. Statistiken hjälper oss att förbättra tjänsten (berättigat intresse, art. 6.1 f GDPR).",
           ],
         },
         {
@@ -113,12 +119,12 @@ export const legalSv: LegalDictionary = {
     },
     cookies: {
       title: "Kakor",
-      description: "SaldoProof använder inga spårningskakor.",
+      description: "SaldoProof använder inga reklamkakor.",
       sections: [
         {
           h: "Vad vi använder",
           p: [
-            "SaldoProof sätter inga egna kakor och använder inga analys- eller annonsverktyg. Därför finns det heller ingen kakbanner.",
+            "SaldoProof sätter inga kakor för reklam. För besöksstatistik använder vi MMPboard, som laddar ett litet skript från mmpboard.com och registrerar sidvisningar och klick. Se integritetspolicyn för detaljer.",
             "Om du aktiverar en licens sparas nyckeln i webbläsarens lokala lagring. Den är nödvändig för funktionen du har bett om och lämnar aldrig din enhet annat än för att kontrolleras.",
           ],
         },

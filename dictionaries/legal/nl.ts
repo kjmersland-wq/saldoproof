@@ -68,7 +68,13 @@ export const legalNl: LegalDictionary = {
           h: "Hosting en serverlogs",
           p: [
             "De website draait bij Vercel Inc. Bij een bezoek worden technische gegevens zoals IP-adres, tijdstip en opgevraagde URL kort verwerkt om de site te tonen en tegen misbruik te beschermen (gerechtvaardigd belang, art. 6 lid 1 sub f AVG). De inhoud van verzoeken — ook geüploade bestanden — wordt niet gelogd. Doorgifte naar de VS gebeurt op basis van de EU-modelcontractbepalingen.",
-            "Lettertypen worden vanaf ons eigen domein geladen. We gebruiken geen analyse-, advertentie- of trackingtools.",
+            "Lettertypen worden vanaf ons eigen domein geladen. We gebruiken geen advertentietools.",
+          ],
+        },
+        {
+          h: "Statistieken (MMPboard)",
+          p: [
+            "We gebruiken MMPboard (mmpboard.com) om paginaweergaven, klikken op de belangrijkste knoppen en enkele gebeurtenissen te tellen, zoals een voltooide verificatie of een geactiveerde licentie. Deze gebeurtenissen bevatten nooit inhoud van afschriften, bedragen, rekeningnummers of licentiesleutels. De statistieken helpen ons de dienst te verbeteren (gerechtvaardigd belang, art. 6 lid 1 sub f AVG).",
           ],
         },
         {
@@ -113,12 +119,12 @@ export const legalNl: LegalDictionary = {
     },
     cookies: {
       title: "Cookies",
-      description: "SaldoProof gebruikt geen trackingcookies.",
+      description: "SaldoProof gebruikt geen advertentiecookies.",
       sections: [
         {
           h: "Wat we gebruiken",
           p: [
-            "SaldoProof plaatst geen eigen cookies en gebruikt geen analyse- of advertentietools. Daarom zie je ook geen cookiebanner.",
+            "SaldoProof plaatst geen cookies voor advertenties. Voor bezoekersstatistieken gebruiken we MMPboard, dat een klein script van mmpboard.com laadt en paginaweergaven en klikken registreert. Details staan in het privacybeleid.",
             "Als je een licentie activeert, wordt de sleutel in de lokale opslag van je browser bewaard. Die is strikt noodzakelijk voor de functie die je hebt gevraagd en verlaat je apparaat alleen om te worden gecontroleerd.",
           ],
         },

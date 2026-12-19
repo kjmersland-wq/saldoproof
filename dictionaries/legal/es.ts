@@ -68,7 +68,13 @@ export const legalEs: LegalDictionary = {
           h: "Alojamiento y registros del servidor",
           p: [
             "El sitio web está alojado en Vercel Inc. Durante tu visita se tratan brevemente datos técnicos como la dirección IP, la hora y la URL solicitada para mostrar el sitio y protegerlo frente a abusos (interés legítimo, art. 6.1.f RGPD). El contenido de las solicitudes, incluidos los archivos subidos, no se registra. Las transferencias a EE. UU. se basan en las cláusulas contractuales tipo de la UE.",
-            "Las fuentes se sirven desde nuestro propio dominio. No utilizamos herramientas de analítica, publicidad ni seguimiento.",
+            "Las fuentes se sirven desde nuestro propio dominio. No utilizamos herramientas publicitarias.",
+          ],
+        },
+        {
+          h: "Estadísticas (MMPboard)",
+          p: [
+            "Usamos MMPboard (mmpboard.com) para contar páginas vistas, clics en los botones principales y algunos eventos, como una verificación completada o una licencia activada. Estos eventos nunca contienen el contenido de los extractos, importes, números de cuenta ni claves de licencia. Las estadísticas nos ayudan a mejorar el servicio (interés legítimo, art. 6.1.f RGPD).",
           ],
         },
         {
@@ -113,12 +119,12 @@ export const legalEs: LegalDictionary = {
     },
     cookies: {
       title: "Cookies",
-      description: "SaldoProof no usa cookies de seguimiento.",
+      description: "SaldoProof no usa cookies publicitarias.",
       sections: [
         {
           h: "Qué usamos",
           p: [
-            "SaldoProof no instala cookies propias ni utiliza herramientas de analítica o publicidad; por eso no verás ningún banner de cookies.",
+            "SaldoProof no instala cookies publicitarias. Para las estadísticas de visitas usamos MMPboard, que carga un pequeño script desde mmpboard.com y registra páginas vistas y clics. Encontrarás los detalles en la política de privacidad.",
             "Si activas una licencia, la clave se guarda en el almacenamiento local de tu navegador. Es estrictamente necesaria para la función que has solicitado y solo sale de tu dispositivo para ser comprobada.",
           ],
         },
