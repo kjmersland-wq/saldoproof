@@ -1,0 +1,4 @@
+# Local development & tests (not deployed)
+-r requirements.txt
+reportlab>=4.2
+pytest>=8

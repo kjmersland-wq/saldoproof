@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "functions": {
+    "api/verify.py": {
+      "maxDuration": 30,
+      "excludeFiles": "{node_modules/**,.next/**,.venv/**,public/**,app/**,components/**,lib/**,tests/**,samples/**,scripts/**}"
+    }
+  }
+}

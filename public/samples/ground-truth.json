@@ -1,0 +1,66 @@
+{
+  "nok": {
+    "layout": "nok",
+    "currency": "NOK",
+    "iban": "NO9386011117947",
+    "transactions": 62,
+    "pages": 3,
+    "opening": 28451240,
+    "closing": 104261791,
+    "total_in": 122804796,
+    "total_out": 46994245,
+    "tampered": null
+  },
+  "sek": {
+    "layout": "sek",
+    "currency": "SEK",
+    "iban": "SE4550000000058398257466",
+    "transactions": 38,
+    "pages": 2,
+    "opening": 41290615,
+    "closing": 15190830,
+    "total_in": 13525377,
+    "total_out": 39625162,
+    "tampered": null
+  },
+  "eur": {
+    "layout": "eur",
+    "currency": "EUR",
+    "iban": "DE12370502990012345678",
+    "transactions": 41,
+    "pages": 2,
+    "opening": 9631852,
+    "closing": 11513867,
+    "total_in": 14290329,
+    "total_out": 12408314,
+    "tampered": null
+  },
+  "pln": {
+    "layout": "pln",
+    "currency": "PLN",
+    "iban": "PL61109010140000071219812874",
+    "transactions": 36,
+    "pages": 2,
+    "opening": 5820490,
+    "closing": 22398856,
+    "total_in": 28213974,
+    "total_out": 11635608,
+    "tampered": null
+  },
+  "nok-tampered": {
+    "layout": "nok",
+    "currency": "NOK",
+    "iban": "NO9386011117947",
+    "transactions": 62,
+    "pages": 3,
+    "opening": 28451240,
+    "closing": 104261791,
+    "total_in": 122804796,
+    "total_out": 46994245,
+    "tampered": {
+      "row": 17,
+      "true_cents": 600409,
+      "printed_cents": 604009
+    }
+  }
+}

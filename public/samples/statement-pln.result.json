@@ -1,0 +1,400 @@
+{
+ "verified": true,
+ "status": "verified",
+ "engine": {
+  "name": "saldoproof-engine",
+  "version": "1.0.0"
+ },
+ "processing": {
+  "in_memory": true,
+  "retention": "none",
+  "pages": 2,
+  "duration_ms": 83.1,
+  "precomputed": true
+ },
+ "statement": {
+  "account_holder": "Zielony Ogród Sp. z o.o.",
+  "iban": "PL61109010140000071219812874",
+  "iban_valid": true,
+  "currency": "PLN",
+  "currency_source": "stated",
+  "period_start": "2026-10-01",
+  "period_end": "2026-10-31",
+  "decimal_style": "comma",
+  "date_format": "DD/MM/YYYY",
+  "columns": [
+   {
+    "kind": "date",
+    "label": "Data operacji",
+    "x0": 40.0,
+    "x1": 87.1
+   },
+   {
+    "kind": "description",
+    "label": "Opis operacji",
+    "x0": 112.0,
+    "x1": 159.5
+   },
+   {
+    "kind": "reference",
+    "label": "Nr ref.",
+    "x0": 318.0,
+    "x1": 340.1
+   },
+   {
+    "kind": "debit",
+    "label": "Obciążenia",
+    "x0": 400.4,
+    "x1": 440.0
+   },
+   {
+    "kind": "credit",
+    "label": "Uznania",
+    "x0": 471.2,
+    "x1": 500.0
+   },
+   {
+    "kind": "balance",
+    "label": "Saldo",
+    "x0": 534.9,
+    "x1": 555.3
+   }
+  ]
+ },
+ "summary": {
+  "opening_balance": "58204.90",
+  "opening_source": "stated_summary",
+  "total_credits": "282139.74",
+  "total_debits": "116356.08",
+  "credit_count": 14,
+  "debit_count": 22,
+  "net_change": "165783.66",
+  "calculated_closing": "223988.56",
+  "stated_closing": "223988.56",
+  "closing_source": "stated_summary",
+  "discrepancy": "0.00",
+  "tolerance": "0.01",
+  "transaction_count": 36,
+  "rows_verified": 36,
+  "rows_failed": 0,
+  "rows_unchecked": 0
+ },
+ "first_failure": null,
+ "row_checks": [
+  {
+   "index": 1,
+   "ok": true
+  },
+  {
+   "index": 2,
+   "ok": true
+  },
+  {
+   "index": 3,
+   "ok": true
+  },
+  {
+   "index": 4,
+   "ok": true
+  },
+  {
+   "index": 5,
+   "ok": true
+  },
+  {
+   "index": 6,
+   "ok": true
+  },
+  {
+   "index": 7,
+   "ok": true
+  },
+  {
+   "index": 8,
+   "ok": true
+  },
+  {
+   "index": 9,
+   "ok": true
+  },
+  {
+   "index": 10,
+   "ok": true
+  },
+  {
+   "index": 11,
+   "ok": true
+  },
+  {
+   "index": 12,
+   "ok": true
+  },
+  {
+   "index": 13,
+   "ok": true
+  },
+  {
+   "index": 14,
+   "ok": true
+  },
+  {
+   "index": 15,
+   "ok": true
+  },
+  {
+   "index": 16,
+   "ok": true
+  },
+  {
+   "index": 17,
+   "ok": true
+  },
+  {
+   "index": 18,
+   "ok": true
+  },
+  {
+   "index": 19,
+   "ok": true
+  },
+  {
+   "index": 20,
+   "ok": true
+  },
+  {
+   "index": 21,
+   "ok": true
+  },
+  {
+   "index": 22,
+   "ok": true
+  },
+  {
+   "index": 23,
+   "ok": true
+  },
+  {
+   "index": 24,
+   "ok": true
+  },
+  {
+   "index": 25,
+   "ok": true
+  },
+  {
+   "index": 26,
+   "ok": true
+  },
+  {
+   "index": 27,
+   "ok": true
+  },
+  {
+   "index": 28,
+   "ok": true
+  },
+  {
+   "index": 29,
+   "ok": true
+  },
+  {
+   "index": 30,
+   "ok": true
+  },
+  {
+   "index": 31,
+   "ok": true
+  },
+  {
+   "index": 32,
+   "ok": true
+  },
+  {
+   "index": 33,
+   "ok": true
+  },
+  {
+   "index": 34,
+   "ok": true
+  },
+  {
+   "index": 35,
+   "ok": true
+  },
+  {
+   "index": 36,
+   "ok": true
+  }
+ ],
+ "transactions": [
+  {
+   "index": 1,
+   "page": 1,
+   "date": "2026-10-01",
+   "value_date": null,
+   "description": "Przelew przychodzący FV/301/2026 Od: Gmina Łomianki",
+   "reference": "3723810237",
+   "debit": null,
+   "credit": "15665.69",
+   "amount": "15665.69",
+   "balance": "73870.59",
+   "expected_balance": "73870.59",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 2,
+   "page": 1,
+   "date": "2026-10-05",
+   "value_date": null,
+   "description": "Przelew wychodzący Hurtownia Zieleń",
+   "reference": "6073023755",
+   "debit": "10650.19",
+   "credit": null,
+   "amount": "-10650.19",
+   "balance": "63220.40",
+   "expected_balance": "63220.40",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 3,
+   "page": 1,
+   "date": "2026-10-05",
+   "value_date": null,
+   "description": "Przelew wychodzący Hurtownia Zieleń",
+   "reference": "4828677715",
+   "debit": "21157.76",
+   "credit": null,
+   "amount": "-21157.76",
+   "balance": "42062.64",
+   "expected_balance": "42062.64",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 4,
+   "page": 1,
+   "date": "2026-10-05",
+   "value_date": null,
+   "description": "Przelew przychodzący FV/304/2026 Od: Gmina Łomianki",
+   "reference": "3899975280",
+   "debit": null,
+   "credit": "55528.68",
+   "amount": "55528.68",
+   "balance": "97591.32",
+   "expected_balance": "97591.32",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 5,
+   "page": 1,
+   "date": "2026-10-10",
+   "value_date": null,
+   "description": "Przelew przychodzący FV/305/2026 Od: Hotel Wawel S.A.",
+   "reference": "1179097292",
+   "debit": null,
+   "credit": "46132.41",
+   "amount": "46132.41",
+   "balance": "143723.73",
+   "expected_balance": "143723.73",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 6,
+   "page": 1,
+   "date": "2026-10-10",
+   "value_date": null,
+   "description": "Przelew wychodzący Hurtownia Zieleń",
+   "reference": "9539214236",
+   "debit": "4087.50",
+   "credit": null,
+   "amount": "-4087.50",
+   "balance": "139636.23",
+   "expected_balance": "139636.23",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 7,
+   "page": 1,
+   "date": "2026-10-10",
+   "value_date": null,
+   "description": "BLIK przelew na telefon",
+   "reference": "3986762198",
+   "debit": null,
+   "credit": "1794.61",
+   "amount": "1794.61",
+   "balance": "141430.84",
+   "expected_balance": "141430.84",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 8,
+   "page": 1,
+   "date": "2026-10-12",
+   "value_date": null,
+   "description": "Przelew przychodzący FV/308/2026 Od: Ogrody Mazowsze Sp. z o.o.",
+   "reference": "6810944721",
+   "debit": null,
+   "credit": "40662.99",
+   "amount": "40662.99",
+   "balance": "182093.83",
+   "expected_balance": "182093.83",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 9,
+   "page": 1,
+   "date": "2026-10-12",
+   "value_date": null,
+   "description": "BLIK przelew na telefon",
+   "reference": "5533612413",
+   "debit": null,
+   "credit": "142.76",
+   "amount": "142.76",
+   "balance": "182236.59",
+   "expected_balance": "182236.59",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 10,
+   "page": 1,
+   "date": "2026-10-13",
+   "value_date": null,
+   "description": "Płatność kartą Allegro EUR 120,00 Kurs 4,3110",
+   "reference": "3943842675",
+   "debit": "2063.08",
+   "credit": null,
+   "amount": "-2063.08",
+   "balance": "180173.51",
+   "expected_balance": "180173.51",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  }
+ ],
+ "flagged_rows": [],
+ "access": {
+  "unlocked": false,
+  "preview_limit": 10,
+  "visible_rows": 10,
+  "locked_rows": 26
+ },
+ "warnings": [],
+ "csv_preview": "Date,Value date,Description,Reference,Debit,Credit,Amount,Balance,Row verified\n2026-10-01,,Przelew przychodzący FV/301/2026 Od: Gmina Łomianki,3723810237,,15665.69,15665.69,73870.59,yes\n2026-10-05,,Przelew wychodzący Hurtownia Zieleń,6073023755,10650.19,,-10650.19,63220.40,yes\n2026-10-05,,Przelew wychodzący Hurtownia Zieleń,4828677715,21157.76,,-21157.76,42062.64,yes\n2026-10-05,,Przelew przychodzący FV/304/2026 Od: Gmina Łomianki,3899975280,,55528.68,55528.68,97591.32,yes\n2026-10-10,,Przelew przychodzący FV/305/2026 Od: Hotel Wawel S.A.,1179097292,,46132.41,46132.41,143723.73,yes\n2026-10-10,,Przelew wychodzący Hurtownia Zieleń,9539214236,4087.50,,-4087.50,139636.23,yes\n2026-10-10,,BLIK przelew na telefon,3986762198,,1794.61,1794.61,141430.84,yes\n2026-10-12,,Przelew przychodzący FV/308/2026 Od: Ogrody Mazowsze Sp. z o.o.,6810944721,,40662.99,40662.99,182093.83,yes\n2026-10-12,,BLIK przelew na telefon,5533612413,,142.76,142.76,182236.59,yes\n2026-10-13,,\"Płatność kartą Allegro EUR 120,00 Kurs 4,3110\",3943842675,2063.08,,-2063.08,180173.51,yes\n"
+}

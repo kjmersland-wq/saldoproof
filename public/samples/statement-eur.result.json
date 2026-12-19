@@ -1,0 +1,420 @@
+{
+ "verified": true,
+ "status": "verified",
+ "engine": {
+  "name": "saldoproof-engine",
+  "version": "1.0.0"
+ },
+ "processing": {
+  "in_memory": true,
+  "retention": "none",
+  "pages": 2,
+  "duration_ms": 102.1,
+  "precomputed": true
+ },
+ "statement": {
+  "account_holder": "Brandt & Söhne Feinmechanik GmbH",
+  "iban": "DE12370502990012345678",
+  "iban_valid": true,
+  "currency": "EUR",
+  "currency_source": "stated",
+  "period_start": "2026-10-01",
+  "period_end": "2026-10-31",
+  "decimal_style": "comma",
+  "date_format": "DD.MM.YYYY",
+  "columns": [
+   {
+    "kind": "date",
+    "label": "Buchungstag",
+    "x0": 40.0,
+    "x1": 87.9
+   },
+   {
+    "kind": "value_date",
+    "label": "Wertstellung",
+    "x0": 102.0,
+    "x1": 147.4
+   },
+   {
+    "kind": "description",
+    "label": "Verwendungszweck",
+    "x0": 166.0,
+    "x1": 237.3
+   },
+   {
+    "kind": "reference",
+    "label": "Referenz",
+    "x0": 330.0,
+    "x1": 361.7
+   },
+   {
+    "kind": "amount",
+    "label": "Betrag",
+    "x0": 446.2,
+    "x1": 470.0
+   },
+   {
+    "kind": "balance",
+    "label": "Saldo",
+    "x0": 534.9,
+    "x1": 555.3
+   }
+  ]
+ },
+ "summary": {
+  "opening_balance": "96318.52",
+  "opening_source": "stated_summary",
+  "total_credits": "142903.29",
+  "total_debits": "124083.14",
+  "credit_count": 4,
+  "debit_count": 37,
+  "net_change": "18820.15",
+  "calculated_closing": "115138.67",
+  "stated_closing": "115138.67",
+  "closing_source": "stated_summary",
+  "discrepancy": "0.00",
+  "tolerance": "0.01",
+  "transaction_count": 41,
+  "rows_verified": 41,
+  "rows_failed": 0,
+  "rows_unchecked": 0
+ },
+ "first_failure": null,
+ "row_checks": [
+  {
+   "index": 1,
+   "ok": true
+  },
+  {
+   "index": 2,
+   "ok": true
+  },
+  {
+   "index": 3,
+   "ok": true
+  },
+  {
+   "index": 4,
+   "ok": true
+  },
+  {
+   "index": 5,
+   "ok": true
+  },
+  {
+   "index": 6,
+   "ok": true
+  },
+  {
+   "index": 7,
+   "ok": true
+  },
+  {
+   "index": 8,
+   "ok": true
+  },
+  {
+   "index": 9,
+   "ok": true
+  },
+  {
+   "index": 10,
+   "ok": true
+  },
+  {
+   "index": 11,
+   "ok": true
+  },
+  {
+   "index": 12,
+   "ok": true
+  },
+  {
+   "index": 13,
+   "ok": true
+  },
+  {
+   "index": 14,
+   "ok": true
+  },
+  {
+   "index": 15,
+   "ok": true
+  },
+  {
+   "index": 16,
+   "ok": true
+  },
+  {
+   "index": 17,
+   "ok": true
+  },
+  {
+   "index": 18,
+   "ok": true
+  },
+  {
+   "index": 19,
+   "ok": true
+  },
+  {
+   "index": 20,
+   "ok": true
+  },
+  {
+   "index": 21,
+   "ok": true
+  },
+  {
+   "index": 22,
+   "ok": true
+  },
+  {
+   "index": 23,
+   "ok": true
+  },
+  {
+   "index": 24,
+   "ok": true
+  },
+  {
+   "index": 25,
+   "ok": true
+  },
+  {
+   "index": 26,
+   "ok": true
+  },
+  {
+   "index": 27,
+   "ok": true
+  },
+  {
+   "index": 28,
+   "ok": true
+  },
+  {
+   "index": 29,
+   "ok": true
+  },
+  {
+   "index": 30,
+   "ok": true
+  },
+  {
+   "index": 31,
+   "ok": true
+  },
+  {
+   "index": 32,
+   "ok": true
+  },
+  {
+   "index": 33,
+   "ok": true
+  },
+  {
+   "index": 34,
+   "ok": true
+  },
+  {
+   "index": 35,
+   "ok": true
+  },
+  {
+   "index": 36,
+   "ok": true
+  },
+  {
+   "index": 37,
+   "ok": true
+  },
+  {
+   "index": 38,
+   "ok": true
+  },
+  {
+   "index": 39,
+   "ok": true
+  },
+  {
+   "index": 40,
+   "ok": true
+  },
+  {
+   "index": 41,
+   "ok": true
+  }
+ ],
+ "transactions": [
+  {
+   "index": 1,
+   "page": 1,
+   "date": "2026-10-01",
+   "value_date": "2026-10-03",
+   "description": "SEPA-Überweisung Lieferant Würth Rg. 88231 vom 02.10.2026",
+   "reference": "77703277",
+   "debit": "5491.53",
+   "credit": null,
+   "amount": "-5491.53",
+   "balance": "90826.99",
+   "expected_balance": "90826.99",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 2,
+   "page": 1,
+   "date": "2026-10-03",
+   "value_date": "2026-10-05",
+   "description": "Dauerauftrag Miete Lager Köln",
+   "reference": "98253483",
+   "debit": "4250.00",
+   "credit": null,
+   "amount": "-4250.00",
+   "balance": "86576.99",
+   "expected_balance": "86576.99",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 3,
+   "page": 1,
+   "date": "2026-10-04",
+   "value_date": "2026-10-04",
+   "description": "SEPA-Lastschrift DATEV eG",
+   "reference": "67974406",
+   "debit": "403.37",
+   "credit": null,
+   "amount": "-403.37",
+   "balance": "86173.62",
+   "expected_balance": "86173.62",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 4,
+   "page": 1,
+   "date": "2026-10-04",
+   "value_date": "2026-10-06",
+   "description": "Kartenzahlung Bahn BC",
+   "reference": "35794592",
+   "debit": "278.58",
+   "credit": null,
+   "amount": "-278.58",
+   "balance": "85895.04",
+   "expected_balance": "85895.04",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 5,
+   "page": 1,
+   "date": "2026-10-04",
+   "value_date": "2026-10-04",
+   "description": "Gutschrift Rechnung RE-2026-1185 Kunde: Weber Logistik AG",
+   "reference": "49379257",
+   "debit": null,
+   "credit": "32004.79",
+   "amount": "32004.79",
+   "balance": "117899.83",
+   "expected_balance": "117899.83",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 6,
+   "page": 1,
+   "date": "2026-10-04",
+   "value_date": "2026-10-06",
+   "description": "SEPA-Überweisung Lieferant Würth Rg. 88231 vom 02.10.2026",
+   "reference": "59626254",
+   "debit": "13098.44",
+   "credit": null,
+   "amount": "-13098.44",
+   "balance": "104801.39",
+   "expected_balance": "104801.39",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 7,
+   "page": 1,
+   "date": "2026-10-06",
+   "value_date": "2026-10-06",
+   "description": "SEPA-Lastschrift DATEV eG",
+   "reference": "97850181",
+   "debit": "822.37",
+   "credit": null,
+   "amount": "-822.37",
+   "balance": "103979.02",
+   "expected_balance": "103979.02",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 8,
+   "page": 1,
+   "date": "2026-10-06",
+   "value_date": "2026-10-06",
+   "description": "Kartenzahlung Lufthansa NOK 4.800,00 Kurs 0,0852",
+   "reference": "15403800",
+   "debit": "1936.62",
+   "credit": null,
+   "amount": "-1936.62",
+   "balance": "102042.40",
+   "expected_balance": "102042.40",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 9,
+   "page": 1,
+   "date": "2026-10-07",
+   "value_date": "2026-10-07",
+   "description": "SEPA-Lastschrift Telekom Deutschland",
+   "reference": "98162376",
+   "debit": "171.20",
+   "credit": null,
+   "amount": "-171.20",
+   "balance": "101871.20",
+   "expected_balance": "101871.20",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 10,
+   "page": 1,
+   "date": "2026-10-07",
+   "value_date": "2026-10-09",
+   "description": "SEPA-Lastschrift Telekom Deutschland",
+   "reference": "61790138",
+   "debit": "236.52",
+   "credit": null,
+   "amount": "-236.52",
+   "balance": "101634.68",
+   "expected_balance": "101634.68",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  }
+ ],
+ "flagged_rows": [],
+ "access": {
+  "unlocked": false,
+  "preview_limit": 10,
+  "visible_rows": 10,
+  "locked_rows": 31
+ },
+ "warnings": [],
+ "csv_preview": "Date,Value date,Description,Reference,Debit,Credit,Amount,Balance,Row verified\n2026-10-01,2026-10-03,SEPA-Überweisung Lieferant Würth Rg. 88231 vom 02.10.2026,77703277,5491.53,,-5491.53,90826.99,yes\n2026-10-03,2026-10-05,Dauerauftrag Miete Lager Köln,98253483,4250.00,,-4250.00,86576.99,yes\n2026-10-04,2026-10-04,SEPA-Lastschrift DATEV eG,67974406,403.37,,-403.37,86173.62,yes\n2026-10-04,2026-10-06,Kartenzahlung Bahn BC,35794592,278.58,,-278.58,85895.04,yes\n2026-10-04,2026-10-04,Gutschrift Rechnung RE-2026-1185 Kunde: Weber Logistik AG,49379257,,32004.79,32004.79,117899.83,yes\n2026-10-04,2026-10-06,SEPA-Überweisung Lieferant Würth Rg. 88231 vom 02.10.2026,59626254,13098.44,,-13098.44,104801.39,yes\n2026-10-06,2026-10-06,SEPA-Lastschrift DATEV eG,97850181,822.37,,-822.37,103979.02,yes\n2026-10-06,2026-10-06,\"Kartenzahlung Lufthansa NOK 4.800,00 Kurs 0,0852\",15403800,1936.62,,-1936.62,102042.40,yes\n2026-10-07,2026-10-07,SEPA-Lastschrift Telekom Deutschland,98162376,171.20,,-171.20,101871.20,yes\n2026-10-07,2026-10-09,SEPA-Lastschrift Telekom Deutschland,61790138,236.52,,-236.52,101634.68,yes\n"
+}

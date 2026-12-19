@@ -1,0 +1,3 @@
+# Runtime dependencies for the Vercel Python function (api/verify.py).
+# Keep this minimal: everything listed here ships in the serverless bundle.
+pdfplumber==0.11.11

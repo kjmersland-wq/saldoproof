@@ -1,0 +1,167 @@
+import { Check, Lock, X } from "lucide-react";
+import { euDate, money } from "@/lib/format";
+import type { LedgerRow, VerifyResult } from "@/lib/types";
+
+const SKELETON_ROWS = 6;
+
+export function LedgerTable({ result, onUnlock }: { result: VerifyResult; onUnlock: () => void }) {
+  const ccy = result.statement.currency;
+  const rows = result.transactions;
+  const locked = result.access.locked_rows;
+  const flagged = result.flagged_rows ?? [];
+
+  return (
+    <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-3.5">
+        <div>
+          <h3 className="text-[14px] font-semibold text-ink">Structured ledger</h3>
+          <p className="text-[12px] text-muted">
+            <span className="num">{result.summary.transaction_count}</span> transactions extracted ·{" "}
+            <span className="num">{result.processing.pages}</span> page{result.processing.pages === 1 ? "" : "s"} ·
+            each balance proven against the row above
+          </p>
+        </div>
+        <RowStrip result={result} />
+      </div>
+
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[860px] border-collapse text-[12.5px]">
+          <thead>
+            <tr className="border-b border-line bg-canvas/70 text-left text-[10.5px] font-semibold uppercase tracking-[0.08em] text-muted">
+              <th className="w-12 py-2.5 pl-5 pr-2 font-semibold">#</th>
+              <th className="w-28 px-3 py-2.5 font-semibold">Date</th>
+              <th className="px-3 py-2.5 font-semibold">Description</th>
+              <th className="w-36 px-3 py-2.5 font-semibold">Reference</th>
+              <th className="w-32 px-3 py-2.5 text-right font-semibold">Debit</th>
+              <th className="w-32 px-3 py-2.5 text-right font-semibold">Credit</th>
+              <th className="w-36 px-3 py-2.5 text-right font-semibold">Running balance</th>
+              <th className="w-14 py-2.5 pl-2 pr-5 text-center font-semibold">Proof</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <Row key={r.index} r={r} ccy={ccy} />
+            ))}
+
+            {flagged.length > 0 && (
+              <>
+                <tr className="border-b border-crimson-line bg-crimson-soft/50">
+                  <td colSpan={8} className="px-5 py-2 text-[11.5px] font-medium text-crimson">
+                    Outside the free preview — disclosed because {flagged.length === 1 ? "it breaks" : "they break"} the
+                    balance chain
+                  </td>
+                </tr>
+                {flagged.map((r) => (
+                  <Row key={`f-${r.index}`} r={r} ccy={ccy} />
+                ))}
+              </>
+            )}
+
+            {locked > 0 &&
+              Array.from({ length: Math.min(SKELETON_ROWS, locked) }).map((_, i) => (
+                <tr key={`locked-${i}`} aria-hidden="true" className="border-b border-line/70" style={{ opacity: 1 - i * 0.14 }}>
+                  <td className="num py-3 pl-5 pr-2 text-[11px] text-subtle">
+                    {String(rows.length + i + 1).padStart(2, "0")}
+                  </td>
+                  {[18, 64, 24, 16, 16, 20].map((w, j) => (
+                    <td key={j} className={`px-3 py-3 ${j >= 3 ? "text-right" : ""}`}>
+                      <span className="inline-block h-2.5 rounded-sm bg-line" style={{ width: `${w * 1.6}px` }} />
+                    </td>
+                  ))}
+                  <td className="py-3 pl-2 pr-5 text-center">
+                    <Lock className="mx-auto h-3.5 w-3.5 text-subtle" />
+                  </td>
+                </tr>
+              ))}
+          </tbody>
+        </table>
+      </div>
+
+      {locked > 0 && (
+        <div className="relative -mt-24 bg-gradient-to-b from-transparent via-surface/95 to-surface px-5 pb-6 pt-16 text-center">
+          <div className="mx-auto max-w-md">
+            <p className="text-[14px] font-semibold text-ink">
+              <span className="num">{locked}</span> more extracted rows are ready
+            </p>
+            <p className="mt-1 text-[12.5px] text-muted">
+              The balance proof above already covers all {result.summary.transaction_count} rows. Unlock Pro to view and
+              export the complete multi-page ledger.
+            </p>
+            <button
+              type="button"
+              onClick={onUnlock}
+              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-[13px] font-semibold text-white shadow-sm transition-colors hover:bg-navy-hover"
+            >
+              <Lock className="h-3.5 w-3.5" /> Unlock full ledger
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Row({ r, ccy }: { r: LedgerRow; ccy: string | null }) {
+  const bad = r.row_verified === false;
+  return (
+    <tr
+      className={`border-b border-line/70 align-top transition-colors ${bad ? "bg-crimson-soft/80" : "hover:bg-canvas"}`}
+    >
+      <td className="num py-2.5 pl-5 pr-2 text-[11px] text-subtle">{String(r.index).padStart(2, "0")}</td>
+      <td className="num whitespace-nowrap px-3 py-2.5 text-ink-soft">{euDate(r.date)}</td>
+      <td className="px-3 py-2.5 text-ink">
+        <span className="line-clamp-2">{r.description}</span>
+        {bad && (
+          <span className="num mt-1 block text-[11px] text-crimson">
+            expected {money(r.expected_balance, ccy)} · off by {money(r.row_diff, ccy, { signed: true })}
+          </span>
+        )}
+      </td>
+      <td className="num truncate px-3 py-2.5 text-[11.5px] text-muted">{r.reference || "—"}</td>
+      <td className="num whitespace-nowrap px-3 py-2.5 text-right text-ink">{r.debit ? money(r.debit, ccy) : ""}</td>
+      <td className="num whitespace-nowrap px-3 py-2.5 text-right text-ink">{r.credit ? money(r.credit, ccy) : ""}</td>
+      <td className={`num whitespace-nowrap px-3 py-2.5 text-right font-medium ${bad ? "text-crimson" : "text-ink"}`}>
+        {money(r.balance, ccy)}
+      </td>
+      <td className="py-2.5 pl-2 pr-5 text-center">
+        <RowMark ok={r.row_verified} />
+      </td>
+    </tr>
+  );
+}
+
+function RowMark({ ok }: { ok: boolean | null }) {
+  if (ok === null) return <span className="text-[11px] text-subtle">—</span>;
+  return ok ? (
+    <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-proof-soft text-proof" title="Balance chain verified">
+      <Check className="h-3 w-3" strokeWidth={3} />
+    </span>
+  ) : (
+    <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-crimson text-white" title="Balance mismatch">
+      <X className="h-3 w-3" strokeWidth={3} />
+    </span>
+  );
+}
+
+/** One tick per row: the whole statement's proof at a glance, including locked rows. */
+function RowStrip({ result }: { result: VerifyResult }) {
+  const visible = result.access.visible_rows;
+  return (
+    <div className="flex items-center gap-3">
+      <div className="flex max-w-[280px] flex-wrap gap-[3px]" aria-label="Row-level proof">
+        {result.row_checks.map((c) => (
+          <span
+            key={c.index}
+            title={`Row ${c.index}: ${c.ok === null ? "no running balance" : c.ok ? "verified" : "mismatch"}`}
+            className={`h-3 w-[5px] rounded-[1.5px] ${
+              c.ok === false ? "bg-crimson" : c.ok ? (c.index <= visible ? "bg-proof" : "bg-proof/45") : "bg-line-strong"
+            }`}
+          />
+        ))}
+      </div>
+      <span className="num whitespace-nowrap text-[11.5px] text-muted">
+        {result.summary.rows_verified}/{result.summary.transaction_count}
+      </span>
+    </div>
+  );
+}

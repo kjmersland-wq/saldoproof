@@ -1,0 +1,402 @@
+{
+ "verified": true,
+ "status": "verified",
+ "engine": {
+  "name": "saldoproof-engine",
+  "version": "1.0.0"
+ },
+ "processing": {
+  "in_memory": true,
+  "retention": "none",
+  "pages": 2,
+  "duration_ms": 76.3,
+  "precomputed": true
+ },
+ "statement": {
+  "account_holder": "Ekholm Bygg & Montage AB",
+  "iban": "SE4550000000058398257466",
+  "iban_valid": true,
+  "currency": "SEK",
+  "currency_source": "stated",
+  "period_start": "2026-10-01",
+  "period_end": "2026-10-31",
+  "decimal_style": "comma",
+  "date_format": "YYYY-MM-DD",
+  "columns": [
+   {
+    "kind": "date",
+    "label": "Bokföringsdag",
+    "x0": 40.0,
+    "x1": 92.9
+   },
+   {
+    "kind": "description",
+    "label": "Text",
+    "x0": 122.0,
+    "x1": 137.4
+   },
+   {
+    "kind": "reference",
+    "label": "Referens",
+    "x0": 330.0,
+    "x1": 362.1
+   },
+   {
+    "kind": "amount",
+    "label": "Belopp",
+    "x0": 444.6,
+    "x1": 470.0
+   },
+   {
+    "kind": "balance",
+    "label": "Saldo",
+    "x0": 534.9,
+    "x1": 555.3
+   }
+  ]
+ },
+ "summary": {
+  "opening_balance": "412906.15",
+  "opening_source": "stated_summary",
+  "total_credits": "135253.77",
+  "total_debits": "396251.62",
+  "credit_count": 9,
+  "debit_count": 29,
+  "net_change": "-260997.85",
+  "calculated_closing": "151908.30",
+  "stated_closing": "151908.30",
+  "closing_source": "stated_summary",
+  "discrepancy": "0.00",
+  "tolerance": "0.01",
+  "transaction_count": 38,
+  "rows_verified": 38,
+  "rows_failed": 0,
+  "rows_unchecked": 0
+ },
+ "first_failure": null,
+ "row_checks": [
+  {
+   "index": 1,
+   "ok": true
+  },
+  {
+   "index": 2,
+   "ok": true
+  },
+  {
+   "index": 3,
+   "ok": true
+  },
+  {
+   "index": 4,
+   "ok": true
+  },
+  {
+   "index": 5,
+   "ok": true
+  },
+  {
+   "index": 6,
+   "ok": true
+  },
+  {
+   "index": 7,
+   "ok": true
+  },
+  {
+   "index": 8,
+   "ok": true
+  },
+  {
+   "index": 9,
+   "ok": true
+  },
+  {
+   "index": 10,
+   "ok": true
+  },
+  {
+   "index": 11,
+   "ok": true
+  },
+  {
+   "index": 12,
+   "ok": true
+  },
+  {
+   "index": 13,
+   "ok": true
+  },
+  {
+   "index": 14,
+   "ok": true
+  },
+  {
+   "index": 15,
+   "ok": true
+  },
+  {
+   "index": 16,
+   "ok": true
+  },
+  {
+   "index": 17,
+   "ok": true
+  },
+  {
+   "index": 18,
+   "ok": true
+  },
+  {
+   "index": 19,
+   "ok": true
+  },
+  {
+   "index": 20,
+   "ok": true
+  },
+  {
+   "index": 21,
+   "ok": true
+  },
+  {
+   "index": 22,
+   "ok": true
+  },
+  {
+   "index": 23,
+   "ok": true
+  },
+  {
+   "index": 24,
+   "ok": true
+  },
+  {
+   "index": 25,
+   "ok": true
+  },
+  {
+   "index": 26,
+   "ok": true
+  },
+  {
+   "index": 27,
+   "ok": true
+  },
+  {
+   "index": 28,
+   "ok": true
+  },
+  {
+   "index": 29,
+   "ok": true
+  },
+  {
+   "index": 30,
+   "ok": true
+  },
+  {
+   "index": 31,
+   "ok": true
+  },
+  {
+   "index": 32,
+   "ok": true
+  },
+  {
+   "index": 33,
+   "ok": true
+  },
+  {
+   "index": 34,
+   "ok": true
+  },
+  {
+   "index": 35,
+   "ok": true
+  },
+  {
+   "index": 36,
+   "ok": true
+  },
+  {
+   "index": 37,
+   "ok": true
+  },
+  {
+   "index": 38,
+   "ok": true
+  }
+ ],
+ "transactions": [
+  {
+   "index": 1,
+   "page": 1,
+   "date": "2026-10-02",
+   "value_date": null,
+   "description": "Swish företag",
+   "reference": "6167097",
+   "debit": null,
+   "credit": "1163.75",
+   "amount": "1163.75",
+   "balance": "414069.90",
+   "expected_balance": "414069.90",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 2,
+   "page": 1,
+   "date": "2026-10-04",
+   "value_date": null,
+   "description": "Inbetalning faktura 6102 Malmö Bygghandel AB",
+   "reference": "1997526",
+   "debit": null,
+   "credit": "15494.76",
+   "amount": "15494.76",
+   "balance": "429564.66",
+   "expected_balance": "429564.66",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 3,
+   "page": 1,
+   "date": "2026-10-04",
+   "value_date": null,
+   "description": "Kortköp Hilti Svenska AB EUR 412,00 Kurs 11,4210",
+   "reference": "5640702",
+   "debit": "8084.97",
+   "credit": null,
+   "amount": "-8084.97",
+   "balance": "421479.69",
+   "expected_balance": "421479.69",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 4,
+   "page": 1,
+   "date": "2026-10-04",
+   "value_date": null,
+   "description": "Kortköp Bauhaus Sisjön",
+   "reference": "8876871",
+   "debit": "6012.75",
+   "credit": null,
+   "amount": "-6012.75",
+   "balance": "415466.94",
+   "expected_balance": "415466.94",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 5,
+   "page": 1,
+   "date": "2026-10-04",
+   "value_date": null,
+   "description": "Swish företag",
+   "reference": "9244108",
+   "debit": null,
+   "credit": "7662.11",
+   "amount": "7662.11",
+   "balance": "423129.05",
+   "expected_balance": "423129.05",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 6,
+   "page": 1,
+   "date": "2026-10-04",
+   "value_date": null,
+   "description": "Bankgiro Fortnox AB",
+   "reference": "6461462",
+   "debit": "1081.99",
+   "credit": null,
+   "amount": "-1081.99",
+   "balance": "422047.06",
+   "expected_balance": "422047.06",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 7,
+   "page": 1,
+   "date": "2026-10-04",
+   "value_date": null,
+   "description": "Bankgiro Fortnox AB",
+   "reference": "3990953",
+   "debit": "2454.84",
+   "credit": null,
+   "amount": "-2454.84",
+   "balance": "419592.22",
+   "expected_balance": "419592.22",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 8,
+   "page": 1,
+   "date": "2026-10-05",
+   "value_date": null,
+   "description": "Swish företag",
+   "reference": "2233510",
+   "debit": null,
+   "credit": "6973.19",
+   "amount": "6973.19",
+   "balance": "426565.41",
+   "expected_balance": "426565.41",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 9,
+   "page": 1,
+   "date": "2026-10-07",
+   "value_date": null,
+   "description": "Kortköp Hilti Svenska AB EUR 412,00 Kurs 11,4210",
+   "reference": "1391383",
+   "debit": "16982.96",
+   "credit": null,
+   "amount": "-16982.96",
+   "balance": "409582.45",
+   "expected_balance": "409582.45",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  },
+  {
+   "index": 10,
+   "page": 1,
+   "date": "2026-10-08",
+   "value_date": null,
+   "description": "Kortköp Biltema Bäckebol",
+   "reference": "7209157",
+   "debit": "249.61",
+   "credit": null,
+   "amount": "-249.61",
+   "balance": "409332.84",
+   "expected_balance": "409332.84",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null
+  }
+ ],
+ "flagged_rows": [],
+ "access": {
+  "unlocked": false,
+  "preview_limit": 10,
+  "visible_rows": 10,
+  "locked_rows": 28
+ },
+ "warnings": [],
+ "csv_preview": "Date,Value date,Description,Reference,Debit,Credit,Amount,Balance,Row verified\n2026-10-02,,Swish företag,6167097,,1163.75,1163.75,414069.90,yes\n2026-10-04,,Inbetalning faktura 6102 Malmö Bygghandel AB,1997526,,15494.76,15494.76,429564.66,yes\n2026-10-04,,\"Kortköp Hilti Svenska AB EUR 412,00 Kurs 11,4210\",5640702,8084.97,,-8084.97,421479.69,yes\n2026-10-04,,Kortköp Bauhaus Sisjön,8876871,6012.75,,-6012.75,415466.94,yes\n2026-10-04,,Swish företag,9244108,,7662.11,7662.11,423129.05,yes\n2026-10-04,,Bankgiro Fortnox AB,6461462,1081.99,,-1081.99,422047.06,yes\n2026-10-04,,Bankgiro Fortnox AB,3990953,2454.84,,-2454.84,419592.22,yes\n2026-10-05,,Swish företag,2233510,,6973.19,6973.19,426565.41,yes\n2026-10-07,,\"Kortköp Hilti Svenska AB EUR 412,00 Kurs 11,4210\",1391383,16982.96,,-16982.96,409582.45,yes\n2026-10-08,,Kortköp Biltema Bäckebol,7209157,249.61,,-249.61,409332.84,yes\n"
+}
