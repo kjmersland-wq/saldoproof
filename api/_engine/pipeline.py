@@ -46,6 +46,7 @@ def _txn_json(t: Transaction, rec: Reconciliation) -> dict:
         "row_verified": check.ok,
         "row_diff": fmt(check.diff),
         "diagnosis": check.diagnosis,
+        "diagnosis_code": check.diagnosis_code,
     }
 
 
@@ -76,6 +77,7 @@ def build_payload(stmt: ParsedStatement, rec: Reconciliation, *, unlocked: bool,
             "code": "ROW_MISMATCH",
             "severity": "error",
             "row": first_fail.index,
+            "params": {"row": first_fail.index, "page": fail_txn.page},
             "message": f"Row {first_fail.index} (page {fail_txn.page}, {fail_txn.date.isoformat()}): expected balance "
             f"{fmt(first_fail.expected)}, statement prints {fmt(first_fail.stated)} "
             f"(off by {fmt(first_fail.diff)}). {first_fail.diagnosis}",
@@ -131,6 +133,7 @@ def build_payload(stmt: ParsedStatement, rec: Reconciliation, *, unlocked: bool,
                 "stated": fmt(first_fail.stated),
                 "diff": fmt(first_fail.diff),
                 "diagnosis": first_fail.diagnosis,
+                "diagnosis_code": first_fail.diagnosis_code,
             }
             if first_fail
             else None

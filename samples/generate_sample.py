@@ -6,6 +6,7 @@ Four layouts exercise different parsing paths of the engine:
   nok  Norwegian  DD.MM.YYYY  separate Ut/Inn columns  "1 250,50"   page carry lines
   sek  Swedish    YYYY-MM-DD  one signed Belopp column "-1 250,50"
   eur  German     DD.MM.YYYY  signed Betrag, trailing sign "1.250,50-"  value-date column
+  dkk  Danish     DD.MM.YYYY  one signed Beløb column "-1.250,50"   value-date column
   pln  Polish     DD/MM/YYYY  Obciążenia/Uznania columns, Polish diacritics
 
 plus ``nok-tampered``: the NOK statement with one amount altered by a digit
@@ -265,6 +266,30 @@ def build_pln(rng: random.Random) -> list[Txn]:
     return out
 
 
+def build_dkk(rng: random.Random) -> list[Txn]:
+    pool = [
+        ("Indbetaling faktura {n}", (5_500_00, 86_000_00), 1, ["Fra: Aarhus Kommune", "Fra: Nordhavn Ejendomme A/S", "Fra: Vestergaard Tandklinik ApS"]),
+        ("Dankort-køb Bauhaus Valby", (240_00, 6_400_00), -1, None),
+        ("Betalingsservice TDC Erhverv", (399_00, 1_890_00), -1, None),
+        ("Betalingsservice Ørsted Salg & Service", (1_200_00, 6_800_00), -1, None),
+        ("MobilePay Erhverv udbetaling", (300_00, 8_500_00), 1, ["MobilePay-nr. 74120"]),
+        ("Overførsel e-conomic abonnement", (299_00, 1_199_00), -1, None),
+        ("Visa-køb SAS Scandinavian Airlines", (1_100_00, 7_900_00), -1, ["NOK 4.250,00  Kurs 0,6438"]),
+        ("Leverandørbetaling Sanistål A/S", (3_400_00, 41_000_00), -1, None),
+    ]
+    out = []
+    n = 2200
+    for d in _days(date(2026, 10, 1), 33, rng):
+        text, (lo, hi), sign, details = rng.choice(pool)
+        n += 1
+        out.append(Txn(d, text.format(n=n), f"{rng.randint(10**5, 10**6 - 1)}", sign * rng.randint(lo, hi),
+                       rng.choice(details) if details else None))
+        out[-1].value_date = d
+    out.insert(14, Txn(out[13].date, "Skattestyrelsen A-skat og AM-bidrag", "SKAT1026", -61_480_00, "Periode 10/2026", out[13].date))
+    out.insert(26, Txn(out[25].date, "Lønoverførsel oktober", "LON1026", -128_350_00, "7 medarbejdere", out[25].date))
+    return out
+
+
 def d_dot(d: date) -> str:
     return d.strftime("%d.%m.%Y")
 
@@ -343,7 +368,21 @@ def layouts() -> dict[str, Layout]:
         opening_row_label="Saldo początkowe",
     )
     pln.txns = build_pln(rng)
-    return {"nok": nok, "sek": sek, "eur": eur, "pln": pln}
+    dkk = Layout(
+        code="dkk", currency="DKK", bank="Øresund Sparekasse",
+        bank_lines=["Havnegade 21, 1058 København K", "CVR 31 44 28 07  ·  oresund-sparekasse.example"],
+        title="Kontoudtog", page_word="Side {n} af {m}", holder_label="Kontohaver",
+        holder="Lindholm Arkitekter ApS", org_line="CVR 40 61 22 93  ·  Bredgade 30, 1260 København K",
+        iban_label="IBAN", iban=iban("DK", "30000012345678"), bic="ORSPDKKK", currency_label="Valuta",
+        period_label="Periode", summary={"opening": "Indgående saldo", "in": "Indsat i alt",
+                                         "out": "Hævet i alt", "closing": "Udgående saldo"},
+        columns=[Col("date", "Dato", MARGIN), Col("text", "Tekst", MARGIN + 58),
+                 Col("value_date", "Rentedato", 268), Col("ref", "Bilag", 318),
+                 Col("amount", "Beløb", 470, True), Col("balance", "Saldo", PAGE_W - MARGIN, True)],
+        date_fmt=d_dot, money=fmt_dot, signed_column=True, opening_cents=173_640_25,
+    )
+    dkk.txns = build_dkk(random.Random(20261101))
+    return {"nok": nok, "sek": sek, "dkk": dkk, "eur": eur, "pln": pln}
 
 
 # ----------------------------------------------------------------- render

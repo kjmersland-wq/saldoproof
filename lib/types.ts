@@ -9,6 +9,7 @@ export interface EngineWarning {
   severity: Severity;
   message: string;
   row?: number;
+  params?: Record<string, string | number>;
 }
 
 export interface LedgerRow {
@@ -26,6 +27,7 @@ export interface LedgerRow {
   row_verified: boolean | null;
   row_diff: Money;
   diagnosis: string | null;
+  diagnosis_code: string | null;
 }
 
 export interface VerifyResult {
@@ -76,6 +78,7 @@ export interface VerifyResult {
     stated: Money;
     diff: Money;
     diagnosis: string | null;
+    diagnosis_code: string | null;
   } | null;
   row_checks: { index: number; ok: boolean | null }[];
   transactions: LedgerRow[];

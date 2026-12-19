@@ -14,11 +14,29 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // In production Vercel routes /api/verify to the Python function in /api.
-  // In `next dev` we proxy it to `python scripts/dev_api.py`.
+  // English lives at the root: "/" and "/legal/*" are served by the [locale]=en routes.
+  // In production Vercel routes /api/* to the Python functions; in `next dev` we proxy
+  // them to `python scripts/dev_api.py`.
   async rewrites() {
-    if (process.env.NODE_ENV !== "development") return [];
-    return [{ source: "/api/verify", destination: `${API_ORIGIN}/api/verify` }];
+    const locale = [
+      { source: "/", destination: "/en" },
+      { source: "/legal/:doc", destination: "/en/legal/:doc" },
+    ];
+    if (process.env.NODE_ENV !== "development") return { beforeFiles: locale };
+    return {
+      beforeFiles: [
+        ...locale,
+        { source: "/api/verify", destination: `${API_ORIGIN}/api/verify` },
+        { source: "/api/activate-license", destination: `${API_ORIGIN}/api/activate-license` },
+      ],
+    };
+  },
+  // Keep a single URL per page: /en is the root.
+  async redirects() {
+    return [
+      { source: "/en", destination: "/", permanent: true },
+      { source: "/en/:path*", destination: "/:path*", permanent: true },
+    ];
   },
   async headers() {
     return [

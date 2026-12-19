@@ -31,9 +31,9 @@ export function LogoMark({ className = "h-7 w-7" }: { className?: string }) {
   );
 }
 
-export function Logo() {
+export function Logo({ href = "/" }: { href?: string }) {
   return (
-    <a href="#top" className="flex items-center gap-2.5" aria-label="SaldoProof home">
+    <a href={href} className="flex shrink-0 items-center gap-2.5" aria-label="SaldoProof">
       <LogoMark className="h-8 w-8 drop-shadow-[0_1px_1px_rgb(15_23_42/0.15)]" />
       <span className="text-[17px] font-semibold tracking-[-0.02em] text-ink">
         Saldo<span className="text-muted font-medium">Proof</span>

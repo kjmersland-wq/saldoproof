@@ -23,6 +23,18 @@
     "total_out": 39625162,
     "tampered": null
   },
+  "dkk": {
+    "layout": "dkk",
+    "currency": "DKK",
+    "iban": "DK8030000012345678",
+    "transactions": 35,
+    "pages": 2,
+    "opening": 17364025,
+    "closing": 14346485,
+    "total_in": 33889904,
+    "total_out": 36907444,
+    "tampered": null
+  },
   "eur": {
     "layout": "eur",
     "currency": "EUR",

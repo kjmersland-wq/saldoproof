@@ -1,70 +1,66 @@
 "use client";
 
 import { AlertTriangle, ArrowRight, FileText, Lock, ScanLine, UploadCloud } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { MAX_UPLOAD_BYTES, SAMPLES, type SampleCode } from "@/lib/api";
-
-const STEPS = [
-  "Reading text layer with X/Y coordinates",
-  "Anchoring ledger columns to header geometry",
-  "Parsing European amounts and dates",
-  "Chaining running balances row by row",
-  "Reconciling opening + transactions = closing",
-];
+import { useCallback, useEffect, useState } from "react";
+import { useI18n } from "@/components/i18n/I18nProvider";
+import { MAX_UPLOAD_BYTES, SAMPLES } from "@/lib/api";
+import { LOCALE_META, type SampleCode } from "@/lib/i18n";
 
 interface Props {
   busy: boolean;
   busyLabel: string | null;
   error: string | null;
   onFile: (file: File) => void;
-  onSample: (code: SampleCode) => void;
+  onSample: (code: SampleCode | "nok-tampered") => void;
 }
 
 export function Dropzone({ busy, busyLabel, error, onFile, onSample }: Props) {
-  const input = useRef<HTMLInputElement>(null);
+  const { locale, dict } = useI18n();
+  const e = dict.engine;
   const [drag, setDrag] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
-  const [sample, setSample] = useState<(typeof SAMPLES)[number]["code"]>("nok");
+  const [sample, setSample] = useState<SampleCode>(LOCALE_META[locale].sample);
 
   const accept = useCallback(
     (file: File | undefined) => {
       if (!file) return;
       const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
-      if (!isPdf) return setLocalError("Only PDF bank statements are supported.");
-      if (file.size > MAX_UPLOAD_BYTES) return setLocalError("This PDF is larger than 4.4 MB.");
+      if (!isPdf) return setLocalError(dict.errors.notPdf);
+      if (file.size > MAX_UPLOAD_BYTES) return setLocalError(dict.errors.tooLarge);
       setLocalError(null);
       onFile(file);
     },
-    [onFile],
+    [onFile, dict],
   );
 
   const shownError = localError ?? error;
-  const active = SAMPLES.find((s) => s.code === sample)!;
+  const active = SAMPLES.find((s) => s.code === sample) ?? SAMPLES[0];
+  const [before, after] = e.footer.split("{code}");
 
   return (
     <div id="verify" className="scroll-mt-24 rounded-2xl border border-line bg-surface shadow-lift">
       <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
         <div className="flex items-center gap-2 text-[13px] font-semibold text-ink">
           <ScanLine className="h-4 w-4 text-muted" />
-          Verification engine
+          {e.title}
         </div>
-        <span className="num hidden text-[11px] text-muted sm:inline">PDF · ≤ 4.4 MB · digital statements</span>
+        <span className="num hidden text-[11px] text-muted sm:inline">{e.spec}</span>
       </div>
 
       <div className="p-5">
         {busy ? (
-          <Processing label={busyLabel} />
+          <Processing label={busyLabel} steps={e.steps} />
         ) : (
           <label
-            onDragOver={(e) => {
-              e.preventDefault();
+            onDragOver={(ev) => {
+              ev.preventDefault();
               setDrag(true);
             }}
             onDragLeave={() => setDrag(false)}
-            onDrop={(e) => {
-              e.preventDefault();
+            onDrop={(ev) => {
+              ev.preventDefault();
               setDrag(false);
-              accept(e.dataTransfer.files?.[0]);
+              accept(ev.dataTransfer.files?.[0]);
             }}
             className={`group relative flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed px-6 py-10 text-center transition-all ${
               drag
@@ -73,22 +69,21 @@ export function Dropzone({ busy, busyLabel, error, onFile, onSample }: Props) {
             }`}
           >
             <input
-              ref={input}
               type="file"
               accept="application/pdf,.pdf"
               className="sr-only"
-              onChange={(e) => {
-                accept(e.target.files?.[0]);
-                e.target.value = "";
+              onChange={(ev) => {
+                accept(ev.target.files?.[0]);
+                ev.target.value = "";
               }}
             />
             <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface shadow-sm transition-transform group-hover:-translate-y-0.5">
               <UploadCloud className="h-5 w-5 text-ink" strokeWidth={1.75} />
             </div>
-            <p className="text-[15px] font-semibold text-ink">Drop a bank statement PDF</p>
+            <p className="text-[15px] font-semibold text-ink">{e.dropTitle}</p>
             <p className="mt-1 text-[13px] text-muted">
-              or <span className="font-medium text-ink underline decoration-line-strong underline-offset-4">browse files</span>
-              {" "}— processed in memory, never stored
+              {e.dropOr}{" "}
+              <span className="font-medium text-ink underline decoration-line-strong underline-offset-4">{e.browse}</span> {e.dropSuffix}
             </p>
           </label>
         )}
@@ -102,18 +97,19 @@ export function Dropzone({ busy, busyLabel, error, onFile, onSample }: Props) {
 
         <div className="my-5 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.14em] text-subtle">
           <span className="h-px flex-1 bg-line" />
-          No PDF at hand
+          {e.divider}
           <span className="h-px flex-1 bg-line" />
         </div>
 
         <div className="rounded-xl border border-line bg-canvas/60 p-3">
-          <div className="mb-3 flex items-center gap-1 rounded-lg border border-line bg-surface p-1" role="radiogroup" aria-label="Sample statement">
+          <div className="mb-3 flex items-center gap-1 rounded-lg border border-line bg-surface p-1" role="radiogroup" aria-label={e.sampleAria}>
             {SAMPLES.map((s) => (
               <button
                 key={s.code}
                 type="button"
                 role="radio"
                 aria-checked={sample === s.code}
+                title={e.countries[s.code]}
                 onClick={() => setSample(s.code)}
                 className={`num flex-1 rounded-md py-1.5 text-[12px] font-medium transition-colors ${
                   sample === s.code ? "bg-navy text-white shadow-sm" : "text-muted hover:text-ink"
@@ -130,11 +126,11 @@ export function Dropzone({ busy, busyLabel, error, onFile, onSample }: Props) {
             className="flex w-full items-center justify-between gap-3 rounded-lg bg-navy px-4 py-3 text-left text-white shadow-sm transition-colors hover:bg-navy-hover disabled:opacity-60"
           >
             <span className="flex items-center gap-3">
-              <FileText className="h-4 w-4 text-white/70" />
+              <FileText className="h-4 w-4 shrink-0 text-white/70" />
               <span>
-                <span className="block text-[13.5px] font-semibold">Load Sample European Bank Statement</span>
+                <span className="block text-[13.5px] font-semibold">{e.sampleButton}</span>
                 <span className="block text-[11.5px] text-white/60">
-                  {active.bank} · {active.label} · fictional data
+                  {active.bank} · {e.countries[active.code]} · {e.fictional}
                 </span>
               </span>
             </span>
@@ -146,7 +142,7 @@ export function Dropzone({ busy, busyLabel, error, onFile, onSample }: Props) {
             onClick={() => onSample("nok-tampered")}
             className="mt-2 w-full rounded-md px-2 py-1.5 text-[12px] font-medium text-muted transition-colors hover:text-ink"
           >
-            Or test a statement with one altered digit →
+            {e.tampered}
           </button>
         </div>
       </div>
@@ -154,20 +150,21 @@ export function Dropzone({ busy, busyLabel, error, onFile, onSample }: Props) {
       <div className="flex items-start gap-2 border-t border-line px-5 py-3 text-[11.5px] leading-relaxed text-muted">
         <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
         <p>
-          Files are parsed in RAM (<span className="num">io.BytesIO</span>) and discarded after the response. No storage,
-          no logs, no training.
+          {before}
+          <span className="num">io.BytesIO</span>
+          {after}
         </p>
       </div>
     </div>
   );
 }
 
-function Processing({ label }: { label: string | null }) {
+function Processing({ label, steps }: { label: string | null; steps: string[] }) {
   const [step, setStep] = useState(0);
   useEffect(() => {
-    const id = setInterval(() => setStep((s) => Math.min(s + 1, STEPS.length - 1)), 260);
+    const id = setInterval(() => setStep((s) => Math.min(s + 1, steps.length - 1)), 260);
     return () => clearInterval(id);
-  }, []);
+  }, [steps.length]);
   return (
     <div className="relative overflow-hidden rounded-xl border border-line bg-canvas/60 px-5 py-6" aria-live="polite">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -175,10 +172,10 @@ function Processing({ label }: { label: string | null }) {
       </div>
       <p className="num mb-4 truncate text-[12px] text-muted">{label ?? "statement.pdf"}</p>
       <ol className="space-y-2.5">
-        {STEPS.map((s, i) => (
+        {steps.map((s, i) => (
           <li key={s} className={`flex items-center gap-3 text-[13px] transition-opacity ${i <= step ? "opacity-100" : "opacity-35"}`}>
             <span
-              className={`flex h-4 w-4 items-center justify-center rounded-full border ${
+              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
                 i < step ? "border-ink bg-ink" : i === step ? "border-ink" : "border-line-strong"
               }`}
             >

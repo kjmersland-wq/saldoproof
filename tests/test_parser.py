@@ -152,6 +152,11 @@ def test_sample_sek_signed_amount_iso_dates():
     assert r["statement"]["date_format"] == "YYYY-MM-DD"
 
 
+def test_sample_dkk_signed_dot_grouping():
+    r = _check_clean("dkk")
+    assert r["statement"]["account_holder"] == "Lindholm Arkitekter ApS"
+
+
 def test_sample_eur_trailing_sign():
     r = _check_clean("eur")
     assert r["statement"]["date_format"] == "DD.MM.YYYY"
@@ -172,7 +177,7 @@ def test_tampered_row_is_pinpointed():
     assert r["first_failure"]["row"] == t["row"]
     drift = abs(t["printed_cents"]) - abs(t["true_cents"])
     assert abs(cents(r["summary"]["discrepancy"])) == abs(drift)
-    assert "transposed" in r["first_failure"]["diagnosis"]
+    assert r["first_failure"]["diagnosis_code"] == "TRANSPOSITION"
     # free tier still discloses the failing row even though it is beyond the preview
     free = analyze_pdf(pdf, unlocked=False)
     assert [f["index"] for f in free["flagged_rows"]] == [t["row"]]
@@ -223,6 +228,125 @@ def test_http_handler_roundtrip():
             assert resp.headers["X-SaldoProof-Retention"] == "none"
             data = json.loads(resp.read())
         assert data["verified"] is True and data["summary"]["discrepancy"] == "0.00"
+    finally:
+        srv.shutdown()
+
+
+# ------------------------------------------------------------------ licensing (Polar.sh)
+
+
+class _Env:
+    """Temporarily set/unset environment variables."""
+
+    def __init__(self, **values):
+        self.values = values
+        self.saved = {}
+
+    def __enter__(self):
+        for k, v in self.values.items():
+            self.saved[k] = os.environ.get(k)
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+    def __exit__(self, *exc):
+        for k, v in self.saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
+def _fake_polar():
+    """A local stand-in for api.polar.sh's licence validation endpoint."""
+    from http.server import BaseHTTPRequestHandler
+
+    class FakePolar(BaseHTTPRequestHandler):
+        calls = []
+
+        def do_POST(self):
+            body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            FakePolar.calls.append((self.path, body))
+            if body.get("key") == "POLAR-GOOD-KEY" and body.get("organization_id") == "org_123":
+                payload = json.dumps({"status": "granted", "benefit_id": "ben_firm", "display_key": "****-D-KEY"}).encode()
+                self.send_response(200)
+            else:
+                payload = json.dumps({"error": "ResourceNotFound", "detail": "License key not found"}).encode()
+                self.send_response(404)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+
+        def log_message(self, *a):
+            pass
+
+    srv = HTTPServer(("127.0.0.1", 0), FakePolar)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, FakePolar
+
+
+def test_license_mock_mode():
+    from _engine.licensing import validate_license
+
+    with _Env(POLAR_ORGANIZATION_ID=None, VERCEL_ENV=None, SALDOPROOF_PRO_LICENSE_KEYS=None):
+        assert validate_license("SALDOPROOF-PRO-DEMO").plan == "pro"
+        assert validate_license("saldoproof-firm-demo").plan == "firm"
+        assert validate_license("nope").valid is False
+    with _Env(POLAR_ORGANIZATION_ID=None, VERCEL_ENV="production", SALDOPROOF_ALLOW_MOCK_LICENSES=None):
+        r = validate_license("SALDOPROOF-PRO-DEMO")
+        assert r.valid is False and r.reason == "NOT_CONFIGURED"
+
+
+def test_license_polar_validation():
+    from _engine.licensing import validate_license
+
+    srv, fake = _fake_polar()
+    try:
+        env = dict(POLAR_ORGANIZATION_ID="org_123", POLAR_API_BASE=f"http://127.0.0.1:{srv.server_port}",
+                   POLAR_FIRM_BENEFIT_ID="ben_firm", SALDOPROOF_PRO_LICENSE_KEYS=None)
+        with _Env(**env):
+            ok = validate_license("POLAR-GOOD-KEY", use_cache=False)
+            assert ok.valid and ok.plan == "firm" and ok.mode == "polar"
+            assert fake.calls[-1][0] == "/v1/customer-portal/license-keys/validate"
+            bad = validate_license("POLAR-BAD-KEY", use_cache=False)
+            assert bad.valid is False and bad.reason == "NOT_FOUND"
+            # demo keys are not accepted once Polar is configured
+            assert validate_license("SALDOPROOF-PRO-DEMO", use_cache=False).valid is False
+        with _Env(POLAR_ORGANIZATION_ID="org_123", POLAR_API_BASE="http://127.0.0.1:9"):
+            down = validate_license("ANY-KEY", use_cache=False)
+            assert down.valid is False and down.reason == "UPSTREAM_ERROR"
+    finally:
+        srv.shutdown()
+
+
+def test_activate_endpoint_and_unlock():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("activate_license", os.path.join(ROOT, "api", "activate-license.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    srv = HTTPServer(("127.0.0.1", 0), mod.handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        with _Env(POLAR_ORGANIZATION_ID=None, VERCEL_ENV=None):
+            def post(key):
+                req = urllib.request.Request(
+                    f"http://127.0.0.1:{srv.server_port}/api/activate-license",
+                    data=json.dumps({"key": key}).encode(), headers={"Content-Type": "application/json"}, method="POST")
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    return json.loads(resp.read())
+
+            assert post("SALDOPROOF-PRO-DEMO") == {"valid": True, "plan": "pro", "mode": "mock", "display_key": "SALDOPROOF-PRO-DEMO"}
+            assert post("wrong")["valid"] is False
+
+            from _engine.http import licence_is_valid
+
+            pdf, truth = _samples()["nok"]
+            assert licence_is_valid("SALDOPROOF-PRO-DEMO")
+            full = analyze_pdf(pdf, unlocked=licence_is_valid("SALDOPROOF-PRO-DEMO"))
+            assert len(full["transactions"]) == truth["transactions"]
     finally:
         srv.shutdown()
 

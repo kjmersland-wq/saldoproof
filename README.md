@@ -29,9 +29,12 @@ api/_engine/               the engine (underscore = not deployed as its own func
   statement.py             header detection, geometric column assignment, metadata (IBAN, period…)
   reconcile.py             the SaldoProof Verification Algorithm (row chain + global proof)
   pipeline.py              PDF bytes -> JSON payload, free-preview gating
-  http.py                  multipart parsing, licence check hook
-app/, components/, lib/    Next.js UI (dropzone, proof banner, ledger, exports, Pro gate)
-samples/generate_sample.py realistic fictional NOK/SEK/EUR/PLN statements + a tampered one
+  http.py                  JSON handler base, multipart parsing, licence check
+  licensing.py             Polar licence-key validation (polar / static / mock modes)
+app/[locale]/              localized pages (home + legal), root layout, metadata
+components/, lib/          Next.js UI (dropzone, proof banner, ledger, exports, Pro gate)
+dictionaries/              UI and legal copy for 9 languages
+samples/generate_sample.py realistic fictional NOK/SEK/DKK/EUR/PLN statements + a tampered one
 tests/test_parser.py       standalone test-suite & CLI
 public/samples/            generated sample PDFs + precomputed engine output (demo fallback)
 ```
@@ -45,7 +48,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 # terminal 1 — the Python engine on :8000 (same handler class Vercel runs)
 .venv/bin/python scripts/dev_api.py
 
-# terminal 2 — Next.js on :3000, proxies /api/verify to :8000 in development
+# terminal 2 — Next.js on :3000, proxies /api/* to :8000 in development
 npm run dev
 ```
 
@@ -57,7 +60,7 @@ precomputed output for that sample (labelled "precomputed" in the report).
 ## Tests
 
 ```bash
-.venv/bin/python tests/test_parser.py                       # 13 tests, no pytest needed
+.venv/bin/python tests/test_parser.py                       # 17 tests, no pytest needed
 .venv/bin/python tests/test_parser.py some-statement.pdf    # print the proof for any PDF
 .venv/bin/python samples/generate_sample.py                 # regenerate public/samples/*
 npm run typecheck && npm run lint && npm run build
@@ -90,15 +93,37 @@ Response (abridged):
 
 All money values are strings with two decimals (computed with `Decimal`, never floats).
 
-## Monetisation seam
+## Languages
 
-* **Gate:** the API returns 10 rows unless the request carries a valid `X-SaldoProof-License`
-  header. Valid keys come from `SALDOPROOF_PRO_LICENSE_KEYS` (comma-separated) for now —
-  replace `licence_is_valid()` in `api/_engine/http.py` with a Lemon Squeezy licence
-  validation or a Stripe session check.
-* **Checkout:** set `NEXT_PUBLIC_CHECKOUT_URL_PRO` / `NEXT_PUBLIC_CHECKOUT_URL_FIRM` to a
-  Lemon Squeezy buy link or Stripe Payment Link (`lib/checkout.ts`). Prices shown in the UI
-  are placeholders in `lib/checkout.ts` and `components/site/Pricing.tsx`.
+English lives at `/`; `/no /sv /da /pl /de /fr /es /nl` are served by `app/[locale]`
+(`next.config.ts` rewrites `/` → `/en` and redirects `/en` → `/`). There are no IP or
+`Accept-Language` redirects. Each page emits hreflang alternates plus `x-default`.
+
+* UI copy: `dictionaries/<locale>.ts` (typed against `dictionaries/en.ts`; plurals use
+  `Intl.PluralRules`, Polish has `few`/`many`).
+* Legal pages and footer: `dictionaries/legal/<locale>.ts`, operator details in `lib/legal.ts`.
+* Locale metadata (switcher label, hreflang, default sample currency, date style): `lib/i18n.ts`.
+
+The language switcher navigates client-side, so a verified statement stays on screen
+(it lives only in memory, never in storage).
+
+## Payments and licences (Polar.sh)
+
+Polar is merchant of record: it runs checkout, invoices and VAT.
+
+* **Checkout:** `NEXT_PUBLIC_POLAR_PRO_CHECKOUT_URL` / `NEXT_PUBLIC_POLAR_FIRM_CHECKOUT_URL`
+  (Polar checkout links). `lib/checkout.ts` adds `locale`, `theme` and `utm_*` (stored as
+  checkout metadata). Without them the buttons say checkout isn't available yet.
+* **Licence keys:** give both products a *License key* benefit. Buyers paste the key in the
+  Pro modal; `POST /api/activate-license` validates it against
+  `api.polar.sh/v1/customer-portal/license-keys/validate` using `POLAR_ORGANIZATION_ID`
+  (`POLAR_SERVER=sandbox` for testing). Keys from `POLAR_FIRM_BENEFIT_ID` count as Firm.
+  The key is kept in `localStorage` and sent as `X-SaldoProof-License` with each
+  verification; `/api/verify` re-validates it (cached 15 min) before returning all rows.
+* **Dev mock:** without `POLAR_ORGANIZATION_ID`, and outside Vercel production,
+  `SALDOPROOF-PRO-DEMO` and `SALDOPROOF-FIRM-DEMO` unlock everything.
+
+See `.env.example` for every variable.
 
 ## Limits
 

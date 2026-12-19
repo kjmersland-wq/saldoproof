@@ -1,0 +1,406 @@
+{
+ "verified": true,
+ "status": "verified",
+ "engine": {
+  "name": "saldoproof-engine",
+  "version": "1.0.0"
+ },
+ "processing": {
+  "in_memory": true,
+  "retention": "none",
+  "pages": 2,
+  "duration_ms": 92.5,
+  "precomputed": true
+ },
+ "statement": {
+  "account_holder": "Lindholm Arkitekter ApS",
+  "iban": "DK8030000012345678",
+  "iban_valid": true,
+  "currency": "DKK",
+  "currency_source": "stated",
+  "period_start": "2026-10-01",
+  "period_end": "2026-10-31",
+  "decimal_style": "comma",
+  "date_format": "DD.MM.YYYY",
+  "columns": [
+   {
+    "kind": "date",
+    "label": "Dato",
+    "x0": 40.0,
+    "x1": 56.7
+   },
+   {
+    "kind": "description",
+    "label": "Tekst",
+    "x0": 98.0,
+    "x1": 117.6
+   },
+   {
+    "kind": "value_date",
+    "label": "Rentedato",
+    "x0": 268.0,
+    "x1": 304.7
+   },
+   {
+    "kind": "reference",
+    "label": "Bilag",
+    "x0": 318.0,
+    "x1": 336.3
+   },
+   {
+    "kind": "amount",
+    "label": "Beløb",
+    "x0": 449.2,
+    "x1": 470.0
+   },
+   {
+    "kind": "balance",
+    "label": "Saldo",
+    "x0": 534.9,
+    "x1": 555.3
+   }
+  ]
+ },
+ "summary": {
+  "opening_balance": "173640.25",
+  "opening_source": "stated_summary",
+  "total_credits": "338899.04",
+  "total_debits": "369074.44",
+  "credit_count": 11,
+  "debit_count": 24,
+  "net_change": "-30175.40",
+  "calculated_closing": "143464.85",
+  "stated_closing": "143464.85",
+  "closing_source": "stated_summary",
+  "discrepancy": "0.00",
+  "tolerance": "0.01",
+  "transaction_count": 35,
+  "rows_verified": 35,
+  "rows_failed": 0,
+  "rows_unchecked": 0
+ },
+ "first_failure": null,
+ "row_checks": [
+  {
+   "index": 1,
+   "ok": true
+  },
+  {
+   "index": 2,
+   "ok": true
+  },
+  {
+   "index": 3,
+   "ok": true
+  },
+  {
+   "index": 4,
+   "ok": true
+  },
+  {
+   "index": 5,
+   "ok": true
+  },
+  {
+   "index": 6,
+   "ok": true
+  },
+  {
+   "index": 7,
+   "ok": true
+  },
+  {
+   "index": 8,
+   "ok": true
+  },
+  {
+   "index": 9,
+   "ok": true
+  },
+  {
+   "index": 10,
+   "ok": true
+  },
+  {
+   "index": 11,
+   "ok": true
+  },
+  {
+   "index": 12,
+   "ok": true
+  },
+  {
+   "index": 13,
+   "ok": true
+  },
+  {
+   "index": 14,
+   "ok": true
+  },
+  {
+   "index": 15,
+   "ok": true
+  },
+  {
+   "index": 16,
+   "ok": true
+  },
+  {
+   "index": 17,
+   "ok": true
+  },
+  {
+   "index": 18,
+   "ok": true
+  },
+  {
+   "index": 19,
+   "ok": true
+  },
+  {
+   "index": 20,
+   "ok": true
+  },
+  {
+   "index": 21,
+   "ok": true
+  },
+  {
+   "index": 22,
+   "ok": true
+  },
+  {
+   "index": 23,
+   "ok": true
+  },
+  {
+   "index": 24,
+   "ok": true
+  },
+  {
+   "index": 25,
+   "ok": true
+  },
+  {
+   "index": 26,
+   "ok": true
+  },
+  {
+   "index": 27,
+   "ok": true
+  },
+  {
+   "index": 28,
+   "ok": true
+  },
+  {
+   "index": 29,
+   "ok": true
+  },
+  {
+   "index": 30,
+   "ok": true
+  },
+  {
+   "index": 31,
+   "ok": true
+  },
+  {
+   "index": 32,
+   "ok": true
+  },
+  {
+   "index": 33,
+   "ok": true
+  },
+  {
+   "index": 34,
+   "ok": true
+  },
+  {
+   "index": 35,
+   "ok": true
+  }
+ ],
+ "transactions": [
+  {
+   "index": 1,
+   "page": 1,
+   "date": "2026-10-01",
+   "value_date": "2026-10-01",
+   "description": "Indbetaling faktura 2201 Fra: Aarhus Kommune",
+   "reference": "295505",
+   "debit": null,
+   "credit": "62871.11",
+   "amount": "62871.11",
+   "balance": "236511.36",
+   "expected_balance": "236511.36",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null,
+   "diagnosis_code": null
+  },
+  {
+   "index": 2,
+   "page": 1,
+   "date": "2026-10-01",
+   "value_date": "2026-10-01",
+   "description": "Overførsel e-conomic abonnement",
+   "reference": "998549",
+   "debit": "622.89",
+   "credit": null,
+   "amount": "-622.89",
+   "balance": "235888.47",
+   "expected_balance": "235888.47",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null,
+   "diagnosis_code": null
+  },
+  {
+   "index": 3,
+   "page": 1,
+   "date": "2026-10-02",
+   "value_date": "2026-10-02",
+   "description": "Betalingsservice TDC Erhverv",
+   "reference": "422275",
+   "debit": "1252.35",
+   "credit": null,
+   "amount": "-1252.35",
+   "balance": "234636.12",
+   "expected_balance": "234636.12",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null,
+   "diagnosis_code": null
+  },
+  {
+   "index": 4,
+   "page": 1,
+   "date": "2026-10-02",
+   "value_date": "2026-10-02",
+   "description": "Indbetaling faktura 2204 Fra: Aarhus Kommune",
+   "reference": "264066",
+   "debit": null,
+   "credit": "69626.33",
+   "amount": "69626.33",
+   "balance": "304262.45",
+   "expected_balance": "304262.45",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null,
+   "diagnosis_code": null
+  },
+  {
+   "index": 5,
+   "page": 1,
+   "date": "2026-10-02",
+   "value_date": "2026-10-02",
+   "description": "Visa-køb SAS Scandinavian Airlines NOK 4.250,00 Kurs 0,6438",
+   "reference": "412105",
+   "debit": "4674.80",
+   "credit": null,
+   "amount": "-4674.80",
+   "balance": "299587.65",
+   "expected_balance": "299587.65",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null,
+   "diagnosis_code": null
+  },
+  {
+   "index": 6,
+   "page": 1,
+   "date": "2026-10-03",
+   "value_date": "2026-10-03",
+   "description": "Leverandørbetaling Sanistål A/S",
+   "reference": "528308",
+   "debit": "25029.80",
+   "credit": null,
+   "amount": "-25029.80",
+   "balance": "274557.85",
+   "expected_balance": "274557.85",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null,
+   "diagnosis_code": null
+  },
+  {
+   "index": 7,
+   "page": 1,
+   "date": "2026-10-03",
+   "value_date": "2026-10-03",
+   "description": "Indbetaling faktura 2207 Fra: Nordhavn Ejendomme A/S",
+   "reference": "730232",
+   "debit": null,
+   "credit": "10650.54",
+   "amount": "10650.54",
+   "balance": "285208.39",
+   "expected_balance": "285208.39",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null,
+   "diagnosis_code": null
+  },
+  {
+   "index": 8,
+   "page": 1,
+   "date": "2026-10-04",
+   "value_date": "2026-10-04",
+   "description": "Leverandørbetaling Sanistål A/S",
+   "reference": "267539",
+   "debit": "17416.95",
+   "credit": null,
+   "amount": "-17416.95",
+   "balance": "267791.44",
+   "expected_balance": "267791.44",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null,
+   "diagnosis_code": null
+  },
+  {
+   "index": 9,
+   "page": 1,
+   "date": "2026-10-04",
+   "value_date": "2026-10-04",
+   "description": "Leverandørbetaling Sanistål A/S",
+   "reference": "937988",
+   "debit": "11134.17",
+   "credit": null,
+   "amount": "-11134.17",
+   "balance": "256657.27",
+   "expected_balance": "256657.27",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null,
+   "diagnosis_code": null
+  },
+  {
+   "index": 10,
+   "page": 1,
+   "date": "2026-10-05",
+   "value_date": "2026-10-05",
+   "description": "Leverandørbetaling Sanistål A/S",
+   "reference": "850180",
+   "debit": "22586.14",
+   "credit": null,
+   "amount": "-22586.14",
+   "balance": "234071.13",
+   "expected_balance": "234071.13",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null,
+   "diagnosis_code": null
+  }
+ ],
+ "flagged_rows": [],
+ "access": {
+  "unlocked": false,
+  "preview_limit": 10,
+  "visible_rows": 10,
+  "locked_rows": 25
+ },
+ "warnings": [],
+ "csv_preview": "Date,Value date,Description,Reference,Debit,Credit,Amount,Balance,Row verified\n2026-10-01,2026-10-01,Indbetaling faktura 2201 Fra: Aarhus Kommune,295505,,62871.11,62871.11,236511.36,yes\n2026-10-01,2026-10-01,Overførsel e-conomic abonnement,998549,622.89,,-622.89,235888.47,yes\n2026-10-02,2026-10-02,Betalingsservice TDC Erhverv,422275,1252.35,,-1252.35,234636.12,yes\n2026-10-02,2026-10-02,Indbetaling faktura 2204 Fra: Aarhus Kommune,264066,,69626.33,69626.33,304262.45,yes\n2026-10-02,2026-10-02,\"Visa-køb SAS Scandinavian Airlines NOK 4.250,00 Kurs 0,6438\",412105,4674.80,,-4674.80,299587.65,yes\n2026-10-03,2026-10-03,Leverandørbetaling Sanistål A/S,528308,25029.80,,-25029.80,274557.85,yes\n2026-10-03,2026-10-03,Indbetaling faktura 2207 Fra: Nordhavn Ejendomme A/S,730232,,10650.54,10650.54,285208.39,yes\n2026-10-04,2026-10-04,Leverandørbetaling Sanistål A/S,267539,17416.95,,-17416.95,267791.44,yes\n2026-10-04,2026-10-04,Leverandørbetaling Sanistål A/S,937988,11134.17,,-11134.17,256657.27,yes\n2026-10-05,2026-10-05,Leverandørbetaling Sanistål A/S,850180,22586.14,,-22586.14,234071.13,yes\n"
+}

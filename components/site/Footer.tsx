@@ -1,19 +1,49 @@
+import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
+import { getDictionary } from "@/dictionaries";
+import { getLegal } from "@/dictionaries/legal";
+import { type Locale, localePath, t } from "@/lib/i18n";
+import { LEGAL_DOCS, OPERATOR } from "@/lib/legal";
 import { LogoMark } from "./Logo";
 
-export function Footer() {
+export function Footer({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
+  const legal = getLegal(locale);
+  const base = localePath(locale) === "/" ? "" : localePath(locale);
+
   return (
     <footer className="border-t border-line bg-surface">
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-10 text-[12.5px] text-muted sm:px-8 md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-2.5">
-          <LogoMark className="h-5 w-5" />
-          <span className="font-medium text-ink">SaldoProof</span>
-          <span className="text-subtle">·</span>
-          <span>Deterministic bank statement verification</span>
+      <div className="mx-auto max-w-7xl px-5 py-10 text-[12.5px] text-muted sm:px-8">
+        <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+          <div className="max-w-xl space-y-3">
+            <div className="flex items-center gap-2.5">
+              <LogoMark className="h-5 w-5" />
+              <span className="font-medium text-ink">SaldoProof</span>
+              <span className="text-subtle">·</span>
+              <span>{dict.footer.tagline}</span>
+            </div>
+            <p className="leading-relaxed">{t(legal.footer.developedBy, { name: OPERATOR.name })}</p>
+            <p className="leading-relaxed">{legal.footer.payments}</p>
+            <p>
+              <a href={`mailto:${OPERATOR.email}`} className="transition-colors hover:text-ink">
+                {OPERATOR.email}
+              </a>
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 md:items-end">
+            <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2">
+              {LEGAL_DOCS.map((doc) => (
+                <a key={doc} href={`${base}/legal/${doc}`} className="transition-colors hover:text-ink">
+                  {legal.footer.links[doc]}
+                </a>
+              ))}
+            </nav>
+            <LanguageSwitcher className="-mx-1" />
+          </div>
         </div>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <span>PDFs processed in memory, never stored</span>
+        <div className="mt-8 flex flex-col gap-2 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <span>{dict.footer.privacy}</span>
           <span className="num">NOK · SEK · DKK · EUR · PLN</span>
-          <span>saldoproof.com</span>
+          <span className="num">© 2026 {OPERATOR.name}</span>
         </div>
       </div>
     </footer>

@@ -9,7 +9,7 @@
   "in_memory": true,
   "retention": "none",
   "pages": 3,
-  "duration_ms": 150.9,
+  "duration_ms": 156.0,
   "precomputed": true
  },
  "statement": {
@@ -91,7 +91,8 @@
   "expected": "468150.27",
   "stated": "468114.27",
   "diff": "-36.00",
-  "diagnosis": "Difference is divisible by 9 — typical of a transposed digit in the amount or balance."
+  "diagnosis": "Difference is divisible by 9 — typical of a transposed digit in the amount or balance.",
+  "diagnosis_code": "TRANSPOSITION"
  },
  "row_checks": [
   {
@@ -358,7 +359,8 @@
    "expected_balance": "309106.18",
    "row_verified": true,
    "row_diff": "0.00",
-   "diagnosis": null
+   "diagnosis": null,
+   "diagnosis_code": null
   },
   {
    "index": 2,
@@ -374,7 +376,8 @@
    "expected_balance": "309055.07",
    "row_verified": true,
    "row_diff": "0.00",
-   "diagnosis": null
+   "diagnosis": null,
+   "diagnosis_code": null
   },
   {
    "index": 3,
@@ -390,7 +393,8 @@
    "expected_balance": "321121.21",
    "row_verified": true,
    "row_diff": "0.00",
-   "diagnosis": null
+   "diagnosis": null,
+   "diagnosis_code": null
   },
   {
    "index": 4,
@@ -406,7 +410,8 @@
    "expected_balance": "402403.62",
    "row_verified": true,
    "row_diff": "0.00",
-   "diagnosis": null
+   "diagnosis": null,
+   "diagnosis_code": null
   },
   {
    "index": 5,
@@ -422,7 +427,8 @@
    "expected_balance": "401886.19",
    "row_verified": true,
    "row_diff": "0.00",
-   "diagnosis": null
+   "diagnosis": null,
+   "diagnosis_code": null
   },
   {
    "index": 6,
@@ -438,7 +444,8 @@
    "expected_balance": "387635.64",
    "row_verified": true,
    "row_diff": "0.00",
-   "diagnosis": null
+   "diagnosis": null,
+   "diagnosis_code": null
   },
   {
    "index": 7,
@@ -454,7 +461,8 @@
    "expected_balance": "480707.17",
    "row_verified": true,
    "row_diff": "0.00",
-   "diagnosis": null
+   "diagnosis": null,
+   "diagnosis_code": null
   },
   {
    "index": 8,
@@ -470,7 +478,8 @@
    "expected_balance": "540078.79",
    "row_verified": true,
    "row_diff": "0.00",
-   "diagnosis": null
+   "diagnosis": null,
+   "diagnosis_code": null
   },
   {
    "index": 9,
@@ -486,7 +495,8 @@
    "expected_balance": "536895.74",
    "row_verified": true,
    "row_diff": "0.00",
-   "diagnosis": null
+   "diagnosis": null,
+   "diagnosis_code": null
   },
   {
    "index": 10,
@@ -502,7 +512,8 @@
    "expected_balance": "539267.89",
    "row_verified": true,
    "row_diff": "0.00",
-   "diagnosis": null
+   "diagnosis": null,
+   "diagnosis_code": null
   }
  ],
  "flagged_rows": [
@@ -520,7 +531,8 @@
    "expected_balance": "468150.27",
    "row_verified": false,
    "row_diff": "-36.00",
-   "diagnosis": "Difference is divisible by 9 — typical of a transposed digit in the amount or balance."
+   "diagnosis": "Difference is divisible by 9 — typical of a transposed digit in the amount or balance.",
+   "diagnosis_code": "TRANSPOSITION"
   }
  ],
  "access": {
@@ -534,6 +546,10 @@
    "code": "ROW_MISMATCH",
    "severity": "error",
    "row": 17,
+   "params": {
+    "row": 17,
+    "page": 1
+   },
    "message": "Row 17 (page 1, 2026-10-08): expected balance 468150.27, statement prints 468114.27 (off by -36.00). Difference is divisible by 9 — typical of a transposed digit in the amount or balance."
   }
  ],

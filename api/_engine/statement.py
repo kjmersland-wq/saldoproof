@@ -231,6 +231,7 @@ def parse_statement(lines: list[Line], pages: int) -> ParsedStatement:
         warnings.append({
             "code": "IBAN_CHECKSUM",
             "severity": "warning",
+            "params": {"iban": iban},
             "message": f"IBAN {iban} failed the ISO 13616 mod-97 checksum.",
         })
 
@@ -378,6 +379,7 @@ def parse_statement(lines: list[Line], pages: int) -> ParsedStatement:
             warnings.append({
                 "code": "ROW_WITHOUT_AMOUNT",
                 "severity": "info",
+                "params": {"page": row.page, "text": desc[:60]},
                 "message": f"Skipped dated line without an amount on page {row.page}: '{desc[:60]}'.",
             })
             continue
@@ -394,6 +396,7 @@ def parse_statement(lines: list[Line], pages: int) -> ParsedStatement:
                 warnings.append({
                     "code": "DEBIT_AND_CREDIT",
                     "severity": "warning",
+                    "params": {"page": row.page},
                     "message": f"Row on page {row.page} has both a debit and a credit value; netted.",
                 })
 
@@ -463,6 +466,7 @@ def _single_amount(row: RawRow, kind: str, warnings: list[dict]) -> Decimal | No
         warnings.append({
             "code": "UNPARSEABLE_AMOUNT",
             "severity": "warning",
+            "params": {"page": row.page, "text": " ".join(vals)[:40]},
             "message": f"Could not read {kind} value '{' '.join(vals)}' on page {row.page}.",
         })
         return None
@@ -470,6 +474,7 @@ def _single_amount(row: RawRow, kind: str, warnings: list[dict]) -> Decimal | No
         warnings.append({
             "code": "MULTIPLE_VALUES",
             "severity": "warning",
+            "params": {"page": row.page},
             "message": f"Several {kind} values on one row (page {row.page}); using the last.",
         })
     return good[-1]

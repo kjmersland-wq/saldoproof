@@ -1,75 +1,45 @@
 /**
- * Monetisation seam. Wire Lemon Squeezy or Stripe here without touching UI code.
+ * Polar.sh checkout (Polar is merchant of record, backed by Stripe).
  *
- *  NEXT_PUBLIC_CHECKOUT_PROVIDER   "lemonsqueezy" | "stripe" (informational)
- *  NEXT_PUBLIC_CHECKOUT_URL_PRO    hosted checkout URL (Lemon Squeezy buy link or Stripe Payment Link)
- *  NEXT_PUBLIC_CHECKOUT_URL_FIRM   hosted checkout URL for the firm plan
+ *  NEXT_PUBLIC_POLAR_PRO_CHECKOUT_URL    Polar checkout link for Pro  (€29/month)
+ *  NEXT_PUBLIC_POLAR_FIRM_CHECKOUT_URL   Polar checkout link for Firm (€99/month)
  *
- * After purchase the customer receives a licence key. The key is sent as the
- * `X-SaldoProof-License` header on /api/verify, which the Python function
- * validates (see api/_engine/http.py → licence_is_valid).
+ * We redirect to the hosted checkout and pass the UI language, light theme and
+ * attribution (utm_*), which Polar copies to the order/subscription metadata.
+ * After payment Polar emails a licence key; it is activated in the export modal.
  */
 
-export type PlanId = "pro" | "firm";
+import { LOCALE_META, type Locale } from "./i18n";
+import type { Plan } from "./license";
 
-export interface Plan {
-  id: PlanId;
-  name: string;
-  price: string;
-  cadence: string;
-  blurb: string;
-  features: string[];
-}
+export const PRICES: Record<Plan, string> = { pro: "€29", firm: "€99" };
 
-export const PLANS: Plan[] = [
-  {
-    id: "pro",
-    name: "Pro",
-    price: "€29",
-    cadence: "per month",
-    blurb: "For accountants and finance leads reconciling every month.",
-    features: [
-      "Unlimited rows and multi-page statements",
-      "Full CSV and XLSX export with proof sheet",
-      "Row-level discrepancy reports",
-      "Licence key for API access",
-    ],
-  },
-  {
-    id: "firm",
-    name: "Firm",
-    price: "€99",
-    cadence: "per month",
-    blurb: "For bureaus handling many clients and entities.",
-    features: ["Everything in Pro", "5 seats", "Priority support for new bank layouts", "Invoice billing (EU VAT)"],
-  },
-];
-
-const CHECKOUT_URLS: Record<PlanId, string | undefined> = {
-  pro: process.env.NEXT_PUBLIC_CHECKOUT_URL_PRO,
-  firm: process.env.NEXT_PUBLIC_CHECKOUT_URL_FIRM,
+const CHECKOUT_URLS: Record<Plan, string | undefined> = {
+  pro: process.env.NEXT_PUBLIC_POLAR_PRO_CHECKOUT_URL,
+  firm: process.env.NEXT_PUBLIC_POLAR_FIRM_CHECKOUT_URL,
 };
 
-export function checkoutAvailable(plan: PlanId): boolean {
-  return Boolean(CHECKOUT_URLS[plan]);
+export function checkoutUrl(plan: Plan, locale: Locale): string | null {
+  const base = CHECKOUT_URLS[plan];
+  if (!base) return null;
+  try {
+    const url = new URL(base);
+    url.searchParams.set("locale", LOCALE_META[locale].checkout);
+    url.searchParams.set("theme", "light");
+    url.searchParams.set("utm_source", "saldoproof.com");
+    url.searchParams.set("utm_medium", "app");
+    url.searchParams.set("utm_campaign", plan);
+    url.searchParams.set("utm_content", locale);
+    return url.toString();
+  } catch {
+    return null;
+  }
 }
 
-/** Redirects to hosted checkout. Returns false when no provider is configured yet. */
-export function startCheckout(plan: PlanId): boolean {
-  const url = CHECKOUT_URLS[plan];
+/** Redirects to Polar. Returns false when no checkout link is configured yet. */
+export function startCheckout(plan: Plan, locale: Locale): boolean {
+  const url = checkoutUrl(plan, locale);
   if (!url) return false;
   window.location.assign(url);
   return true;
-}
-
-const LICENSE_KEY = "saldoproof.license";
-
-export function getLicense(): string | null {
-  if (typeof window === "undefined") return null;
-  return window.sessionStorage.getItem(LICENSE_KEY);
-}
-
-export function setLicense(key: string | null): void {
-  if (key) window.sessionStorage.setItem(LICENSE_KEY, key.trim());
-  else window.sessionStorage.removeItem(LICENSE_KEY);
 }

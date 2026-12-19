@@ -1,3 +1,5 @@
+import { LOCALE_META, type Locale } from "./i18n";
+
 /** European presentation of the engine's canonical values. */
 
 const LOCALE_BY_CURRENCY: Record<string, string> = {
@@ -33,11 +35,20 @@ export function money(value: string | null | undefined, currency?: string | null
   return body;
 }
 
-/** ISO date -> DD.MM.YYYY */
-export function euDate(iso: string | null | undefined): string {
+/** ISO date in the UI locale's customary numeric form. */
+export function euDate(iso: string | null | undefined, locale: Locale = "en"): string {
   if (!iso) return "—";
   const [y, m, d] = iso.split("-");
-  return `${d}.${m}.${y}`;
+  switch (LOCALE_META[locale].date) {
+    case "iso":
+      return iso;
+    case "dmy-slash":
+      return `${d}/${m}/${y}`;
+    case "dmy-dash":
+      return `${d}-${m}-${y}`;
+    default:
+      return `${d}.${m}.${y}`;
+  }
 }
 
 export function formatIban(iban: string | null | undefined): string {
@@ -48,10 +59,3 @@ export function formatIban(iban: string | null | undefined): string {
 export function isZero(value: string | null | undefined): boolean {
   return value !== null && value !== undefined && Math.abs(Number(value)) < 0.005;
 }
-
-export const SOURCE_LABEL: Record<string, string> = {
-  stated_summary: "Printed in summary block",
-  stated_ledger_row: "Printed in ledger",
-  inferred_first_row: "Inferred from first row",
-  inferred_last_row: "Inferred from last row",
-};

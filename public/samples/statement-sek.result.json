@@ -9,7 +9,7 @@
   "in_memory": true,
   "retention": "none",
   "pages": 2,
-  "duration_ms": 76.3,
+  "duration_ms": 83.4,
   "precomputed": true
  },
  "statement": {
@@ -243,7 +243,8 @@
    "expected_balance": "414069.90",
    "row_verified": true,
    "row_diff": "0.00",
-   "diagnosis": null
+   "diagnosis": null,
+   "diagnosis_code": null
   },
   {
    "index": 2,
@@ -259,7 +260,8 @@
    "expected_balance": "429564.66",
    "row_verified": true,
    "row_diff": "0.00",
-   "diagnosis": null
+   "diagnosis": null,
+   "diagnosis_code": null
   },
   {
    "index": 3,
@@ -275,7 +277,8 @@
    "expected_balance": "421479.69",
    "row_verified": true,
    "row_diff": "0.00",
-   "diagnosis": null
+   "diagnosis": null,
+   "diagnosis_code": null
   },
   {
    "index": 4,
@@ -291,7 +294,8 @@
    "expected_balance": "415466.94",
    "row_verified": true,
    "row_diff": "0.00",
-   "diagnosis": null
+   "diagnosis": null,
+   "diagnosis_code": null
   },
   {
    "index": 5,
@@ -307,7 +311,8 @@
    "expected_balance": "423129.05",
    "row_verified": true,
    "row_diff": "0.00",
-   "diagnosis": null
+   "diagnosis": null,
+   "diagnosis_code": null
   },
   {
    "index": 6,
@@ -323,7 +328,8 @@
    "expected_balance": "422047.06",
    "row_verified": true,
    "row_diff": "0.00",
-   "diagnosis": null
+   "diagnosis": null,
+   "diagnosis_code": null
   },
   {
    "index": 7,
@@ -339,7 +345,8 @@
    "expected_balance": "419592.22",
    "row_verified": true,
    "row_diff": "0.00",
-   "diagnosis": null
+   "diagnosis": null,
+   "diagnosis_code": null
   },
   {
    "index": 8,
@@ -355,7 +362,8 @@
    "expected_balance": "426565.41",
    "row_verified": true,
    "row_diff": "0.00",
-   "diagnosis": null
+   "diagnosis": null,
+   "diagnosis_code": null
   },
   {
    "index": 9,
@@ -371,7 +379,8 @@
    "expected_balance": "409582.45",
    "row_verified": true,
    "row_diff": "0.00",
-   "diagnosis": null
+   "diagnosis": null,
+   "diagnosis_code": null
   },
   {
    "index": 10,
@@ -387,7 +396,8 @@
    "expected_balance": "409332.84",
    "row_verified": true,
    "row_diff": "0.00",
-   "diagnosis": null
+   "diagnosis": null,
+   "diagnosis_code": null
   }
  ],
  "flagged_rows": [],

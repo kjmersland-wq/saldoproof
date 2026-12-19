@@ -1,14 +1,14 @@
-import { getLicense } from "./checkout";
+import type { SampleCode } from "./i18n";
+import { getLicenseKey } from "./license";
 import type { VerifyError, VerifyResult } from "./types";
 
-export const SAMPLES = [
-  { code: "nok", currency: "NOK", label: "Norway", bank: "Fjordvik Sparebank" },
-  { code: "sek", currency: "SEK", label: "Sweden", bank: "Kattegatt Bank AB" },
-  { code: "eur", currency: "EUR", label: "Germany", bank: "Rheinland Privatbank AG" },
-  { code: "pln", currency: "PLN", label: "Poland", bank: "Bank Wiślany S.A." },
-] as const;
-
-export type SampleCode = (typeof SAMPLES)[number]["code"] | "nok-tampered";
+export const SAMPLES: { code: SampleCode; currency: string; bank: string }[] = [
+  { code: "nok", currency: "NOK", bank: "Fjordvik Sparebank" },
+  { code: "sek", currency: "SEK", bank: "Kattegatt Bank AB" },
+  { code: "dkk", currency: "DKK", bank: "Øresund Sparekasse" },
+  { code: "eur", currency: "EUR", bank: "Rheinland Privatbank AG" },
+  { code: "pln", currency: "PLN", bank: "Bank Wiślany S.A." },
+];
 
 export class VerifyFailure extends Error {
   constructor(
@@ -25,7 +25,7 @@ export async function verifyPdf(file: Blob, filename = "statement.pdf"): Promise
   const body = new FormData();
   body.append("file", file, filename);
   const headers: Record<string, string> = {};
-  const license = getLicense();
+  const license = getLicenseKey();
   if (license) headers["X-SaldoProof-License"] = license;
 
   let res: Response;
@@ -51,7 +51,7 @@ export async function verifyPdf(file: Blob, filename = "statement.pdf"): Promise
  * reachable (e.g. `next dev` without `npm run dev:api`), fall back to the
  * engine's precomputed output for the same PDF so the demo always works.
  */
-export async function verifySample(code: SampleCode): Promise<VerifyResult> {
+export async function verifySample(code: SampleCode | "nok-tampered"): Promise<VerifyResult> {
   const pdf = await fetch(`/samples/statement-${code}.pdf`).then((r) => r.blob());
   try {
     return await verifyPdf(pdf, `statement-${code}.pdf`);

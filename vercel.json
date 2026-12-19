@@ -4,7 +4,11 @@
   "functions": {
     "api/verify.py": {
       "maxDuration": 30,
-      "excludeFiles": "{node_modules/**,.next/**,.venv/**,public/**,app/**,components/**,lib/**,tests/**,samples/**,scripts/**}"
+      "excludeFiles": "{node_modules/**,.next/**,.venv/**,public/**,app/**,components/**,lib/**,dictionaries/**,tests/**,samples/**,scripts/**}"
+    },
+    "api/activate-license.py": {
+      "maxDuration": 10,
+      "excludeFiles": "{node_modules/**,.next/**,.venv/**,public/**,app/**,components/**,lib/**,dictionaries/**,tests/**,samples/**,scripts/**}"
     }
   }
 }

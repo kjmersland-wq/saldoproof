@@ -36,6 +36,7 @@ class RowCheck:
     stated: Decimal | None
     diff: Decimal | None
     diagnosis: str | None = None
+    diagnosis_code: str | None = None
 
 
 @dataclass
@@ -77,21 +78,30 @@ def _pick(mentions: list[BalanceMention], which: str, warnings: list[dict]) -> t
         warnings.append({
             "code": f"CONFLICTING_{which.upper()}",
             "severity": "warning",
+            "params": {"count": len(values), "value": str(chosen.value), "page": chosen.page},
             "message": f"The statement prints {len(values)} different {which} balances; "
             f"using {chosen.value} from page {chosen.page}.",
         })
     return chosen.value, f"stated_{chosen.source}"
 
 
+DIAGNOSES = {
+    "SIGN_INVERTED": "Sign inverted: the amount appears in the wrong debit/credit column.",
+    "MISSING_AMOUNT": "Amount appears to be missing or double-counted on this row.",
+    "TRANSPOSITION": "Difference is divisible by 9 — typical of a transposed digit in the amount or balance.",
+    "CHAIN_BREAK": "Printed balance does not follow from the previous balance and this row's amount.",
+}
+
+
 def _diagnose(diff: Decimal, txn: Transaction) -> str:
     cents = abs(int((diff * 100).to_integral_value()))
     if txn.amount != 0 and abs(diff) == abs(txn.amount) * 2:
-        return "Sign inverted: the amount appears in the wrong debit/credit column."
+        return "SIGN_INVERTED"
     if txn.amount != 0 and abs(diff) == abs(txn.amount):
-        return "Amount appears to be missing or double-counted on this row."
+        return "MISSING_AMOUNT"
     if cents and cents % 9 == 0:
-        return "Difference is divisible by 9 — typical of a transposed digit in the amount or balance."
-    return "Printed balance does not follow from the previous balance and this row's amount."
+        return "TRANSPOSITION"
+    return "CHAIN_BREAK"
 
 
 def reconcile(stmt: ParsedStatement) -> Reconciliation:
@@ -127,13 +137,14 @@ def reconcile(stmt: ParsedStatement) -> Reconciliation:
             prev = prev + t.amount if prev is not None else None
             continue
         if prev is None:
-            checks.append(RowCheck(t.index, None, None, t.balance, None, "No previous balance to chain from."))
+            checks.append(RowCheck(t.index, None, None, t.balance, None, "No previous balance to chain from.", "NO_PREVIOUS"))
             prev = t.balance
             continue
         expected = prev + t.amount
         diff = t.balance - expected
         ok = abs(diff) < TOLERANCE
-        checks.append(RowCheck(t.index, ok, expected, t.balance, diff, None if ok else _diagnose(diff, t)))
+        code = None if ok else _diagnose(diff, t)
+        checks.append(RowCheck(t.index, ok, expected, t.balance, diff, DIAGNOSES.get(code), code))
         prev = t.balance  # chain from the printed balance to isolate failures
 
     # ---- 2. global reconciliation ------------------------------------
@@ -147,6 +158,7 @@ def reconcile(stmt: ParsedStatement) -> Reconciliation:
             warnings.append({
                 "code": "LAST_ROW_VS_CLOSING",
                 "severity": "error",
+                "params": {"last": str(txns[-1].balance), "closing": str(closing)},
                 "message": f"Last running balance {txns[-1].balance} differs from the stated closing balance {closing}.",
             })
 

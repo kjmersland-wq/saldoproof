@@ -1,45 +1,64 @@
 "use client";
 
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
-import { type SampleCode, VerifyFailure, verifyPdf, verifySample } from "@/lib/api";
+import { useI18n } from "@/components/i18n/I18nProvider";
+import { VerifyFailure, verifyPdf, verifySample } from "@/lib/api";
+import { session, type Source } from "@/lib/session";
 import type { VerifyResult } from "@/lib/types";
 import { Dashboard } from "./Dashboard";
 import { Dropzone } from "./Dropzone";
 import { ProModal } from "./ProModal";
 
-type Source = { kind: "file"; file: File } | { kind: "sample"; code: SampleCode };
-
 export function Verifier({ intro }: { intro: ReactNode }) {
+  const { dict } = useI18n();
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<VerifyResult | null>(null);
-  const [source, setSource] = useState<Source | null>(null);
+  const [errorCode, setErrorCode] = useState<string | null>(null);
+  // Restored from the in-memory session after a client-side language switch.
+  const [result, setResult] = useState<VerifyResult | null>(session.result);
+  const [source, setSource] = useState<Source | null>(session.source);
   const [modal, setModal] = useState(false);
   const report = useRef<HTMLDivElement>(null);
+  const scrollOnResult = useRef(false);
+
+  useEffect(() => {
+    session.result = result;
+    session.source = source;
+  }, [result, source]);
+
+  useEffect(() => {
+    const open = () => setModal(true);
+    window.addEventListener("saldoproof:open-pro", open);
+    return () => window.removeEventListener("saldoproof:open-pro", open);
+  }, []);
 
   const run = useCallback(async (src: Source) => {
     setBusy(true);
-    setError(null);
+    setErrorCode(null);
     setSource(src);
-    // Keep the processing state visible long enough to read; the engine is usually faster.
     const minDelay = new Promise((r) => setTimeout(r, 900));
     try {
       const res = src.kind === "file" ? await verifyPdf(src.file, src.file.name) : await verifySample(src.code);
       await minDelay;
+      scrollOnResult.current = true;
       setResult(res);
     } catch (e) {
       await minDelay;
       setResult(null);
-      setError(e instanceof VerifyFailure ? e.message : "Unexpected error while verifying the statement.");
+      setErrorCode(e instanceof VerifyFailure ? e.code : "generic");
     } finally {
       setBusy(false);
     }
   }, []);
 
   useEffect(() => {
-    if (result) report.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (result && scrollOnResult.current) {
+      scrollOnResult.current = false;
+      report.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }, [result]);
 
+  const errors = dict.errors as Record<string, string>;
+  const error = errorCode ? (errors[errorCode] ?? errors.generic) : null;
   const filename = source?.kind === "file" ? source.file.name : `statement-${source?.code ?? "sample"}.pdf`;
 
   return (
@@ -75,15 +94,17 @@ export function Verifier({ intro }: { intro: ReactNode }) {
         )}
       </div>
 
-      <ProModal
-        open={modal}
-        totalRows={result?.summary.transaction_count ?? 0}
-        onClose={() => setModal(false)}
-        onLicense={() => {
-          setModal(false);
-          if (source) run(source);
-        }}
-      />
+      {modal && (
+        <ProModal
+          totalRows={result?.summary.transaction_count}
+          onClose={() => setModal(false)}
+          onActivated={() => {
+            setModal(false);
+            // Re-run with the licence header so the server returns every row.
+            if (source) void run(source);
+          }}
+        />
+      )}
     </>
   );
 }
