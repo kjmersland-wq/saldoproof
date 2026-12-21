@@ -3,9 +3,9 @@ import type { Dictionary } from "./en";
 /** Deutsch */
 export const de: Dictionary = {
   meta: {
-    title: "Kontoauszug von PDF in Excel & CSV umwandeln – geprüft | SaldoProof",
+    title: "Kontoauszug PDF in Excel & CSV umwandeln – geprüft | SaldoProof",
     description:
-      "Wandeln Sie Kontoauszüge im PDF-Format in CSV und Excel um – mit mathematischem Saldonachweis: Anfangssaldo + Umsätze = Endsaldo, auf den Cent genau. DSGVO-konforme In-Memory-Verarbeitung, keine Speicherung.",
+      "Kontoauszüge als PDF in CSV und Excel umwandeln, mit Saldonachweis auf den Cent: Anfangssaldo + Umsätze = Endsaldo. Nur im Speicher, DSGVO-konform.",
   },
   nav: {
     how: "So funktioniert die Prüfung",

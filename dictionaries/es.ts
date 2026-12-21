@@ -5,7 +5,7 @@ export const es: Dictionary = {
   meta: {
     title: "Extracto bancario de PDF a Excel y CSV, verificado | SaldoProof",
     description:
-      "Convierte extractos bancarios en PDF a CSV y Excel con una prueba matemática de saldos: saldo inicial + movimientos = saldo final, al céntimo. Procesamiento solo en memoria, sin almacenamiento.",
+      "Convierte extractos bancarios PDF a CSV y Excel con prueba de saldos al céntimo: inicial + movimientos = final. Solo en memoria, sin almacenamiento.",
   },
   nav: {
     how: "Cómo funciona la verificación",

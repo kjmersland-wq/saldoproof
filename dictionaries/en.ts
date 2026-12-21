@@ -6,9 +6,9 @@ import type { PluralForms } from "@/lib/i18n";
  */
 export const en = {
   meta: {
-    title: "Bank Statement PDF to Excel & CSV, Verified to the Cent | SaldoProof",
+    title: "Bank Statement PDF to Excel & CSV, Verified | SaldoProof",
     description:
-      "Convert bank statement PDFs to CSV and Excel with a deterministic balance proof: opening + transactions = closing, to the cent. In-memory processing, nothing stored. NOK, SEK, DKK, EUR, PLN.",
+      "Convert bank statement PDFs to CSV and Excel with a balance proof to the cent: opening + transactions = closing. Processed in memory, nothing stored.",
   },
   nav: {
     how: "How Verification Works",

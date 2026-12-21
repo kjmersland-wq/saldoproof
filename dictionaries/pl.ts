@@ -5,7 +5,7 @@ export const pl: Dictionary = {
   meta: {
     title: "Wyciąg bankowy z PDF do Excela i CSV – zweryfikowany | SaldoProof",
     description:
-      "Zamieniaj wyciągi bankowe w PDF na pliki CSV i Excel z matematycznym dowodem salda: saldo początkowe + operacje = saldo końcowe, co do grosza. Przetwarzanie wyłącznie w pamięci RAM — nic nie jest zapisywane.",
+      "Zamieniaj wyciągi bankowe PDF na CSV i Excel z dowodem salda co do grosza: saldo początkowe + operacje = końcowe. Tylko w pamięci, bez zapisu.",
   },
   nav: {
     how: "Jak działa weryfikacja",

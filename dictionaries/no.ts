@@ -5,7 +5,7 @@ export const no: Dictionary = {
   meta: {
     title: "Kontoutskrift fra PDF til Excel og CSV – verifisert | SaldoProof",
     description:
-      "Gjør om kontoutskrifter i PDF til CSV og Excel med et matematisk saldobevis: inngående saldo + transaksjoner = utgående saldo, på øret. Behandles kun i minnet, ingenting lagres.",
+      "Gjør om kontoutskrifter i PDF til CSV og Excel med saldobevis på øret: inngående saldo + transaksjoner = utgående. Kun i minnet, ingenting lagres.",
   },
   nav: {
     how: "Slik verifiserer vi",

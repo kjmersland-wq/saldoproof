@@ -5,7 +5,7 @@ export const fr: Dictionary = {
   meta: {
     title: "Relevé bancaire PDF en Excel et CSV, vérifié | SaldoProof",
     description:
-      "Convertissez vos relevés bancaires PDF en CSV et Excel avec une preuve mathématique des soldes : solde d’ouverture + opérations = solde de clôture, au centime près. Traitement en mémoire uniquement, aucune conservation.",
+      "Convertissez vos relevés bancaires PDF en CSV et Excel avec une preuve des soldes au centime près. Traitement en mémoire uniquement, rien n’est conservé.",
   },
   nav: {
     how: "Comment fonctionne la vérification",
