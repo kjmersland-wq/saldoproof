@@ -34,6 +34,10 @@ export const en: LocaleGuides = {
           a: "Download the statement as a PDF from your online bank and drop it into SaldoProof. The engine rebuilds the ledger, proves every balance and lets you download an XLSX file with real numbers and dates, plus a Verification Proof Sheet.",
         },
         {
+          q: "Can I verify several months at once?",
+          a: "Yes. Select or drop all the PDFs together, up to 24. SaldoProof proves each statement on its own, then proves the chain between them: every closing balance must equal the next opening balance to the cent, with no missing days and the same account throughout. A missing or edited statement shows up exactly where the chain breaks. The chain proof is free.",
+        },
+        {
           q: "Is SaldoProof free?",
           a: "Verification is free and needs no account: you get the full balance proof on every row and can export the first 10 rows as CSV or XLSX. Pro (€29 per month) unlocks unlimited rows and full exports; Firm (€99 per month) adds 5 seats for bureaus.",
         },

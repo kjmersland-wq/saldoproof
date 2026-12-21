@@ -3,9 +3,9 @@ import type { Dictionary } from "./en";
 /** Nederlands */
 export const nl: Dictionary = {
   meta: {
-    title: "Bankafschrift van pdf naar Excel en CSV, geverifieerd | SaldoProof",
+    title: "Bankafschrift pdf naar Excel en CSV, geverifieerd | SaldoProof",
     description:
-      "Zet bankafschriften in PDF om naar CSV en Excel met een wiskundig saldobewijs: beginsaldo + mutaties = eindsaldo, tot op de cent. Verwerking uitsluitend in het geheugen, niets wordt opgeslagen.",
+      "Zet bankafschriften in PDF om naar CSV en Excel met saldobewijs tot op de cent: begin + mutaties = eind. Alleen in het geheugen, niets opgeslagen.",
   },
   nav: {
     how: "Zo werkt de verificatie",
@@ -25,6 +25,7 @@ export const nl: Dictionary = {
     proofLabel: "Saldobewijs",
     tolerance: "tolerantie < 0,01",
     forEachRow: "∀ regel i",
+    forEachMonth: "∀ maand m",
     statement: "afschrift",
     balance: "saldo",
     opening: "begin",
@@ -49,6 +50,10 @@ export const nl: Dictionary = {
     sampleButton: "Laad een Europees voorbeeldafschrift",
     fictional: "fictieve gegevens",
     tampered: "Of test een afschrift waarin één cijfer is gewijzigd →",
+    dropMulti: "Meerdere maanden? Selecteer ze allemaal om de keten te bewijzen",
+    chainSample: "Probeer een ketenbewijs over 3 maanden →",
+    chainGap: "of een waarin een maand ontbreekt →",
+    chainProgress: "Afschrift {i} van {n}",
     footer: "Bestanden worden in het werkgeheugen ({code}) gelezen en direct na het antwoord verwijderd. Geen opslag, geen logs, geen modeltraining.",
     steps: [
       "Tekstlaag uitlezen met X/Y-coördinaten",
@@ -73,6 +78,7 @@ export const nl: Dictionary = {
     ENGINE_OFFLINE: "De verificatie-engine is tijdelijk niet beschikbaar. Probeer het zo meteen opnieuw.",
     ENGINE_FAILURE: "De engine kon dit afschrift niet verwerken. Er is niets opgeslagen.",
     generic: "Er ging iets mis bij het controleren van het afschrift.",
+    tooMany: "Maximaal {n} afschriften tegelijk.",
   },
   report: {
     eyebrow: "Verificatierapport",
@@ -118,6 +124,45 @@ export const nl: Dictionary = {
       CHAIN_BREAK: "Het vermelde saldo volgt niet uit het vorige saldo en het bedrag op deze regel.",
       NO_PREVIOUS: "Er is geen vorig saldo om op aan te sluiten.",
     },
+  },
+  chain: {
+    eyebrow: "Ketenbewijs over meerdere afschriften",
+    sealVerified: "KETEN KLOPT — ELK SALDO WORDT DOORGEZET",
+    sealBroken: "KETEN ONDERBROKEN",
+    sealIncomplete: "KETEN ONVOLLEDIG",
+    subVerified: "Elk eindsaldo is op de cent gelijk aan het volgende beginsaldo, er ontbreken geen dagen en elk afschrift doorstaat zijn eigen saldobewijs.",
+    subBroken: "Minstens één saldo wordt niet doorgezet, of een afschrift doorstaat zijn eigen bewijs niet. Er kan een afschrift ontbreken, vervangen of gewijzigd zijn.",
+    subIncomplete: "Alles wat gecontroleerd kon worden klopt, maar de keten heeft gaten of delen die niet te bewijzen zijn.",
+    statements: {"one": "{n} afschrift", "other": "{n} afschriften"},
+    opening: "Beginsaldo, eerste afschrift",
+    credits: "Totaal bijschrijvingen",
+    debits: "Totaal afschrijvingen",
+    calculated: "Berekend eindsaldo",
+    closing: "Eindsaldo, laatste afschrift",
+    discrepancy: "Verschil",
+    status: {
+      verified: "Bewezen",
+      discrepancy: "Verschil",
+      unverifiable: "Niet te bewijzen",
+      failed: "Niet gelezen",
+    },
+    linkOk: "Eindsaldo {closing} = volgend beginsaldo {opening}",
+    issues: {
+      BALANCE_MISMATCH: "Eindsaldo {closing} ≠ volgend beginsaldo {opening} · verschil {diff}",
+      BALANCE_UNKNOWN: "Er ontbreekt een saldo, dus deze overgang kan niet worden gecontroleerd",
+      GAP: "Geen afschrift dekt {from} – {to}",
+      OVERLAP: "De periodes overlappen: {from} – {to}",
+      DUPLICATE: "Dezelfde periode is twee keer geüpload",
+      PERIOD_UNKNOWN: "De periode van het afschrift is niet gevonden, dus de volgorde kan niet worden bevestigd",
+      ACCOUNT_CHANGED: "Andere rekening: {from} → {to}",
+      CURRENCY_CHANGED: "Andere valuta: {from} → {to}",
+    },
+    noPeriod: "Periode niet gevonden",
+    open: "Rapport tonen",
+    close: "Rapport verbergen",
+    failedTitle: "Bestanden die niet gelezen konden worden",
+    again: "Andere afschriften controleren",
+    note: "Elke pdf wordt apart in het geheugen gecontroleerd en verwijderd. De keten zelf wordt in je browser gecontroleerd.",
   },
   exports: {
     titleFree: "Exporteer de eerste {n} regels — gratis",
@@ -208,7 +253,7 @@ export const nl: Dictionary = {
       price: "€0",
       cadence: "geen account nodig",
       blurb: "Controleer elk afschrift en exporteer een preview.",
-      features: ["Volledig saldobewijs op elke regel", "De eerste 10 regels als CSV / XLSX", "Geen opslag van bestanden"],
+      features: ["Volledig saldobewijs op elke regel", "De eerste 10 regels als CSV / XLSX", "Geen opslag van bestanden", "Ketenbewijs over meerdere maanden"],
       cta: "Afschrift controleren",
     },
     pro: {
@@ -231,6 +276,7 @@ export const nl: Dictionary = {
     eyebrow: "Zo werkt de verificatie",
     title: "Een extractie die je kunt controleren — geen uitkomst die je blind moet vertrouwen.",
     lead: "Gewone converters gokken. SaldoProof behandelt een bankafschrift als een gesloten boekhoudsysteem en weigert mutaties goed te keuren die niet sluiten.",
+    chainDemo: "Bekijk een ketenbewijs over 3 maanden",
     pillars: [
       {
         title: "Analyse op coördinatenraster",
@@ -246,6 +292,11 @@ export const nl: Dictionary = {
         title: "Europese notaties",
         body: "Gebouwd voor Scandinavische en Europese afschriften: NOK, SEK, DKK, EUR en PLN, decimale komma, spatie of punt als duizendtalscheiding, minteken achter het bedrag en datums als DD-MM-JJJJ, DD.MM.JJJJ of JJJJ-MM-DD.",
         spec: ["1.250,50 · 1 250,50- · (1,250.50)", "Scandinavische, Duitse en Poolse bankbegrippen", "IBAN-controle (mod 97)"],
+      },
+      {
+        title: "Ketenbewijs over maanden",
+        body: "Sleep meerdere maanden tegelijk. Elk afschrift moet op zichzelf op de cent sluiten, en elk eindsaldo moet terugkomen als volgend beginsaldo, zonder ontbrekende dagen. Een afschrift dat is verwijderd, vervangen of gewijzigd, breekt de keten.",
+        spec: ["eind[m] = begin[m+1], op de cent", "gaten en overlap tot op de dag gemeld", "dezelfde IBAN en valuta van begin tot eind"],
       },
     ],
   },

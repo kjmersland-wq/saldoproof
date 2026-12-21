@@ -10,6 +10,18 @@ export const SAMPLES: { code: SampleCode; currency: string; bank: string }[] = [
   { code: "pln", currency: "PLN", bank: "Bank Wiślany S.A." },
 ];
 
+/** Same fictional account, three consecutive months: the October sample continues into November and December. */
+export const CHAIN_SAMPLES = {
+  full: ["nok", "nok-2026-11", "nok-2026-12"],
+  gap: ["nok", "nok-2026-12"],
+} as const satisfies Record<string, readonly SampleSource[]>;
+export type ChainSampleKind = keyof typeof CHAIN_SAMPLES;
+
+export type SampleSource = SampleCode | "nok-tampered" | "nok-2026-11" | "nok-2026-12";
+
+/** Upper bound for one chain run: two years of monthly statements. */
+export const MAX_CHAIN_FILES = 24;
+
 export class VerifyFailure extends Error {
   constructor(
     public code: string,
@@ -51,7 +63,7 @@ export async function verifyPdf(file: Blob, filename = "statement.pdf"): Promise
  * reachable (e.g. `next dev` without `npm run dev:api`), fall back to the
  * engine's precomputed output for the same PDF so the demo always works.
  */
-export async function verifySample(code: SampleCode | "nok-tampered"): Promise<VerifyResult> {
+export async function verifySample(code: SampleSource): Promise<VerifyResult> {
   const pdf = await fetch(`/samples/statement-${code}.pdf`).then((r) => r.blob());
   try {
     return await verifyPdf(pdf, `statement-${code}.pdf`);

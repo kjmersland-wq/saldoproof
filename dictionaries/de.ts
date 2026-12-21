@@ -3,9 +3,9 @@ import type { Dictionary } from "./en";
 /** Deutsch */
 export const de: Dictionary = {
   meta: {
-    title: "Kontoauszug von PDF in Excel & CSV umwandeln – geprüft | SaldoProof",
+    title: "Kontoauszug PDF in Excel & CSV umwandeln – geprüft | SaldoProof",
     description:
-      "Wandeln Sie Kontoauszüge im PDF-Format in CSV und Excel um – mit mathematischem Saldonachweis: Anfangssaldo + Umsätze = Endsaldo, auf den Cent genau. DSGVO-konforme In-Memory-Verarbeitung, keine Speicherung.",
+      "Kontoauszüge als PDF in CSV und Excel umwandeln, mit Saldonachweis auf den Cent: Anfangssaldo + Umsätze = Endsaldo. Nur im Speicher, DSGVO-konform.",
   },
   nav: {
     how: "So funktioniert die Prüfung",
@@ -25,6 +25,7 @@ export const de: Dictionary = {
     proofLabel: "Saldonachweis",
     tolerance: "Toleranz < 0,01",
     forEachRow: "∀ Zeile i",
+    forEachMonth: "∀ Monat m",
     statement: "Auszug",
     balance: "Saldo",
     opening: "Anfang",
@@ -49,6 +50,10 @@ export const de: Dictionary = {
     sampleButton: "Europäischen Beispiel-Kontoauszug laden",
     fictional: "fiktive Daten",
     tampered: "Oder einen Auszug mit einer veränderten Ziffer testen →",
+    dropMulti: "Mehrere Monate? Alle auswählen und die Kette beweisen",
+    chainSample: "Kettenbeweis über 3 Monate testen →",
+    chainGap: "oder einen mit fehlendem Monat →",
+    chainProgress: "Kontoauszug {i} von {n}",
     footer: "Dateien werden im Arbeitsspeicher ({code}) gelesen und verworfen, sobald die Antwort gesendet ist. Keine Speicherung, keine Logs, kein Modelltraining.",
     steps: [
       "Textebene mit X/Y-Koordinaten auslesen",
@@ -73,6 +78,7 @@ export const de: Dictionary = {
     ENGINE_OFFLINE: "Die Prüf-Engine ist vorübergehend nicht verfügbar. Bitte versuchen Sie es gleich noch einmal.",
     ENGINE_FAILURE: "Die Engine konnte diesen Auszug nicht verarbeiten. Es wurde nichts gespeichert.",
     generic: "Bei der Prüfung des Auszugs ist ein Fehler aufgetreten.",
+    tooMany: "Bis zu {n} Kontoauszüge auf einmal.",
   },
   report: {
     eyebrow: "Prüfbericht",
@@ -118,6 +124,45 @@ export const de: Dictionary = {
       CHAIN_BREAK: "Der ausgewiesene Saldo ergibt sich nicht aus dem Vorsaldo und dem Betrag dieser Zeile.",
       NO_PREVIOUS: "Es gibt keinen Vorsaldo, an den angeknüpft werden kann.",
     },
+  },
+  chain: {
+    eyebrow: "Kettenbeweis über mehrere Kontoauszüge",
+    sealVerified: "KETTE GEPRÜFT — JEDER SALDO WIRD ÜBERTRAGEN",
+    sealBroken: "KETTE UNTERBROCHEN",
+    sealIncomplete: "KETTE UNVOLLSTÄNDIG",
+    subVerified: "Jeder Endsaldo entspricht centgenau dem nächsten Anfangssaldo, kein Tag fehlt, und jeder Kontoauszug besteht seinen eigenen Saldenbeweis.",
+    subBroken: "Mindestens ein Saldo wird nicht übertragen, oder ein Kontoauszug besteht seinen eigenen Beweis nicht. Ein Auszug kann fehlen, ersetzt oder verändert sein.",
+    subIncomplete: "Alles Prüfbare stimmt überein, aber die Kette hat Lücken oder Teile, die sich nicht beweisen lassen.",
+    statements: {"one": "{n} Kontoauszug", "other": "{n} Kontoauszüge"},
+    opening: "Anfangssaldo, erster Auszug",
+    credits: "Summe Haben",
+    debits: "Summe Soll",
+    calculated: "Berechneter Endsaldo",
+    closing: "Endsaldo, letzter Auszug",
+    discrepancy: "Differenz",
+    status: {
+      verified: "Bewiesen",
+      discrepancy: "Differenz",
+      unverifiable: "Nicht beweisbar",
+      failed: "Nicht gelesen",
+    },
+    linkOk: "Endsaldo {closing} = nächster Anfangssaldo {opening}",
+    issues: {
+      BALANCE_MISMATCH: "Endsaldo {closing} ≠ nächster Anfangssaldo {opening} · Differenz {diff}",
+      BALANCE_UNKNOWN: "Ein Saldo fehlt, daher lässt sich dieser Übergang nicht prüfen",
+      GAP: "Kein Kontoauszug deckt {from} – {to} ab",
+      OVERLAP: "Die Zeiträume überschneiden sich: {from} – {to}",
+      DUPLICATE: "Derselbe Zeitraum wurde zweimal hochgeladen",
+      PERIOD_UNKNOWN: "Der Zeitraum wurde nicht gefunden, daher lässt sich die Reihenfolge nicht bestätigen",
+      ACCOUNT_CHANGED: "Anderes Konto: {from} → {to}",
+      CURRENCY_CHANGED: "Andere Währung: {from} → {to}",
+    },
+    noPeriod: "Zeitraum nicht gefunden",
+    open: "Bericht anzeigen",
+    close: "Bericht ausblenden",
+    failedTitle: "Dateien, die nicht gelesen werden konnten",
+    again: "Andere Kontoauszüge prüfen",
+    note: "Jedes PDF wird einzeln im Arbeitsspeicher geprüft und verworfen. Die Kette selbst wird in Ihrem Browser geprüft.",
   },
   exports: {
     titleFree: "Die ersten {n} Zeilen exportieren – kostenlos",
@@ -208,7 +253,7 @@ export const de: Dictionary = {
       price: "€0",
       cadence: "ohne Konto",
       blurb: "Jeden Auszug prüfen und eine Vorschau exportieren.",
-      features: ["Vollständiger Saldonachweis für jede Zeile", "Die ersten 10 Zeilen als CSV / XLSX", "Keine Speicherung"],
+      features: ["Vollständiger Saldonachweis für jede Zeile", "Die ersten 10 Zeilen als CSV / XLSX", "Keine Speicherung", "Kettenbeweis über mehrere Monate"],
       cta: "Kontoauszug prüfen",
     },
     pro: {
@@ -231,6 +276,7 @@ export const de: Dictionary = {
     eyebrow: "So funktioniert die Prüfung",
     title: "Eine Extraktion, die Sie prüfen können – kein Ergebnis, dem Sie blind vertrauen müssen.",
     lead: "Herkömmliche Konverter raten. SaldoProof behandelt einen Kontoauszug als geschlossenes Buchhaltungssystem und bestätigt keine Umsatzliste, die nicht aufgeht.",
+    chainDemo: "Kettenbeweis über 3 Monate ansehen",
     pillars: [
       {
         title: "Koordinatenbasierte Analyse",
@@ -246,6 +292,11 @@ export const de: Dictionary = {
         title: "Europäische Formate",
         body: "Entwickelt für Kontoauszüge aus Skandinavien und ganz Europa: NOK, SEK, DKK, EUR und PLN, Dezimalkomma, Leerzeichen oder Punkt als Tausendertrennzeichen, nachgestellte Minuszeichen und Datumsangaben wie TT.MM.JJJJ, TT/MM/JJJJ oder JJJJ-MM-TT.",
         spec: ["1.250,50 · 1.250,50- · (1,250.50)", "deutsche, skandinavische und polnische Bankbegriffe", "IBAN-Prüfung (Mod 97)"],
+      },
+      {
+        title: "Kettenbeweis über Monate",
+        body: "Mehrere Monate auf einmal ablegen. Jeder Kontoauszug muss für sich centgenau aufgehen, und jeder Endsaldo muss als nächster Anfangssaldo wieder erscheinen, ohne fehlende Tage. Ein entfernter, ersetzter oder veränderter Auszug unterbricht die Kette.",
+        spec: ["Endsaldo[m] = Anfangssaldo[m+1], centgenau", "Lücken und Überschneidungen auf den Tag genau", "dieselbe IBAN und Währung durchgehend"],
       },
     ],
   },

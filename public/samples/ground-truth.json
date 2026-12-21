@@ -9,7 +9,11 @@
     "closing": 104261791,
     "total_in": 122804796,
     "total_out": 46994245,
-    "tampered": null
+    "tampered": null,
+    "period": [
+      "2026-10-01",
+      "2026-10-31"
+    ]
   },
   "sek": {
     "layout": "sek",
@@ -21,7 +25,11 @@
     "closing": 15190830,
     "total_in": 13525377,
     "total_out": 39625162,
-    "tampered": null
+    "tampered": null,
+    "period": [
+      "2026-10-01",
+      "2026-10-31"
+    ]
   },
   "dkk": {
     "layout": "dkk",
@@ -33,7 +41,11 @@
     "closing": 14346485,
     "total_in": 33889904,
     "total_out": 36907444,
-    "tampered": null
+    "tampered": null,
+    "period": [
+      "2026-10-01",
+      "2026-10-31"
+    ]
   },
   "eur": {
     "layout": "eur",
@@ -45,7 +57,11 @@
     "closing": 11513867,
     "total_in": 14290329,
     "total_out": 12408314,
-    "tampered": null
+    "tampered": null,
+    "period": [
+      "2026-10-01",
+      "2026-10-31"
+    ]
   },
   "pln": {
     "layout": "pln",
@@ -57,7 +73,11 @@
     "closing": 22398856,
     "total_in": 28213974,
     "total_out": 11635608,
-    "tampered": null
+    "tampered": null,
+    "period": [
+      "2026-10-01",
+      "2026-10-31"
+    ]
   },
   "nok-tampered": {
     "layout": "nok",
@@ -73,6 +93,42 @@
       "row": 17,
       "true_cents": 600409,
       "printed_cents": 604009
-    }
+    },
+    "period": [
+      "2026-10-01",
+      "2026-10-31"
+    ]
+  },
+  "nok-2026-11": {
+    "layout": "nok-2026-11",
+    "currency": "NOK",
+    "iban": "NO9386011117947",
+    "transactions": 62,
+    "pages": 3,
+    "opening": 104261791,
+    "closing": 222168579,
+    "total_in": 157730244,
+    "total_out": 39823456,
+    "tampered": null,
+    "period": [
+      "2026-11-01",
+      "2026-11-30"
+    ]
+  },
+  "nok-2026-12": {
+    "layout": "nok-2026-12",
+    "currency": "NOK",
+    "iban": "NO9386011117947",
+    "transactions": 62,
+    "pages": 3,
+    "opening": 222168579,
+    "closing": 358634054,
+    "total_in": 178519508,
+    "total_out": 42054033,
+    "tampered": null,
+    "period": [
+      "2026-12-01",
+      "2026-12-31"
+    ]
   }
 }

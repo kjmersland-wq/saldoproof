@@ -10,7 +10,9 @@ Four layouts exercise different parsing paths of the engine:
   pln  Polish     DD/MM/YYYY  Obciążenia/Uznania columns, Polish diacritics
 
 plus ``nok-tampered``: the NOK statement with one amount altered by a digit
-transposition, which the engine must pinpoint to the exact row.
+transposition, which the engine must pinpoint to the exact row, and
+``nok-2026-11`` / ``nok-2026-12``: the same account's following months, whose
+opening balances carry over from the previous closing balance (chain proof demo).
 
 All banks, companies and account numbers are invented. IBANs carry valid
 ISO 13616 check digits so the engine's checksum validation can be shown.
@@ -152,11 +154,11 @@ class Layout:
 # ----------------------------------------------------------------- data
 
 
-def _days(start: date, n: int, rng: random.Random) -> list[date]:
-    return sorted(start + timedelta(days=rng.randint(0, 30)) for _ in range(n))
+def _days(start: date, n: int, rng: random.Random, span: int = 30) -> list[date]:
+    return sorted(start + timedelta(days=rng.randint(0, span)) for _ in range(n))
 
 
-def build_nok(rng: random.Random) -> list[Txn]:
+def build_nok(rng: random.Random, start: date = date(2026, 10, 1), span: int = 30, month: str = "oktober") -> list[Txn]:
     customers = ["Havbris Eiendom AS", "Lysaker Tannklinikk AS", "Solberg & Dahl Advokatfirma DA",
                  "Kystverket Drift AS", "Bjørkly Barnehage SA", "Trondheim Bilsenter AS", "Fjellstue Hotell AS"]
     cards = [("Kortkjøp Clas Ohlson Oslo City", None), ("Kortkjøp Elkjøp Lørenskog", None),
@@ -164,13 +166,13 @@ def build_nok(rng: random.Random) -> list[Txn]:
              ("Kortkjøp IKEA Göteborg", "SEK 3 249,00  Kurs 1,0184"), ("Kortkjøp Adobe Systems", "USD 79,99  Kurs 10,8830"),
              ("Kortkjøp Microsoft 365 Business", "EUR 112,40  Kurs 11,7395")]
     out: list[Txn] = []
-    dates = _days(date(2026, 10, 1), 62, rng)
+    dates = _days(start, 62, rng, span)
     inv = 10240
     for i, d in enumerate(dates):
         r = rng.random()
         ref = f"{rng.randint(10**9, 10**10 - 1)}"
         if i in (14, 44):
-            out.append(Txn(d, "Lønn oktober" if i == 44 else "Lønn forskudd", ref, -rng.randint(18_000_00, 42_000_00),
+            out.append(Txn(d, f"Lønn {month}" if i == 44 else "Lønn forskudd", ref, -rng.randint(18_000_00, 42_000_00),
                            "Utbetaling til 9 ansatte"))
         elif i == 20:
             out.append(Txn(d, "Skatteetaten forskuddstrekk", ref, -96_812_00, "KID 7012345678901"))
@@ -417,14 +419,14 @@ def _text(c: canvas.Canvas, x: float, y: float, s: str, size: float = 8, bold: b
     (c.drawRightString if right else c.drawString)(x, y, s)
 
 
-def render(lay: Layout, tamper_row: int | None = None) -> tuple[bytes, dict]:
+def render(lay: Layout, tamper_row: int | None = None,
+           period: tuple[date, date] = (date(2026, 10, 1), date(2026, 10, 31))) -> tuple[bytes, dict]:
     """Render the statement. ``tamper_row`` (1-based) prints a digit-transposed amount on that row."""
     _compute_balances(lay)
     total_in = sum(t.cents for t in lay.txns if t.cents > 0)
     total_out = -sum(t.cents for t in lay.txns if t.cents < 0)
     closing = lay.txns[-1].balance
     pages = _rows_per_page(lay)
-    period = (date(2026, 10, 1), date(2026, 10, 31))
     tampered_info = None
 
     buf = io.BytesIO()
@@ -556,8 +558,31 @@ def render(lay: Layout, tamper_row: int | None = None) -> tuple[bytes, dict]:
         "total_in": total_in,
         "total_out": total_out,
         "tampered": tampered_info,
+        "period": [period[0].isoformat(), period[1].isoformat()],
     }
     return buf.getvalue(), truth
+
+
+CHAIN_MONTHS = [
+    # (code, first day, last day, salary label, rng seed) — continues the October NOK statement
+    ("nok-2026-11", date(2026, 11, 1), date(2026, 11, 30), "november", 20261130),
+    ("nok-2026-12", date(2026, 12, 1), date(2026, 12, 31), "desember", 20261231),
+]
+
+
+def generate_chain(october: Layout) -> dict[str, tuple[bytes, dict]]:
+    """Consecutive NOK months for the chain proof: each opening balance is the previous closing balance."""
+    out: dict[str, tuple[bytes, dict]] = {}
+    _compute_balances(october)
+    closing = october.txns[-1].balance
+    for code, first, last, month, seed in CHAIN_MONTHS:
+        lay = layouts()["nok"]
+        lay.code = code
+        lay.opening_cents = closing
+        lay.txns = build_nok(random.Random(seed), start=first, span=(last - first).days, month=month)
+        out[code] = render(lay, period=(first, last))
+        closing = out[code][1]["closing"]
+    return out
 
 
 def generate_all() -> dict[str, tuple[bytes, dict]]:
@@ -565,6 +590,7 @@ def generate_all() -> dict[str, tuple[bytes, dict]]:
     for code, lay in layouts().items():
         out[code] = render(lay)
     out["nok-tampered"] = render(layouts()["nok"], tamper_row=17)
+    out.update(generate_chain(layouts()["nok"]))
     return out
 
 

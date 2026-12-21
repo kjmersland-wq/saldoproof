@@ -183,6 +183,17 @@ def test_tampered_row_is_pinpointed():
     assert [f["index"] for f in free["flagged_rows"]] == [t["row"]]
 
 
+def test_chain_samples_carry_balances_over():
+    """November and December continue October's account: each opening is the previous closing."""
+    prev = _check_clean("nok")
+    for code, start in (("nok-2026-11", "2026-11-01"), ("nok-2026-12", "2026-12-01")):
+        r = _check_clean(code)
+        assert r["statement"]["period_start"] == start
+        assert r["statement"]["iban"] == prev["statement"]["iban"]
+        assert r["summary"]["opening_balance"] == prev["summary"]["stated_closing"]
+        prev = r
+
+
 def test_free_preview_gate():
     pdf, truth = _samples()["nok"]
     r = analyze_pdf(pdf, unlocked=False)

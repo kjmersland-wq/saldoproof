@@ -60,7 +60,8 @@ precomputed output for that sample (labelled "precomputed" in the report).
 ## Tests
 
 ```bash
-.venv/bin/python tests/test_parser.py                       # 17 tests, no pytest needed
+.venv/bin/python tests/test_parser.py                       # 18 tests, no pytest needed
+npm run test:chain                                          # chain proof across statements (node --test)
 .venv/bin/python tests/test_parser.py some-statement.pdf    # print the proof for any PDF
 .venv/bin/python samples/generate_sample.py                 # regenerate public/samples/*
 npm run typecheck && npm run lint && npm run build
@@ -92,6 +93,15 @@ Response (abridged):
 ```
 
 All money values are strings with two decimals (computed with `Decimal`, never floats).
+
+### Chain proof across statements
+
+Drop several PDFs at once (up to 24) and each is sent to `POST /api/verify` on its own, so
+every request stays within the upload limit and is discarded after its response. The browser
+then chains the results (`lib/chain.ts`): one account and currency throughout, every closing
+balance equal to the next opening balance to the cent, and no missing or overlapping days
+between periods. A missing, replaced or edited statement breaks the chain. The samples
+`statement-nok-2026-11.pdf` and `statement-nok-2026-12.pdf` continue the October NOK sample.
 
 ## Languages
 

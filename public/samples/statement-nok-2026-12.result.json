@@ -1,0 +1,520 @@
+{
+ "verified": true,
+ "status": "verified",
+ "engine": {
+  "name": "saldoproof-engine",
+  "version": "1.0.0"
+ },
+ "processing": {
+  "in_memory": true,
+  "retention": "none",
+  "pages": 3,
+  "duration_ms": 199.9,
+  "precomputed": true
+ },
+ "statement": {
+  "account_holder": "Nordlys Regnskap AS",
+  "iban": "NO9386011117947",
+  "iban_valid": true,
+  "currency": "NOK",
+  "currency_source": "stated",
+  "period_start": "2026-12-01",
+  "period_end": "2026-12-31",
+  "decimal_style": "comma",
+  "date_format": "DD.MM.YYYY",
+  "columns": [
+   {
+    "kind": "date",
+    "label": "Dato",
+    "x0": 40.0,
+    "x1": 56.7
+   },
+   {
+    "kind": "description",
+    "label": "Forklaring",
+    "x0": 98.0,
+    "x1": 134.7
+   },
+   {
+    "kind": "value_date",
+    "label": "Rentedato",
+    "x0": 268.0,
+    "x1": 304.7
+   },
+   {
+    "kind": "reference",
+    "label": "Arkivref.",
+    "x0": 318.0,
+    "x1": 348.4
+   },
+   {
+    "kind": "debit",
+    "label": "Ut av konto",
+    "x0": 407.2,
+    "x1": 448.0
+   },
+   {
+    "kind": "credit",
+    "label": "Inn på konto",
+    "x0": 459.4,
+    "x1": 504.0
+   },
+   {
+    "kind": "balance",
+    "label": "Saldo",
+    "x0": 534.9,
+    "x1": 555.3
+   }
+  ]
+ },
+ "summary": {
+  "opening_balance": "2221685.79",
+  "opening_source": "stated_summary",
+  "total_credits": "1785195.08",
+  "total_debits": "420540.33",
+  "credit_count": 31,
+  "debit_count": 31,
+  "net_change": "1364654.75",
+  "calculated_closing": "3586340.54",
+  "stated_closing": "3586340.54",
+  "closing_source": "stated_ledger_row",
+  "discrepancy": "0.00",
+  "tolerance": "0.01",
+  "transaction_count": 62,
+  "rows_verified": 62,
+  "rows_failed": 0,
+  "rows_unchecked": 0
+ },
+ "first_failure": null,
+ "row_checks": [
+  {
+   "index": 1,
+   "ok": true
+  },
+  {
+   "index": 2,
+   "ok": true
+  },
+  {
+   "index": 3,
+   "ok": true
+  },
+  {
+   "index": 4,
+   "ok": true
+  },
+  {
+   "index": 5,
+   "ok": true
+  },
+  {
+   "index": 6,
+   "ok": true
+  },
+  {
+   "index": 7,
+   "ok": true
+  },
+  {
+   "index": 8,
+   "ok": true
+  },
+  {
+   "index": 9,
+   "ok": true
+  },
+  {
+   "index": 10,
+   "ok": true
+  },
+  {
+   "index": 11,
+   "ok": true
+  },
+  {
+   "index": 12,
+   "ok": true
+  },
+  {
+   "index": 13,
+   "ok": true
+  },
+  {
+   "index": 14,
+   "ok": true
+  },
+  {
+   "index": 15,
+   "ok": true
+  },
+  {
+   "index": 16,
+   "ok": true
+  },
+  {
+   "index": 17,
+   "ok": true
+  },
+  {
+   "index": 18,
+   "ok": true
+  },
+  {
+   "index": 19,
+   "ok": true
+  },
+  {
+   "index": 20,
+   "ok": true
+  },
+  {
+   "index": 21,
+   "ok": true
+  },
+  {
+   "index": 22,
+   "ok": true
+  },
+  {
+   "index": 23,
+   "ok": true
+  },
+  {
+   "index": 24,
+   "ok": true
+  },
+  {
+   "index": 25,
+   "ok": true
+  },
+  {
+   "index": 26,
+   "ok": true
+  },
+  {
+   "index": 27,
+   "ok": true
+  },
+  {
+   "index": 28,
+   "ok": true
+  },
+  {
+   "index": 29,
+   "ok": true
+  },
+  {
+   "index": 30,
+   "ok": true
+  },
+  {
+   "index": 31,
+   "ok": true
+  },
+  {
+   "index": 32,
+   "ok": true
+  },
+  {
+   "index": 33,
+   "ok": true
+  },
+  {
+   "index": 34,
+   "ok": true
+  },
+  {
+   "index": 35,
+   "ok": true
+  },
+  {
+   "index": 36,
+   "ok": true
+  },
+  {
+   "index": 37,
+   "ok": true
+  },
+  {
+   "index": 38,
+   "ok": true
+  },
+  {
+   "index": 39,
+   "ok": true
+  },
+  {
+   "index": 40,
+   "ok": true
+  },
+  {
+   "index": 41,
+   "ok": true
+  },
+  {
+   "index": 42,
+   "ok": true
+  },
+  {
+   "index": 43,
+   "ok": true
+  },
+  {
+   "index": 44,
+   "ok": true
+  },
+  {
+   "index": 45,
+   "ok": true
+  },
+  {
+   "index": 46,
+   "ok": true
+  },
+  {
+   "index": 47,
+   "ok": true
+  },
+  {
+   "index": 48,
+   "ok": true
+  },
+  {
+   "index": 49,
+   "ok": true
+  },
+  {
+   "index": 50,
+   "ok": true
+  },
+  {
+   "index": 51,
+   "ok": true
+  },
+  {
+   "index": 52,
+   "ok": true
+  },
+  {
+   "index": 53,
+   "ok": true
+  },
+  {
+   "index": 54,
+   "ok": true
+  },
+  {
+   "index": 55,
+   "ok": true
+  },
+  {
+   "index": 56,
+   "ok": true
+  },
+  {
+   "index": 57,
+   "ok": true
+  },
+  {
+   "index": 58,
+   "ok": true
+  },
+  {
+   "index": 59,
+   "ok": true
+  },
+  {
+   "index": 60,
+   "ok": true
+  },
+  {
+   "index": 61,
+   "ok": true
+  },
+  {
+   "index": 62,
+   "ok": true
+  }
+ ],
+ "transactions": [
+  {
+   "index": 1,
+   "page": 1,
+   "date": "2026-12-01",
+   "value_date": "2026-12-01",
+   "description": "Innbetaling faktura 10242 Lysaker Tannklinikk AS",
+   "reference": "8926539035",
+   "debit": null,
+   "credit": "51929.75",
+   "amount": "51929.75",
+   "balance": "2273615.54",
+   "expected_balance": "2273615.54",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null,
+   "diagnosis_code": null
+  },
+  {
+   "index": 2,
+   "page": 1,
+   "date": "2026-12-01",
+   "value_date": "2026-12-02",
+   "description": "Innbetaling faktura 10245 Lysaker Tannklinikk AS",
+   "reference": "1073272070",
+   "debit": null,
+   "credit": "35714.19",
+   "amount": "35714.19",
+   "balance": "2309329.73",
+   "expected_balance": "2309329.73",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null,
+   "diagnosis_code": null
+  },
+  {
+   "index": 3,
+   "page": 1,
+   "date": "2026-12-01",
+   "value_date": "2026-12-01",
+   "description": "Innbetaling faktura 10246 Bjørkly Barnehage SA",
+   "reference": "5419994623",
+   "debit": null,
+   "credit": "116192.30",
+   "amount": "116192.30",
+   "balance": "2425522.03",
+   "expected_balance": "2425522.03",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null,
+   "diagnosis_code": null
+  },
+  {
+   "index": 4,
+   "page": 1,
+   "date": "2026-12-01",
+   "value_date": "2026-12-01",
+   "description": "Kortkjøp Circle K Sandvika",
+   "reference": "2549497958",
+   "debit": "6758.30",
+   "credit": null,
+   "amount": "-6758.30",
+   "balance": "2418763.73",
+   "expected_balance": "2418763.73",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null,
+   "diagnosis_code": null
+  },
+  {
+   "index": 5,
+   "page": 1,
+   "date": "2026-12-02",
+   "value_date": "2026-12-02",
+   "description": "Kortkjøp IKEA Göteborg SEK 3 249,00 Kurs 1,0184",
+   "reference": "6480213460",
+   "debit": "8704.99",
+   "credit": null,
+   "amount": "-8704.99",
+   "balance": "2410058.74",
+   "expected_balance": "2410058.74",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null,
+   "diagnosis_code": null
+  },
+  {
+   "index": 6,
+   "page": 1,
+   "date": "2026-12-02",
+   "value_date": "2026-12-02",
+   "description": "Innbetaling faktura 10247 Trondheim Bilsenter AS",
+   "reference": "7524932388",
+   "debit": null,
+   "credit": "88375.64",
+   "amount": "88375.64",
+   "balance": "2498434.38",
+   "expected_balance": "2498434.38",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null,
+   "diagnosis_code": null
+  },
+  {
+   "index": 7,
+   "page": 1,
+   "date": "2026-12-02",
+   "value_date": "2026-12-02",
+   "description": "Vipps bedrift utbetaling Vippsnr 512345",
+   "reference": "1007209621",
+   "debit": null,
+   "credit": "1369.63",
+   "amount": "1369.63",
+   "balance": "2499804.01",
+   "expected_balance": "2499804.01",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null,
+   "diagnosis_code": null
+  },
+  {
+   "index": 8,
+   "page": 1,
+   "date": "2026-12-04",
+   "value_date": "2026-12-04",
+   "description": "Innbetaling faktura 10248 Havbris Eiendom AS",
+   "reference": "7272089829",
+   "debit": null,
+   "credit": "73223.54",
+   "amount": "73223.54",
+   "balance": "2573027.55",
+   "expected_balance": "2573027.55",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null,
+   "diagnosis_code": null
+  },
+  {
+   "index": 9,
+   "page": 1,
+   "date": "2026-12-04",
+   "value_date": "2026-12-05",
+   "description": "Vipps bedrift utbetaling Vippsnr 512345",
+   "reference": "1557669091",
+   "debit": null,
+   "credit": "5758.63",
+   "amount": "5758.63",
+   "balance": "2578786.18",
+   "expected_balance": "2578786.18",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null,
+   "diagnosis_code": null
+  },
+  {
+   "index": 10,
+   "page": 1,
+   "date": "2026-12-05",
+   "value_date": "2026-12-05",
+   "description": "Kortkjøp IKEA Göteborg SEK 3 249,00 Kurs 1,0184",
+   "reference": "5195389230",
+   "debit": "9378.36",
+   "credit": null,
+   "amount": "-9378.36",
+   "balance": "2569407.82",
+   "expected_balance": "2569407.82",
+   "row_verified": true,
+   "row_diff": "0.00",
+   "diagnosis": null,
+   "diagnosis_code": null
+  }
+ ],
+ "flagged_rows": [],
+ "access": {
+  "unlocked": false,
+  "preview_limit": 10,
+  "visible_rows": 10,
+  "locked_rows": 52
+ },
+ "warnings": [],
+ "csv_preview": "Date,Value date,Description,Reference,Debit,Credit,Amount,Balance,Row verified\n2026-12-01,2026-12-01,Innbetaling faktura 10242 Lysaker Tannklinikk AS,8926539035,,51929.75,51929.75,2273615.54,yes\n2026-12-01,2026-12-02,Innbetaling faktura 10245 Lysaker Tannklinikk AS,1073272070,,35714.19,35714.19,2309329.73,yes\n2026-12-01,2026-12-01,Innbetaling faktura 10246 Bjørkly Barnehage SA,5419994623,,116192.30,116192.30,2425522.03,yes\n2026-12-01,2026-12-01,Kortkjøp Circle K Sandvika,2549497958,6758.30,,-6758.30,2418763.73,yes\n2026-12-02,2026-12-02,\"Kortkjøp IKEA Göteborg SEK 3 249,00 Kurs 1,0184\",6480213460,8704.99,,-8704.99,2410058.74,yes\n2026-12-02,2026-12-02,Innbetaling faktura 10247 Trondheim Bilsenter AS,7524932388,,88375.64,88375.64,2498434.38,yes\n2026-12-02,2026-12-02,Vipps bedrift utbetaling Vippsnr 512345,1007209621,,1369.63,1369.63,2499804.01,yes\n2026-12-04,2026-12-04,Innbetaling faktura 10248 Havbris Eiendom AS,7272089829,,73223.54,73223.54,2573027.55,yes\n2026-12-04,2026-12-05,Vipps bedrift utbetaling Vippsnr 512345,1557669091,,5758.63,5758.63,2578786.18,yes\n2026-12-05,2026-12-05,\"Kortkjøp IKEA Göteborg SEK 3 249,00 Kurs 1,0184\",5195389230,9378.36,,-9378.36,2569407.82,yes\n"
+}

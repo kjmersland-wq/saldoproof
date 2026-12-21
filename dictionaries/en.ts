@@ -6,9 +6,9 @@ import type { PluralForms } from "@/lib/i18n";
  */
 export const en = {
   meta: {
-    title: "Bank Statement PDF to Excel & CSV, Verified to the Cent | SaldoProof",
+    title: "Bank Statement PDF to Excel & CSV, Verified | SaldoProof",
     description:
-      "Convert bank statement PDFs to CSV and Excel with a deterministic balance proof: opening + transactions = closing, to the cent. In-memory processing, nothing stored. NOK, SEK, DKK, EUR, PLN.",
+      "Convert bank statement PDFs to CSV and Excel with a balance proof to the cent: opening + transactions = closing. Processed in memory, nothing stored.",
   },
   nav: {
     how: "How Verification Works",
@@ -28,6 +28,7 @@ export const en = {
     proofLabel: "Balance proof",
     tolerance: "tolerance < 0.01",
     forEachRow: "∀ row i",
+    forEachMonth: "∀ month m",
     statement: "statement",
     balance: "balance",
     opening: "opening",
@@ -52,6 +53,10 @@ export const en = {
     sampleButton: "Load Sample European Bank Statement",
     fictional: "fictional data",
     tampered: "Or try a statement with one altered digit →",
+    dropMulti: "Several months? Select them all to prove the chain",
+    chainSample: "Try a 3-month chain proof →",
+    chainGap: "or one with a missing month →",
+    chainProgress: "Statement {i} of {n}",
     footer: "Files are parsed in RAM ({code}) and discarded as soon as the response is sent. No storage, no logs, no model training.",
     steps: [
       "Reading the text layer with X/Y coordinates",
@@ -76,6 +81,7 @@ export const en = {
     ENGINE_OFFLINE: "The verification engine is temporarily unavailable. Please try again in a moment.",
     ENGINE_FAILURE: "The engine couldn't process this statement. Nothing was stored.",
     generic: "Something went wrong while verifying the statement.",
+    tooMany: "Up to {n} statements at a time.",
   },
   report: {
     eyebrow: "Verification report",
@@ -121,6 +127,45 @@ export const en = {
       CHAIN_BREAK: "The printed balance doesn't follow from the previous balance and this row's amount.",
       NO_PREVIOUS: "There is no previous balance to chain from.",
     },
+  },
+  chain: {
+    eyebrow: "Chain proof across statements",
+    sealVerified: "CHAIN VERIFIED — EVERY BALANCE CARRIES OVER",
+    sealBroken: "CHAIN BROKEN",
+    sealIncomplete: "CHAIN INCOMPLETE",
+    subVerified: "Each closing balance equals the next opening balance to the cent, no days are missing, and every statement passes its own proof.",
+    subBroken: "At least one balance doesn't carry over, or a statement fails its own proof. A statement may be missing, replaced or altered.",
+    subIncomplete: "Everything that could be checked agrees, but the chain has gaps or parts that can't be proven.",
+    statements: {"one": "{n} statement", "other": "{n} statements"} as PluralForms,
+    opening: "Opening balance, first statement",
+    credits: "Sum of credits",
+    debits: "Sum of debits",
+    calculated: "Calculated closing",
+    closing: "Closing balance, last statement",
+    discrepancy: "Discrepancy",
+    status: {
+      verified: "Proven",
+      discrepancy: "Discrepancy",
+      unverifiable: "Unverifiable",
+      failed: "Not read",
+    },
+    linkOk: "Closing {closing} = next opening {opening}",
+    issues: {
+      BALANCE_MISMATCH: "Closing {closing} ≠ next opening {opening} · off by {diff}",
+      BALANCE_UNKNOWN: "A balance is missing, so this hand-over can't be checked",
+      GAP: "No statement covers {from} – {to}",
+      OVERLAP: "The periods overlap: {from} – {to}",
+      DUPLICATE: "The same period was uploaded twice",
+      PERIOD_UNKNOWN: "The statement period wasn't found, so the order can't be confirmed",
+      ACCOUNT_CHANGED: "Different account: {from} → {to}",
+      CURRENCY_CHANGED: "Different currency: {from} → {to}",
+    } as Record<string, string>,
+    noPeriod: "Period not found",
+    open: "Show report",
+    close: "Hide report",
+    failedTitle: "Files that couldn't be read",
+    again: "Verify other statements",
+    note: "Each PDF is verified separately in memory and discarded. The chain itself is checked in your browser.",
   },
   exports: {
     titleFree: "Export the first {n} rows — free",
@@ -211,7 +256,7 @@ export const en = {
       price: "€0",
       cadence: "no account needed",
       blurb: "Verify any statement and export a preview.",
-      features: ["Full balance proof on every row", "First 10 rows as CSV / XLSX", "Zero-retention processing"],
+      features: ["Full balance proof on every row", "First 10 rows as CSV / XLSX", "Zero-retention processing", "Chain proof across months"],
       cta: "Verify a statement",
     },
     pro: {
@@ -234,6 +279,7 @@ export const en = {
     eyebrow: "How verification works",
     title: "Extraction you can audit — not output you have to trust.",
     lead: "Generic converters guess. SaldoProof treats a bank statement as a closed accounting system and refuses to certify a ledger that doesn't add up.",
+    chainDemo: "Watch a 3-month chain proof",
     pillars: [
       {
         title: "Coordinate Grid Parsing",
@@ -249,6 +295,11 @@ export const en = {
         title: "European Format Support",
         body: "Built for Nordic and European statements: NOK, SEK, DKK, EUR and PLN, decimal commas, space or dot grouping, trailing minus signs, and dates as DD.MM.YYYY, DD/MM/YYYY or YYYY-MM-DD.",
         spec: ["1 250,50 · 1.250,50- · (1,250.50)", "Nordic, German and Polish bank labels", "IBAN mod-97 validation"],
+      },
+      {
+        title: "Chain Proof Across Months",
+        body: "Drop several months at once. Each statement must close to the cent on its own, and each closing balance must reappear as the next opening balance, with no missing days. A statement that was removed, replaced or edited breaks the chain.",
+        spec: ["closing[m] = opening[m+1], to the cent", "gaps and overlaps reported to the day", "same IBAN and currency throughout"],
       },
     ],
   },

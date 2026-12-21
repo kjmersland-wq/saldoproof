@@ -10,6 +10,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test:engine": "python3 tests/test_parser.py",
+    "test:chain": "node --experimental-strip-types --test tests/chain.test.ts",
     "samples": "python3 samples/generate_sample.py"
   },
   "dependencies": {

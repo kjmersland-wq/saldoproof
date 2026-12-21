@@ -34,6 +34,10 @@ export const fr: LocaleGuides = {
           a: "Téléchargez le relevé au format PDF depuis votre banque en ligne et déposez-le dans SaldoProof. Le moteur reconstitue les opérations ligne par ligne, prouve chaque solde et vous permet de télécharger un fichier XLSX avec de vrais nombres et de vraies dates, accompagné d’une feuille de vérification.",
         },
         {
+          q: "Puis-je vérifier plusieurs mois à la fois ?",
+          a: "Oui. Sélectionnez ou déposez tous les PDF ensemble, jusqu’à 24. SaldoProof prouve chaque relevé séparément, puis la continuité entre eux : chaque solde final doit être égal au solde initial suivant au centime près, sans jour manquant et sur le même compte. Un relevé manquant ou modifié apparaît exactement là où la chaîne se rompt. La preuve de continuité est gratuite.",
+        },
+        {
           q: "SaldoProof est-il gratuit ?",
           a: "La vérification est gratuite et sans compte : vous obtenez la preuve complète des soldes sur toutes les lignes et pouvez exporter les 10 premières lignes en CSV ou XLSX. Pro (29 € par mois) débloque un nombre illimité de lignes et l’export complet ; Cabinet (99 € par mois) ajoute 5 postes pour les cabinets.",
         },

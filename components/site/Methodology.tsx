@@ -1,7 +1,9 @@
-import { Grid3x3, Landmark, Sigma } from "lucide-react";
+import { Grid3x3, Landmark, Link2, Sigma } from "lucide-react";
 import type { Dictionary } from "@/dictionaries/en";
+import { ChainDemoButton } from "./ChainDemoButton";
 
-const ICONS = [Grid3x3, Sigma, Landmark];
+const ICONS = [Grid3x3, Sigma, Landmark, Link2];
+const CHAIN_PILLAR = 3;
 
 export function Methodology({ dict }: { dict: Dictionary }) {
   const m = dict.method;
@@ -14,7 +16,7 @@ export function Methodology({ dict }: { dict: Dictionary }) {
           <p className="mt-3 text-[15px] leading-relaxed text-muted">{m.lead}</p>
         </div>
 
-        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
+        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2 xl:grid-cols-4">
           {m.pillars.map(({ title, body, spec }, i) => {
             const Icon = ICONS[i] ?? Grid3x3;
             return (
@@ -34,6 +36,7 @@ export function Methodology({ dict }: { dict: Dictionary }) {
                     </li>
                   ))}
                 </ul>
+                {i === CHAIN_PILLAR && <ChainDemoButton label={m.chainDemo} />}
               </article>
             );
           })}

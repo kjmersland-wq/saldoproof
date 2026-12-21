@@ -34,6 +34,10 @@ export const pl: LocaleGuides = {
           a: "Pobierz wyciąg jako PDF z bankowości internetowej i upuść go w SaldoProof. Silnik odtwarza operacje wiersz po wierszu, udowadnia każde saldo i pozwala pobrać plik XLSX z prawdziwymi liczbami i datami oraz osobnym arkuszem weryfikacji.",
         },
         {
+          q: "Czy mogę zweryfikować kilka miesięcy naraz?",
+          a: "Tak. Wybierz lub upuść wszystkie pliki PDF naraz, maksymalnie 24. SaldoProof udowadnia każdy wyciąg osobno, a następnie ciągłość między nimi: każde saldo końcowe musi być równe następnemu saldu początkowemu co do grosza, bez brakujących dni i na tym samym rachunku. Brakujący lub zmieniony wyciąg widać dokładnie tam, gdzie ciągłość się urywa. Dowód ciągłości jest bezpłatny.",
+        },
+        {
           q: "Czy SaldoProof jest bezpłatny?",
           a: "Weryfikacja jest bezpłatna i nie wymaga konta: otrzymujesz pełny dowód salda dla wszystkich wierszy i możesz wyeksportować pierwsze 10 wierszy jako CSV lub XLSX. Pro (29 € miesięcznie) to nielimitowana liczba wierszy i pełny eksport. Biuro (99 € miesięcznie) to 5 stanowisk dla biur rachunkowych.",
         },

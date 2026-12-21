@@ -1,20 +1,23 @@
 "use client";
 
-import { AlertTriangle, ArrowRight, FileText, Lock, ScanLine, UploadCloud } from "lucide-react";
+import { AlertTriangle, ArrowRight, FileText, Link2, Lock, ScanLine, UploadCloud } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useI18n } from "@/components/i18n/I18nProvider";
-import { MAX_UPLOAD_BYTES, SAMPLES } from "@/lib/api";
-import { LOCALE_META, type SampleCode } from "@/lib/i18n";
+import { type ChainSampleKind, MAX_CHAIN_FILES, MAX_UPLOAD_BYTES, SAMPLES } from "@/lib/api";
+import { LOCALE_META, type SampleCode, t } from "@/lib/i18n";
 
 interface Props {
   busy: boolean;
   busyLabel: string | null;
   error: string | null;
   onFile: (file: File) => void;
+  /** Two or more PDFs: verified one by one, then chained. */
+  onFiles: (files: File[]) => void;
   onSample: (code: SampleCode | "nok-tampered") => void;
+  onChainSample: (kind: ChainSampleKind) => void;
 }
 
-export function Dropzone({ busy, busyLabel, error, onFile, onSample }: Props) {
+export function Dropzone({ busy, busyLabel, error, onFile, onFiles, onSample, onChainSample }: Props) {
   const { locale, dict } = useI18n();
   const e = dict.engine;
   const [drag, setDrag] = useState(false);
@@ -22,15 +25,20 @@ export function Dropzone({ busy, busyLabel, error, onFile, onSample }: Props) {
   const [sample, setSample] = useState<SampleCode>(LOCALE_META[locale].sample);
 
   const accept = useCallback(
-    (file: File | undefined) => {
-      if (!file) return;
-      const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
-      if (!isPdf) return setLocalError(dict.errors.notPdf);
-      if (file.size > MAX_UPLOAD_BYTES) return setLocalError(dict.errors.tooLarge);
+    (list: FileList | null | undefined) => {
+      const files = Array.from(list ?? []);
+      if (!files.length) return;
+      if (files.length > MAX_CHAIN_FILES) return setLocalError(t(dict.errors.tooMany, { n: MAX_CHAIN_FILES }));
+      for (const file of files) {
+        const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+        if (!isPdf) return setLocalError(files.length > 1 ? `${file.name}: ${dict.errors.notPdf}` : dict.errors.notPdf);
+        if (file.size > MAX_UPLOAD_BYTES) return setLocalError(files.length > 1 ? `${file.name}: ${dict.errors.tooLarge}` : dict.errors.tooLarge);
+      }
       setLocalError(null);
-      onFile(file);
+      if (files.length === 1) onFile(files[0]);
+      else onFiles(files);
     },
-    [onFile, dict],
+    [onFile, onFiles, dict],
   );
 
   const shownError = localError ?? error;
@@ -60,7 +68,7 @@ export function Dropzone({ busy, busyLabel, error, onFile, onSample }: Props) {
             onDrop={(ev) => {
               ev.preventDefault();
               setDrag(false);
-              accept(ev.dataTransfer.files?.[0]);
+              accept(ev.dataTransfer.files);
             }}
             className={`group relative flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed px-6 py-10 text-center transition-all ${
               drag
@@ -71,9 +79,10 @@ export function Dropzone({ busy, busyLabel, error, onFile, onSample }: Props) {
             <input
               type="file"
               accept="application/pdf,.pdf"
+              multiple
               className="sr-only"
               onChange={(ev) => {
-                accept(ev.target.files?.[0]);
+                accept(ev.target.files);
                 ev.target.value = "";
               }}
             />
@@ -84,6 +93,9 @@ export function Dropzone({ busy, busyLabel, error, onFile, onSample }: Props) {
             <p className="mt-1 text-[13px] text-muted">
               {e.dropOr}{" "}
               <span className="font-medium text-ink underline decoration-line-strong underline-offset-4">{e.browse}</span> {e.dropSuffix}
+            </p>
+            <p className="mt-3 inline-flex items-center gap-1.5 text-[12px] text-muted">
+              <Link2 className="h-3.5 w-3.5 shrink-0" /> {e.dropMulti}
             </p>
           </label>
         )}
@@ -146,6 +158,26 @@ export function Dropzone({ busy, busyLabel, error, onFile, onSample }: Props) {
           >
             {e.tampered}
           </button>
+          <div className="mt-2 border-t border-line pt-3 text-center">
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => onChainSample("full")}
+              data-mmp-click="Load chain sample"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-line-strong bg-surface px-4 py-2.5 text-[13px] font-semibold text-ink shadow-sm transition-colors hover:border-ink disabled:opacity-60"
+            >
+              <Link2 className="h-4 w-4 shrink-0" /> {e.chainSample}
+            </button>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => onChainSample("gap")}
+              data-mmp-click="Load chain sample with gap"
+              className="mt-1 rounded-md px-2 py-1.5 text-[12px] font-medium text-muted transition-colors hover:text-ink"
+            >
+              {e.chainGap}
+            </button>
+          </div>
         </div>
       </div>
 

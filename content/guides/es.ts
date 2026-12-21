@@ -34,6 +34,10 @@ export const es: LocaleGuides = {
           a: "Descarga el extracto en PDF desde tu banca online y arrástralo a SaldoProof. El motor reconstruye los movimientos fila a fila, demuestra cada saldo y te permite descargar un archivo XLSX con números y fechas reales, además de una hoja de verificación.",
         },
         {
+          q: "¿Puedo verificar varios meses a la vez?",
+          a: "Sí. Selecciona o suelta todos los PDF a la vez, hasta 24. SaldoProof demuestra cada extracto por separado y después la continuidad entre ellos: cada saldo final debe ser igual al siguiente saldo inicial al céntimo, sin días que falten y en la misma cuenta. Un extracto que falta o se ha modificado aparece justo donde se rompe la cadena. La prueba de continuidad es gratuita.",
+        },
+        {
           q: "¿SaldoProof es gratis?",
           a: "La verificación es gratuita y no requiere cuenta: obtienes la prueba de saldos completa en todas las filas y puedes exportar las 10 primeras a CSV o XLSX. Pro (29 € al mes) desbloquea filas ilimitadas y la exportación completa; Despacho (99 € al mes) añade 5 puestos para asesorías.",
         },
