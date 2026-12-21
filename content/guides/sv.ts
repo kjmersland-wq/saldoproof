@@ -34,6 +34,10 @@ export const sv: LocaleGuides = {
           a: "Ladda ner kontoutdraget som PDF från internetbanken och släpp det i SaldoProof. Motorn bygger upp transaktionerna rad för rad, bevisar varje saldo och låter dig ladda ner en XLSX-fil med riktiga tal och datum, plus ett eget verifieringsblad.",
         },
         {
+          q: "Kan jag verifiera flera månader samtidigt?",
+          a: "Ja. Välj eller släpp alla PDF:er samtidigt, upp till 24. SaldoProof bevisar varje kontoutdrag för sig och sedan kedjan mellan dem: varje utgående saldo måste vara lika med nästa ingående saldo på öret, utan saknade dagar och med samma konto hela vägen. Ett kontoutdrag som saknas eller har ändrats syns exakt där kedjan bryts. Kedjebeviset är gratis.",
+        },
+        {
           q: "Är SaldoProof gratis?",
           a: "Verifieringen är gratis och kräver inget konto: du får hela saldobeviset för alla rader och kan exportera de första 10 raderna som CSV eller XLSX. Pro (29 € per månad) ger obegränsat antal rader och full export. Byrå (99 € per månad) ger 5 användare för redovisningsbyråer.",
         },

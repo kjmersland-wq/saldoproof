@@ -25,6 +25,7 @@ export const no: Dictionary = {
     proofLabel: "Saldobevis",
     tolerance: "toleranse < 0,01",
     forEachRow: "∀ rad i",
+    forEachMonth: "∀ måned m",
     statement: "utskrift",
     balance: "saldo",
     opening: "inngående",
@@ -252,7 +253,7 @@ export const no: Dictionary = {
       price: "€0",
       cadence: "ingen konto nødvendig",
       blurb: "Verifiser hvilken som helst utskrift og eksporter et utdrag.",
-      features: ["Fullt saldobevis på hver rad", "De 10 første radene som CSV / XLSX", "Null lagring"],
+      features: ["Fullt saldobevis på hver rad", "De 10 første radene som CSV / XLSX", "Null lagring", "Kjedebevis over flere måneder"],
       cta: "Verifiser en kontoutskrift",
     },
     pro: {
@@ -275,6 +276,7 @@ export const no: Dictionary = {
     eyebrow: "Slik verifiserer vi",
     title: "Et uttrekk du kan revidere — ikke et resultat du må stole blindt på.",
     lead: "Vanlige konverterere gjetter. SaldoProof behandler kontoutskriften som et lukket regnskapssystem og nekter å godkjenne en hovedbok som ikke går opp.",
+    chainDemo: "Se et kjedebevis over 3 måneder",
     pillars: [
       {
         title: "Koordinatbasert tolkning",
@@ -290,6 +292,11 @@ export const no: Dictionary = {
         title: "Europeiske formater",
         body: "Laget for nordiske og europeiske kontoutskrifter: NOK, SEK, DKK, EUR og PLN, desimalkomma, mellomrom eller punktum som tusenskille, minus bak beløpet og datoer som DD.MM.ÅÅÅÅ, DD/MM/ÅÅÅÅ eller ÅÅÅÅ-MM-DD.",
         spec: ["1 250,50 · 1.250,50- · (1,250.50)", "nordiske, tyske og polske bankbegreper", "IBAN-kontroll (mod 97)"],
+      },
+      {
+        title: "Kjedebevis over måneder",
+        body: "Slipp flere måneder samtidig. Hver utskrift må gå opp på øret for seg, og hver utgående saldo må komme igjen som neste inngående saldo, uten manglende dager. En utskrift som er fjernet, byttet ut eller endret, bryter kjeden.",
+        spec: ["utgående[m] = inngående[m+1], på øret", "hull og overlapp vises ned på dagen", "samme IBAN og valuta hele veien"],
       },
     ],
   },

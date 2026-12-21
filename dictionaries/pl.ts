@@ -25,6 +25,7 @@ export const pl: Dictionary = {
     proofLabel: "Dowód salda",
     tolerance: "tolerancja < 0,01",
     forEachRow: "∀ wiersz i",
+    forEachMonth: "∀ miesiąc m",
     statement: "wyciąg",
     balance: "saldo",
     opening: "początkowe",
@@ -261,7 +262,7 @@ export const pl: Dictionary = {
       price: "€0",
       cadence: "bez zakładania konta",
       blurb: "Zweryfikuj dowolny wyciąg i wyeksportuj podgląd.",
-      features: ["Pełny dowód salda dla każdego wiersza", "Pierwsze 10 wierszy jako CSV / XLSX", "Bez przechowywania plików"],
+      features: ["Pełny dowód salda dla każdego wiersza", "Pierwsze 10 wierszy jako CSV / XLSX", "Bez przechowywania plików", "Dowód ciągłości z wielu miesięcy"],
       cta: "Zweryfikuj wyciąg",
     },
     pro: {
@@ -284,6 +285,7 @@ export const pl: Dictionary = {
     eyebrow: "Jak działa weryfikacja",
     title: "Ekstrakcja, którą możesz sprawdzić — a nie wynik, któremu trzeba ślepo ufać.",
     lead: "Zwykłe konwertery zgadują. SaldoProof traktuje wyciąg bankowy jak zamknięty system księgowy i nie zatwierdzi zestawienia, które się nie bilansuje.",
+    chainDemo: "Zobacz dowód ciągłości z 3 miesięcy",
     pillars: [
       {
         title: "Parsowanie siatki współrzędnych",
@@ -299,6 +301,11 @@ export const pl: Dictionary = {
         title: "Europejskie formaty",
         body: "Stworzony dla wyciągów z krajów nordyckich i całej Europy: NOK, SEK, DKK, EUR i PLN, przecinek dziesiętny, spacja lub kropka jako separator tysięcy, minus za kwotą oraz daty w formacie DD.MM.RRRR, DD/MM/RRRR lub RRRR-MM-DD.",
         spec: ["1 250,50 · 1.250,50- · (1,250.50)", "polskie, nordyckie i niemieckie nazwy kolumn", "weryfikacja IBAN (mod 97)"],
+      },
+      {
+        title: "Dowód ciągłości miesięcy",
+        body: "Wrzuć kilka miesięcy naraz. Każdy wyciąg musi się zgadzać co do grosza, a każde saldo końcowe musi powtórzyć się jako następne saldo początkowe, bez brakujących dni. Usunięty, podmieniony lub zmieniony wyciąg przerywa ciągłość.",
+        spec: ["końcowe[m] = początkowe[m+1], co do grosza", "luki i nakładanie się z dokładnością do dnia", "ten sam IBAN i waluta w całym okresie"],
       },
     ],
   },

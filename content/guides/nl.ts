@@ -34,6 +34,10 @@ export const nl: LocaleGuides = {
           a: "Download het afschrift als pdf uit je internetbankieren en sleep het in SaldoProof. De engine bouwt de transacties regel voor regel op, bewijst elk saldo en laat je een XLSX-bestand downloaden met echte getallen en datums, plus een apart verificatieblad.",
         },
         {
+          q: "Kan ik meerdere maanden tegelijk controleren?",
+          a: "Ja. Selecteer of sleep alle pdf's tegelijk, tot 24. SaldoProof bewijst elk afschrift afzonderlijk en daarna de keten ertussen: elk eindsaldo moet op de cent gelijk zijn aan het volgende beginsaldo, zonder ontbrekende dagen en op dezelfde rekening. Een ontbrekend of gewijzigd afschrift is precies te zien waar de keten breekt. Het ketenbewijs is gratis.",
+        },
+        {
           q: "Is SaldoProof gratis?",
           a: "Verificatie is gratis en zonder account: je krijgt het volledige saldobewijs voor alle regels en kunt de eerste 10 regels exporteren als CSV of XLSX. Pro (€ 29 per maand) geeft onbeperkt regels en volledige export; Kantoor (€ 99 per maand) geeft 5 gebruikers voor administratiekantoren.",
         },

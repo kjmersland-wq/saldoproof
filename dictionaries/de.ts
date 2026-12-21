@@ -25,6 +25,7 @@ export const de: Dictionary = {
     proofLabel: "Saldonachweis",
     tolerance: "Toleranz < 0,01",
     forEachRow: "∀ Zeile i",
+    forEachMonth: "∀ Monat m",
     statement: "Auszug",
     balance: "Saldo",
     opening: "Anfang",
@@ -252,7 +253,7 @@ export const de: Dictionary = {
       price: "€0",
       cadence: "ohne Konto",
       blurb: "Jeden Auszug prüfen und eine Vorschau exportieren.",
-      features: ["Vollständiger Saldonachweis für jede Zeile", "Die ersten 10 Zeilen als CSV / XLSX", "Keine Speicherung"],
+      features: ["Vollständiger Saldonachweis für jede Zeile", "Die ersten 10 Zeilen als CSV / XLSX", "Keine Speicherung", "Kettenbeweis über mehrere Monate"],
       cta: "Kontoauszug prüfen",
     },
     pro: {
@@ -275,6 +276,7 @@ export const de: Dictionary = {
     eyebrow: "So funktioniert die Prüfung",
     title: "Eine Extraktion, die Sie prüfen können – kein Ergebnis, dem Sie blind vertrauen müssen.",
     lead: "Herkömmliche Konverter raten. SaldoProof behandelt einen Kontoauszug als geschlossenes Buchhaltungssystem und bestätigt keine Umsatzliste, die nicht aufgeht.",
+    chainDemo: "Kettenbeweis über 3 Monate ansehen",
     pillars: [
       {
         title: "Koordinatenbasierte Analyse",
@@ -290,6 +292,11 @@ export const de: Dictionary = {
         title: "Europäische Formate",
         body: "Entwickelt für Kontoauszüge aus Skandinavien und ganz Europa: NOK, SEK, DKK, EUR und PLN, Dezimalkomma, Leerzeichen oder Punkt als Tausendertrennzeichen, nachgestellte Minuszeichen und Datumsangaben wie TT.MM.JJJJ, TT/MM/JJJJ oder JJJJ-MM-TT.",
         spec: ["1.250,50 · 1.250,50- · (1,250.50)", "deutsche, skandinavische und polnische Bankbegriffe", "IBAN-Prüfung (Mod 97)"],
+      },
+      {
+        title: "Kettenbeweis über Monate",
+        body: "Mehrere Monate auf einmal ablegen. Jeder Kontoauszug muss für sich centgenau aufgehen, und jeder Endsaldo muss als nächster Anfangssaldo wieder erscheinen, ohne fehlende Tage. Ein entfernter, ersetzter oder veränderter Auszug unterbricht die Kette.",
+        spec: ["Endsaldo[m] = Anfangssaldo[m+1], centgenau", "Lücken und Überschneidungen auf den Tag genau", "dieselbe IBAN und Währung durchgehend"],
       },
     ],
   },

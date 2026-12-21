@@ -34,6 +34,10 @@ export const da: LocaleGuides = {
           a: "Hent kontoudtoget som PDF i netbanken og slip det i SaldoProof. Motoren genopbygger posteringerne række for række, beviser hver saldo og lader dig downloade en XLSX-fil med rigtige tal og datoer samt et separat verificeringsark.",
         },
         {
+          q: "Kan jeg verificere flere måneder på én gang?",
+          a: "Ja. Vælg eller slip alle PDF'erne på én gang, op til 24. SaldoProof beviser hvert kontoudtog for sig og derefter kæden mellem dem: hver udgående saldo skal være lig med næste indgående saldo på øret, uden manglende dage og med samme konto hele vejen. Et kontoudtog, der mangler eller er ændret, vises præcis dér, hvor kæden brydes. Kædebeviset er gratis.",
+        },
+        {
           q: "Er SaldoProof gratis?",
           a: "Verificeringen er gratis og kræver ingen konto: du får hele saldobeviset for alle rækker og kan eksportere de første 10 rækker som CSV eller XLSX. Pro (29 € pr. måned) giver ubegrænset antal rækker og fuld eksport. Bureau (99 € pr. måned) giver 5 brugere til bogføringsbureauer.",
         },

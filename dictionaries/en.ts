@@ -28,6 +28,7 @@ export const en = {
     proofLabel: "Balance proof",
     tolerance: "tolerance < 0.01",
     forEachRow: "∀ row i",
+    forEachMonth: "∀ month m",
     statement: "statement",
     balance: "balance",
     opening: "opening",
@@ -255,7 +256,7 @@ export const en = {
       price: "€0",
       cadence: "no account needed",
       blurb: "Verify any statement and export a preview.",
-      features: ["Full balance proof on every row", "First 10 rows as CSV / XLSX", "Zero-retention processing"],
+      features: ["Full balance proof on every row", "First 10 rows as CSV / XLSX", "Zero-retention processing", "Chain proof across months"],
       cta: "Verify a statement",
     },
     pro: {
@@ -278,6 +279,7 @@ export const en = {
     eyebrow: "How verification works",
     title: "Extraction you can audit — not output you have to trust.",
     lead: "Generic converters guess. SaldoProof treats a bank statement as a closed accounting system and refuses to certify a ledger that doesn't add up.",
+    chainDemo: "Watch a 3-month chain proof",
     pillars: [
       {
         title: "Coordinate Grid Parsing",
@@ -293,6 +295,11 @@ export const en = {
         title: "European Format Support",
         body: "Built for Nordic and European statements: NOK, SEK, DKK, EUR and PLN, decimal commas, space or dot grouping, trailing minus signs, and dates as DD.MM.YYYY, DD/MM/YYYY or YYYY-MM-DD.",
         spec: ["1 250,50 · 1.250,50- · (1,250.50)", "Nordic, German and Polish bank labels", "IBAN mod-97 validation"],
+      },
+      {
+        title: "Chain Proof Across Months",
+        body: "Drop several months at once. Each statement must close to the cent on its own, and each closing balance must reappear as the next opening balance, with no missing days. A statement that was removed, replaced or edited breaks the chain.",
+        spec: ["closing[m] = opening[m+1], to the cent", "gaps and overlaps reported to the day", "same IBAN and currency throughout"],
       },
     ],
   },

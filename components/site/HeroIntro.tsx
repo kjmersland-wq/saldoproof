@@ -32,6 +32,10 @@ export function HeroIntro({ dict }: { dict: Dictionary }) {
           <span className="text-ink">
             {h.opening} + Σ {h.credits} − Σ {h.debits} = <span className="font-semibold">{h.closing}</span>
           </span>
+          <span className="text-muted">{h.forEachMonth}</span>
+          <span className="text-ink">
+            {h.closing}[m] = {h.opening}[m+1]
+          </span>
         </div>
       </div>
 

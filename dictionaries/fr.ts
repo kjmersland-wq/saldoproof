@@ -25,6 +25,7 @@ export const fr: Dictionary = {
     proofLabel: "Preuve des soldes",
     tolerance: "tolérance < 0,01",
     forEachRow: "∀ ligne i",
+    forEachMonth: "∀ mois m",
     statement: "relevé",
     balance: "solde",
     opening: "ouverture",
@@ -252,7 +253,7 @@ export const fr: Dictionary = {
       price: "€0",
       cadence: "sans compte",
       blurb: "Vérifiez n’importe quel relevé et exportez un aperçu.",
-      features: ["Preuve complète des soldes sur chaque ligne", "Les 10 premières lignes en CSV / XLSX", "Aucune conservation des fichiers"],
+      features: ["Preuve complète des soldes sur chaque ligne", "Les 10 premières lignes en CSV / XLSX", "Aucune conservation des fichiers", "Preuve de continuité sur plusieurs mois"],
       cta: "Vérifier un relevé",
     },
     pro: {
@@ -275,6 +276,7 @@ export const fr: Dictionary = {
     eyebrow: "Comment fonctionne la vérification",
     title: "Une extraction que vous pouvez auditer — pas un résultat à croire sur parole.",
     lead: "Les convertisseurs classiques devinent. SaldoProof traite un relevé bancaire comme un système comptable fermé et refuse de certifier des opérations qui ne s’équilibrent pas.",
+    chainDemo: "Voir une preuve de continuité sur 3 mois",
     pillars: [
       {
         title: "Analyse par grille de coordonnées",
@@ -290,6 +292,11 @@ export const fr: Dictionary = {
         title: "Formats européens",
         body: "Conçu pour les relevés nordiques et européens : NOK, SEK, DKK, EUR et PLN, virgule décimale, espace ou point comme séparateur de milliers, signe moins en fin de montant, et dates au format JJ.MM.AAAA, JJ/MM/AAAA ou AAAA-MM-JJ.",
         spec: ["1 250,50 · 1.250,50- · (1,250.50)", "libellés bancaires nordiques, allemands et polonais", "contrôle IBAN (mod 97)"],
+      },
+      {
+        title: "Continuité sur plusieurs mois",
+        body: "Déposez plusieurs mois d’un coup. Chaque relevé doit s’équilibrer au centime, et chaque solde final doit réapparaître comme solde initial suivant, sans jour manquant. Un relevé supprimé, remplacé ou modifié rompt la chaîne.",
+        spec: ["final[m] = initial[m+1], au centime", "trous et chevauchements signalés au jour près", "même IBAN et même devise du début à la fin"],
       },
     ],
   },

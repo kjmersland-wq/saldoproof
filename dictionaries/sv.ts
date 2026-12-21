@@ -25,6 +25,7 @@ export const sv: Dictionary = {
     proofLabel: "Saldobevis",
     tolerance: "tolerans < 0,01",
     forEachRow: "∀ rad i",
+    forEachMonth: "∀ månad m",
     statement: "utdrag",
     balance: "saldo",
     opening: "ingående",
@@ -252,7 +253,7 @@ export const sv: Dictionary = {
       price: "€0",
       cadence: "inget konto behövs",
       blurb: "Verifiera valfritt kontoutdrag och exportera ett utdrag.",
-      features: ["Fullt saldobevis på varje rad", "De första 10 raderna som CSV / XLSX", "Ingen lagring"],
+      features: ["Fullt saldobevis på varje rad", "De första 10 raderna som CSV / XLSX", "Ingen lagring", "Kedjebevis över flera månader"],
       cta: "Verifiera ett kontoutdrag",
     },
     pro: {
@@ -275,6 +276,7 @@ export const sv: Dictionary = {
     eyebrow: "Så verifierar vi",
     title: "En extrahering du kan granska – inte ett resultat du måste lita blint på.",
     lead: "Vanliga konverterare gissar. SaldoProof behandlar kontoutdraget som ett slutet redovisningssystem och vägrar godkänna en huvudbok som inte går ihop.",
+    chainDemo: "Se ett kedjebevis över 3 månader",
     pillars: [
       {
         title: "Koordinatbaserad tolkning",
@@ -290,6 +292,11 @@ export const sv: Dictionary = {
         title: "Europeiska format",
         body: "Byggt för nordiska och europeiska kontoutdrag: NOK, SEK, DKK, EUR och PLN, decimalkomma, mellanslag eller punkt som tusentalsavgränsare, minustecken efter beloppet och datum som ÅÅÅÅ-MM-DD, DD.MM.ÅÅÅÅ eller DD/MM/ÅÅÅÅ.",
         spec: ["1 250,50 · 1.250,50- · (1,250.50)", "nordiska, tyska och polska bankbegrepp", "IBAN-kontroll (mod 97)"],
+      },
+      {
+        title: "Kedjebevis över månader",
+        body: "Släpp flera månader samtidigt. Varje kontoutdrag måste gå jämnt ut på öret för sig, och varje utgående saldo måste återkomma som nästa ingående saldo, utan saknade dagar. Ett kontoutdrag som tagits bort, bytts ut eller ändrats bryter kedjan.",
+        spec: ["utgående[m] = ingående[m+1], på öret", "luckor och överlapp visas på dagen", "samma IBAN och valuta hela vägen"],
       },
     ],
   },

@@ -25,6 +25,7 @@ export const da: Dictionary = {
     proofLabel: "Saldobevis",
     tolerance: "tolerance < 0,01",
     forEachRow: "∀ række i",
+    forEachMonth: "∀ måned m",
     statement: "udtog",
     balance: "saldo",
     opening: "indgående",
@@ -252,7 +253,7 @@ export const da: Dictionary = {
       price: "€0",
       cadence: "ingen konto nødvendig",
       blurb: "Verificér ethvert kontoudtog, og eksportér et uddrag.",
-      features: ["Fuldt saldobevis på hver række", "De første 10 rækker som CSV / XLSX", "Ingen lagring"],
+      features: ["Fuldt saldobevis på hver række", "De første 10 rækker som CSV / XLSX", "Ingen lagring", "Kædebevis over flere måneder"],
       cta: "Verificér et kontoudtog",
     },
     pro: {
@@ -275,6 +276,7 @@ export const da: Dictionary = {
     eyebrow: "Sådan verificerer vi",
     title: "Et udtræk, du kan efterprøve – ikke et resultat, du skal stole blindt på.",
     lead: "Almindelige konverteringsværktøjer gætter. SaldoProof behandler kontoudtoget som et lukket bogføringssystem og nægter at godkende posteringer, der ikke går op.",
+    chainDemo: "Se et kædebevis over 3 måneder",
     pillars: [
       {
         title: "Koordinatbaseret fortolkning",
@@ -290,6 +292,11 @@ export const da: Dictionary = {
         title: "Europæiske formater",
         body: "Bygget til nordiske og europæiske kontoudtog: NOK, SEK, DKK, EUR og PLN, decimalkomma, mellemrum eller punktum som tusindtalsseparator, minus efter beløbet og datoer som DD.MM.ÅÅÅÅ, DD/MM/ÅÅÅÅ eller ÅÅÅÅ-MM-DD.",
         spec: ["1.250,50 · 1 250,50- · (1,250.50)", "nordiske, tyske og polske bankbegreber", "IBAN-kontrol (mod 97)"],
+      },
+      {
+        title: "Kædebevis over måneder",
+        body: "Slip flere måneder på én gang. Hvert kontoudtog skal gå op på øret for sig, og hver udgående saldo skal gå igen som næste indgående saldo, uden manglende dage. Et kontoudtog, der er fjernet, udskiftet eller ændret, bryder kæden.",
+        spec: ["udgående[m] = indgående[m+1], på øret", "huller og overlap vises på dagen", "samme IBAN og valuta hele vejen"],
       },
     ],
   },

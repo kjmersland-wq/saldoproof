@@ -34,6 +34,10 @@ export const de: LocaleGuides = {
           a: "Laden Sie den Kontoauszug als PDF aus dem Online-Banking herunter und ziehen Sie ihn in SaldoProof. Die Engine baut die Umsätze Zeile für Zeile nach, weist jeden Saldo nach und liefert eine XLSX-Datei mit echten Zahlen und Datumswerten sowie einem eigenen Prüfblatt.",
         },
         {
+          q: "Kann ich mehrere Monate auf einmal prüfen?",
+          a: "Ja. Wählen Sie alle PDFs gleichzeitig aus oder legen Sie sie ab, bis zu 24. SaldoProof beweist jeden Kontoauszug einzeln und danach die Kette zwischen ihnen: Jeder Endsaldo muss centgenau dem nächsten Anfangssaldo entsprechen, ohne fehlende Tage und auf demselben Konto. Ein fehlender oder veränderter Auszug wird genau dort sichtbar, wo die Kette reißt. Der Kettenbeweis ist kostenlos.",
+        },
+        {
           q: "Ist SaldoProof kostenlos?",
           a: "Die Prüfung ist kostenlos und ohne Konto: Sie erhalten den vollständigen Saldonachweis für alle Zeilen und können die ersten 10 Zeilen als CSV oder XLSX exportieren. Pro (29 € pro Monat) bietet unbegrenzte Zeilen und den vollen Export, Kanzlei (99 € pro Monat) 5 Plätze für Kanzleien.",
         },

@@ -25,6 +25,7 @@ export const nl: Dictionary = {
     proofLabel: "Saldobewijs",
     tolerance: "tolerantie < 0,01",
     forEachRow: "∀ regel i",
+    forEachMonth: "∀ maand m",
     statement: "afschrift",
     balance: "saldo",
     opening: "begin",
@@ -252,7 +253,7 @@ export const nl: Dictionary = {
       price: "€0",
       cadence: "geen account nodig",
       blurb: "Controleer elk afschrift en exporteer een preview.",
-      features: ["Volledig saldobewijs op elke regel", "De eerste 10 regels als CSV / XLSX", "Geen opslag van bestanden"],
+      features: ["Volledig saldobewijs op elke regel", "De eerste 10 regels als CSV / XLSX", "Geen opslag van bestanden", "Ketenbewijs over meerdere maanden"],
       cta: "Afschrift controleren",
     },
     pro: {
@@ -275,6 +276,7 @@ export const nl: Dictionary = {
     eyebrow: "Zo werkt de verificatie",
     title: "Een extractie die je kunt controleren — geen uitkomst die je blind moet vertrouwen.",
     lead: "Gewone converters gokken. SaldoProof behandelt een bankafschrift als een gesloten boekhoudsysteem en weigert mutaties goed te keuren die niet sluiten.",
+    chainDemo: "Bekijk een ketenbewijs over 3 maanden",
     pillars: [
       {
         title: "Analyse op coördinatenraster",
@@ -290,6 +292,11 @@ export const nl: Dictionary = {
         title: "Europese notaties",
         body: "Gebouwd voor Scandinavische en Europese afschriften: NOK, SEK, DKK, EUR en PLN, decimale komma, spatie of punt als duizendtalscheiding, minteken achter het bedrag en datums als DD-MM-JJJJ, DD.MM.JJJJ of JJJJ-MM-DD.",
         spec: ["1.250,50 · 1 250,50- · (1,250.50)", "Scandinavische, Duitse en Poolse bankbegrippen", "IBAN-controle (mod 97)"],
+      },
+      {
+        title: "Ketenbewijs over maanden",
+        body: "Sleep meerdere maanden tegelijk. Elk afschrift moet op zichzelf op de cent sluiten, en elk eindsaldo moet terugkomen als volgend beginsaldo, zonder ontbrekende dagen. Een afschrift dat is verwijderd, vervangen of gewijzigd, breekt de keten.",
+        spec: ["eind[m] = begin[m+1], op de cent", "gaten en overlap tot op de dag gemeld", "dezelfde IBAN en valuta van begin tot eind"],
       },
     ],
   },

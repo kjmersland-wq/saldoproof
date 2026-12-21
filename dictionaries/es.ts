@@ -25,6 +25,7 @@ export const es: Dictionary = {
     proofLabel: "Prueba de saldos",
     tolerance: "tolerancia < 0,01",
     forEachRow: "∀ fila i",
+    forEachMonth: "∀ mes m",
     statement: "extracto",
     balance: "saldo",
     opening: "inicial",
@@ -252,7 +253,7 @@ export const es: Dictionary = {
       price: "€0",
       cadence: "sin cuenta",
       blurb: "Verifica cualquier extracto y exporta una vista previa.",
-      features: ["Prueba de saldos completa en cada fila", "Las 10 primeras filas en CSV / XLSX", "Sin almacenamiento de archivos"],
+      features: ["Prueba de saldos completa en cada fila", "Las 10 primeras filas en CSV / XLSX", "Sin almacenamiento de archivos", "Prueba de continuidad entre meses"],
       cta: "Verificar un extracto",
     },
     pro: {
@@ -275,6 +276,7 @@ export const es: Dictionary = {
     eyebrow: "Cómo funciona la verificación",
     title: "Una extracción que puedes auditar, no un resultado del que tengas que fiarte a ciegas.",
     lead: "Los conversores habituales adivinan. SaldoProof trata un extracto bancario como un sistema contable cerrado y se niega a certificar unos movimientos que no cuadran.",
+    chainDemo: "Ver una prueba de continuidad de 3 meses",
     pillars: [
       {
         title: "Análisis por cuadrícula de coordenadas",
@@ -290,6 +292,11 @@ export const es: Dictionary = {
         title: "Formatos europeos",
         body: "Diseñado para extractos nórdicos y europeos: NOK, SEK, DKK, EUR y PLN, coma decimal, espacio o punto como separador de miles, signo menos detrás del importe y fechas en DD.MM.AAAA, DD/MM/AAAA o AAAA-MM-DD.",
         spec: ["1.250,50 · 1 250,50- · (1,250.50)", "términos bancarios nórdicos, alemanes y polacos", "validación de IBAN (mód. 97)"],
+      },
+      {
+        title: "Continuidad entre meses",
+        body: "Suelta varios meses a la vez. Cada extracto debe cuadrar al céntimo por sí solo, y cada saldo final debe reaparecer como el siguiente saldo inicial, sin días que falten. Un extracto eliminado, sustituido o modificado rompe la cadena.",
+        spec: ["final[m] = inicial[m+1], al céntimo", "huecos y solapes indicados al día", "mismo IBAN y divisa en todo el periodo"],
       },
     ],
   },

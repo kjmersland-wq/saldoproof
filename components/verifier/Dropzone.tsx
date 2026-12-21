@@ -158,22 +158,22 @@ export function Dropzone({ busy, busyLabel, error, onFile, onFiles, onSample, on
           >
             {e.tampered}
           </button>
-          <div className="mt-1 flex flex-wrap items-center justify-center gap-x-1.5 border-t border-line pt-2 text-[12px]">
+          <div className="mt-2 border-t border-line pt-3 text-center">
             <button
               type="button"
               disabled={busy}
               onClick={() => onChainSample("full")}
               data-mmp-click="Load chain sample"
-              className="inline-flex items-center gap-1.5 rounded-md px-1 py-1 font-semibold text-ink-soft transition-colors hover:text-ink"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-line-strong bg-surface px-4 py-2.5 text-[13px] font-semibold text-ink shadow-sm transition-colors hover:border-ink disabled:opacity-60"
             >
-              <Link2 className="h-3.5 w-3.5" /> {e.chainSample}
+              <Link2 className="h-4 w-4 shrink-0" /> {e.chainSample}
             </button>
             <button
               type="button"
               disabled={busy}
               onClick={() => onChainSample("gap")}
               data-mmp-click="Load chain sample with gap"
-              className="rounded-md px-1 py-1 font-medium text-muted transition-colors hover:text-ink"
+              className="mt-1 rounded-md px-2 py-1.5 text-[12px] font-medium text-muted transition-colors hover:text-ink"
             >
               {e.chainGap}
             </button>

@@ -40,6 +40,19 @@ export function Verifier({ intro }: { intro: ReactNode }) {
     return () => window.removeEventListener("saldoproof:open-pro", open);
   }, []);
 
+  // "Watch a 3-month chain proof" in the methodology section runs the demo up here.
+  const runRef = useRef<(src: Source) => Promise<void>>(async () => {});
+  const busyRef = useRef(false);
+  useEffect(() => {
+    const demo = () => {
+      if (busyRef.current) return;
+      document.getElementById("verify")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      void runRef.current({ kind: "chain-sample", sample: "full" });
+    };
+    window.addEventListener("saldoproof:chain-demo", demo);
+    return () => window.removeEventListener("saldoproof:chain-demo", demo);
+  }, []);
+
   const runChain = useCallback(
     async (src: Extract<Source, { kind: "chain" | "chain-sample" }>) => {
       const jobs =
@@ -111,6 +124,11 @@ export function Verifier({ intro }: { intro: ReactNode }) {
       setBusy(false);
     }
   }, [locale, runChain]);
+
+  useEffect(() => {
+    runRef.current = run;
+    busyRef.current = busy;
+  }, [run, busy]);
 
   useEffect(() => {
     if ((result || chain) && scrollOnResult.current) {
