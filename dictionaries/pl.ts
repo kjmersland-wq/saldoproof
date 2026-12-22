@@ -175,6 +175,8 @@ export const pl: Dictionary = {
   camt: {
     title: "CAMT.053 do programów księgowych",
     note: "Wyciąg w postaci pliku dla programów importujących CAMT.053. Plik jest oznaczony jako utworzony z PDF, a nie wystawiony przez bank.",
+    badge: "Nowość",
+    programs: "Moneybird i Odoo podają, że importują CAMT.053. Nie testowaliśmy jeszcze pliku w Moneybird ani Exact Online, dlatego zacznij od krótkiego okresu i sprawdź saldo końcowe.",
     locked: "CAMT.053 jest dostępny w planach Pro i Biuro",
     notVerified: "Nie można utworzyć pliku, ponieważ salda na wyciągu są niezgodne lub ich brakuje.",
     noRows: "Nie można utworzyć pliku, ponieważ wyciąg nie zawiera operacji.",
@@ -286,6 +288,7 @@ export const pl: Dictionary = {
       features: [
         "Bez limitu wierszy i stron",
         "Pełny eksport CSV i XLSX z arkuszem dowodu weryfikacji",
+        "Plik CAMT.053 do programów księgowych (nowość)",
         "Raport rozbieżności dla każdego wiersza",
         "Klucz licencyjny działa we wszystkich Twoich przeglądarkach",
       ],

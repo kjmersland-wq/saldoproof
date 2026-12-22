@@ -34,10 +34,15 @@ export function CamtExport({ result, onUnlock }: { result: VerifyResult; onUnloc
           <FileCode2 className="h-4 w-4 text-ink" />
         </span>
         <div>
-          <p className="text-[13.5px] font-semibold text-ink">{d.title}</p>
+          <p className="text-[13.5px] font-semibold text-ink">
+            {d.title}
+            <span className="ml-2 rounded-full border border-line bg-canvas px-2 py-0.5 text-[11px] font-medium text-ink-soft">{d.badge}</span>
+          </p>
           <p className="text-[12px] text-muted">{d.note}</p>
         </div>
       </div>
+
+      <p className="mt-3 text-[12.5px] text-ink-soft">{d.programs}</p>
 
       {blocker === "LOCKED" ? (
         <button

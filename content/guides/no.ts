@@ -352,7 +352,7 @@ export const no: LocaleGuides = {
         },
         {
           q: "Lager SaldoProof CAMT.053-filer?",
-          a: "Nei, SaldoProof eksporterer CSV og XLSX. Krever systemet ditt CAMT.053, må filen komme fra banken. Skriv gjerne til oss hvis du trenger formatet.",
+          a: "Ja, med Pro og Firma, når alle saldoene stemmer. Filen er merket som laget fra PDF, så et system som krever filen direkte fra banken, kan avvise den. Vi har ikke testet den i norske regnskapssystemer. Begynn med en kort periode.",
         },
       ],
     },

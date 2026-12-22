@@ -173,6 +173,8 @@ export const de: Dictionary = {
   camt: {
     title: "CAMT.053 für Buchhaltungssoftware",
     note: "Kontoauszug als Datei für Programme, die CAMT.053 importieren. Die Datei ist als Umwandlung aus einer PDF gekennzeichnet, nicht als Original der Bank.",
+    badge: "Neu",
+    programs: "Moneybird und Odoo geben an, CAMT.053 zu importieren. In Moneybird und Exact Online haben wir die Datei noch nicht getestet. Beginnen Sie daher mit einem kurzen Zeitraum und prüfen Sie den Endsaldo.",
     locked: "CAMT.053 ist in Pro und Kanzlei enthalten",
     notVerified: "Es kann keine Datei erstellt werden, weil die Salden auf dem Auszug fehlen oder nicht aufgehen.",
     noRows: "Es kann keine Datei erstellt werden, weil der Auszug keine Umsätze enthält.",
@@ -277,6 +279,7 @@ export const de: Dictionary = {
       features: [
         "Unbegrenzt viele Zeilen und Seiten",
         "Vollexport als CSV und XLSX mit Prüfnachweis-Blatt",
+        "CAMT.053-Datei für Buchhaltungssoftware (neu)",
         "Abweichungsbericht je Zeile",
         "Lizenzschlüssel funktioniert in all Ihren Browsern",
       ],

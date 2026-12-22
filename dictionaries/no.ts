@@ -173,6 +173,8 @@ export const no: Dictionary = {
   camt: {
     title: "CAMT.053 til regnskapsprogram",
     note: "Kontoutskrift som fil til programmer som importerer CAMT.053. Den er merket som laget fra PDF, ikke utstedt av banken.",
+    badge: "Ny",
+    programs: "Moneybird og Odoo oppgir at de importerer CAMT.053. Vi har ikke testet filen i Moneybird eller Exact Online ennå, så begynn med en kort periode og kontroller utgående saldo.",
     locked: "CAMT.053 følger med Pro og Firma",
     notVerified: "Filen kan ikke lages, fordi saldoene på utskriften mangler eller ikke stemmer.",
     noRows: "Filen kan ikke lages, fordi utskriften ikke har noen transaksjoner.",
@@ -277,6 +279,7 @@ export const no: Dictionary = {
       features: [
         "Ubegrenset antall rader og sider",
         "Full eksport til CSV og XLSX med verifiseringsark",
+        "CAMT.053-fil til regnskapsprogram (ny)",
         "Avviksrapport per rad",
         "Lisensnøkkelen fungerer i alle nettleserne dine",
       ],

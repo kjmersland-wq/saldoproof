@@ -111,7 +111,7 @@ function entry(row: LedgerRow, position: number, currency: string): string {
     `<BookgDt><Dt>${row.date}</Dt></BookgDt><ValDt><Dt>${row.value_date ?? row.date}</Dt></ValDt>` +
     // PDFs don't state a transaction code; NTAV is ISO 20022 for "not available".
     `<BkTxCd><Domn><Cd>PMNT</Cd><Fmly><Cd>NTAV</Cd><SubFmlyCd>NTAV</SubFmlyCd></Fmly></Domn></BkTxCd>` +
-    `<NtryDtls><TxDtls><Refs><EndToEndId>NOTPROVIDED</EndToEndId></Refs>` +
+    `<NtryDtls><TxDtls>` +
     (remittance ? `<RmtInf>${remittance}</RmtInf>` : "") +
     `</TxDtls></NtryDtls></Ntry>`
   );
@@ -171,18 +171,4 @@ export function buildCamt(result: VerifyResult, { iban: rawIban, currency, creat
     return file;
   });
   return files;
-}
-
-// ------------------------------------------------------------ hidden release
-
-let enabled = false;
-
-/**
- * The export stays hidden until a file has been imported in a real Exact Online
- * account. Open the site with `?camt=1` to test it; the switch lives in this
- * tab's memory only, so it survives a language change but not a reload.
- */
-export function camtEnabled(): boolean {
-  if (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("camt") === "1") enabled = true;
-  return enabled;
 }

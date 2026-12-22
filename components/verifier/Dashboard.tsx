@@ -3,7 +3,6 @@
 import { AlertTriangle, BadgeCheck, Download, FileSpreadsheet, Info, Lock, RotateCcw, XCircle } from "lucide-react";
 import type { ReactNode } from "react";
 import { useI18n } from "@/components/i18n/I18nProvider";
-import { camtEnabled } from "@/lib/camt";
 import { buildCsv, buildXlsx, download, exportName } from "@/lib/export";
 import { euDate, formatIban } from "@/lib/format";
 import { plural, t } from "@/lib/i18n";
@@ -123,7 +122,7 @@ export function Dashboard({ result, filename, onUnlock, onReset }: Props) {
         </div>
       </div>
 
-      {camtEnabled() && <CamtExport key={`${filename}-${result.access.unlocked}`} result={result} onUnlock={onUnlock} />}
+      <CamtExport key={`${filename}-${result.access.unlocked}`} result={result} onUnlock={onUnlock} />
 
       <LedgerTable result={result} onUnlock={onUnlock} />
 

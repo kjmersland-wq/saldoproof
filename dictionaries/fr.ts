@@ -173,6 +173,8 @@ export const fr: Dictionary = {
   camt: {
     title: "CAMT.053 pour logiciel comptable",
     note: "Relevé sous forme de fichier pour les logiciels qui importent le CAMT.053. Il est signalé comme converti depuis un PDF, et non émis par la banque.",
+    badge: "Nouveau",
+    programs: "Moneybird et Odoo indiquent importer le CAMT.053. Nous n’avons pas encore testé le fichier dans Moneybird ni Exact Online : commencez par une courte période et vérifiez le solde de clôture.",
     locked: "Le CAMT.053 est inclus dans Pro et Cabinet",
     notVerified: "Impossible de créer le fichier : les soldes du relevé manquent ou ne concordent pas.",
     noRows: "Impossible de créer le fichier : le relevé ne contient aucune opération.",
@@ -277,6 +279,7 @@ export const fr: Dictionary = {
       features: [
         "Lignes et pages illimitées",
         "Export complet CSV et XLSX avec feuille de preuve",
+        "Fichier CAMT.053 pour logiciel comptable (nouveau)",
         "Rapport d’écarts ligne par ligne",
         "Clé de licence utilisable sur tous vos navigateurs",
       ],
