@@ -103,13 +103,13 @@ balance equal to the next opening balance to the cent, and no missing or overlap
 between periods. A missing, replaced or edited statement breaks the chain. The samples
 `statement-nok-2026-11.pdf` and `statement-nok-2026-12.pdf` continue the October NOK sample.
 
-### CAMT.053 export (hidden)
+### CAMT.053 export
 
 `lib/camt.ts` builds a camt.053.001.02 file in the browser for accounting programs (Exact Online, Moneybird, Odoo …).
-It is shown only when the site is opened with `?camt=1`, until a file has been imported in a real Exact Online account.
+The page says that it has not been tested in Moneybird or Exact Online: change `camt.programs` in the dictionaries and
+the Dutch import guide once a file has been imported there. It does pass the Odoo community importer's parser.
 Pro and Firm only, since the file needs every row. No file is made unless the statement is `verified`. The user confirms
 the IBAN (a PDF also prints other parties' IBANs), and a statement across New Year gives one file per calendar year.
-When it is released, update the import guides too: they say that SaldoProof does not make CAMT.053.
 Tests: `npm run test:camt` (unit tests, then PDF -> XML round trip against the official XSD).
 
 ## Languages

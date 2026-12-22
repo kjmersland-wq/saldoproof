@@ -176,6 +176,8 @@ export const en = {
   camt: {
     title: "CAMT.053 for accounting software",
     note: "Bank statement file for programs that import CAMT.053. It is marked as converted from a PDF, not issued by the bank.",
+    badge: "New",
+    programs: "Moneybird and Odoo state that they import CAMT.053. We haven’t tested the file in Moneybird or Exact Online yet, so start with a short period and check the closing balance.",
     locked: "CAMT.053 is included in Pro and Firm",
     notVerified: "No file can be made, because the balances on this statement don’t add up or are missing.",
     noRows: "No file can be made, because the statement has no transactions.",
@@ -280,6 +282,7 @@ export const en = {
       features: [
         "Unlimited rows and multi-page statements",
         "Full CSV and XLSX export with Verification Proof Sheet",
+        "CAMT.053 file for accounting software (new)",
         "Row-level discrepancy reports",
         "Licence key works across your browsers",
       ],

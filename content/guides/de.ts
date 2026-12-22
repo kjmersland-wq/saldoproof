@@ -352,7 +352,7 @@ export const de: LocaleGuides = {
         },
         {
           q: "Erstellt SaldoProof MT940- oder CAMT-Dateien?",
-          a: "Nein, SaldoProof exportiert CSV und XLSX. Wenn Ihre Software nur MT940 oder CAMT akzeptiert, schreiben Sie uns, welches Format Sie brauchen.",
+          a: "CAMT.053 ja, MT940 nein. Die CAMT.053-Datei ist in Pro und Kanzlei enthalten und wird nur erstellt, wenn alle Salden aufgehen. Sie ist als Umwandlung aus einer PDF gekennzeichnet, deshalb kann ein Programm sie ablehnen. In DATEV, Lexware Office und sevDesk haben wir sie nicht getestet.",
         },
       ],
     },

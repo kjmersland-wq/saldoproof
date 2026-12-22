@@ -333,8 +333,8 @@ export const nl: LocaleGuides = {
         {
           h: "Als je alleen een pdf hebt",
           p: [
-            "Vraag je bank eerst om een MT940- of CAMT.053-bestand, ook voor een oudere periode of een opgeheven rekening. Lukt dat niet, dan zet SaldoProof de pdf om naar Excel en CSV en controleert het elk saldo. SaldoProof maakt zelf geen MT940 of CAMT.053, dus het bestand kan niet rechtstreeks in Exact Online of Moneybird.",
-            "Je gebruikt het Excel-bestand dan als gecontroleerde basis om de transacties handmatig te boeken, met het verificatieblad als onderbouwing. Heb je één bedrag met teken nodig, voeg dan in Excel een kolom toe met de formule =F2-E2: bij wordt positief, af negatief.",
+            "Vraag je bank eerst om een MT940- of CAMT.053-bestand, ook voor een oudere periode of een opgeheven rekening. Lukt dat niet, dan zet SaldoProof de pdf om naar Excel, CSV of CAMT.053 en controleert het elk saldo. Het CAMT.053-bestand is nieuw en zit in Pro en Kantoor. We hebben het nog niet getest in Exact Online of Moneybird. Begin dus met een korte periode en controleer het eindsaldo.",
+            "Accepteert je pakket het bestand niet, gebruik dan het Excel-bestand als gecontroleerde basis om de transacties handmatig te boeken, met het verificatieblad als onderbouwing. Heb je één bedrag met teken nodig, voeg dan in Excel een kolom toe met de formule =F2-E2: bij wordt positief, af negatief.",
           ],
         },
       ],
@@ -343,7 +343,7 @@ export const nl: LocaleGuides = {
         items: [
           "Vraag bij je bank na of er een MT940- of CAMT.053-bestand is. Zo ja, gebruik dat.",
           "Zo nee, zet de pdf om in SaldoProof en controleer dat het afschrift geverifieerd is.",
-          "Download het Excel- of CSV-bestand en boek of importeer de transacties op de manier die je pakket ondersteunt.",
+          "Download het CAMT.053-, Excel- of CSV-bestand en boek of importeer de transacties op de manier die je pakket ondersteunt.",
           "Vergelijk het eindsaldo in je boekhouding met het verificatieblad.",
         ],
       },
@@ -358,7 +358,7 @@ export const nl: LocaleGuides = {
         },
         {
           q: "Maakt SaldoProof MT940- of CAMT.053-bestanden?",
-          a: "Nee, SaldoProof exporteert CSV en XLSX. Laat ons weten welk formaat je nodig hebt.",
+          a: "CAMT.053 wel, MT940 niet. Het CAMT.053-bestand zit in Pro en Kantoor en wordt alleen gemaakt als alle saldi kloppen. Het is gemarkeerd als omgezet uit een pdf, dus een pakket kan het weigeren. We hebben het nog niet getest in Exact Online of Moneybird.",
         },
         {
           q: "Heeft SaldoProof een directe koppeling met Exact of Moneybird?",

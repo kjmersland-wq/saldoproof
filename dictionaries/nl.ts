@@ -173,6 +173,8 @@ export const nl: Dictionary = {
   camt: {
     title: "CAMT.053 voor boekhoudsoftware",
     note: "Bankafschrift als bestand voor programma’s die CAMT.053 importeren. Het is gemarkeerd als omgezet uit een pdf, niet uitgegeven door de bank.",
+    badge: "Nieuw",
+    programs: "Moneybird en Odoo geven aan dat ze CAMT.053 importeren. We hebben het bestand nog niet getest in Moneybird of Exact Online. Begin dus met een korte periode en controleer het eindsaldo.",
     locked: "CAMT.053 zit in Pro en Kantoor",
     notVerified: "Er kan geen bestand worden gemaakt, omdat de saldi op het afschrift ontbreken of niet kloppen.",
     noRows: "Er kan geen bestand worden gemaakt, omdat het afschrift geen mutaties bevat.",
@@ -277,6 +279,7 @@ export const nl: Dictionary = {
       features: [
         "Onbeperkt aantal regels en pagina’s",
         "Volledige export naar CSV en XLSX met verificatiebewijs",
+        "CAMT.053-bestand voor boekhoudsoftware (nieuw)",
         "Afwijkingsrapport per regel",
         "Licentiesleutel werkt in al je browsers",
       ],
