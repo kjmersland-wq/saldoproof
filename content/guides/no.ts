@@ -7,7 +7,7 @@ export const no: LocaleGuides = {
       name: "Guider",
       title: "Guider: kontoutskrift til Excel, CSV og regnskap | SaldoProof",
       description:
-        "Guider for regnskapsførere og økonomiansvarlige: kontoutskrift fra PDF til Excel og CSV, import i Tripletex og Fiken, og kontroll av saldoer.",
+        "Guider for regnskapsførere og økonomiansvarlige: kontoutskrift fra PDF til Excel og CSV, import i regnskapssystemet, og kontroll av saldoer.",
       h1: "Guider: kontoutskrifter, Excel og verifiserte tall",
       lead: "Praktiske guider for regnskapsførere, bokførere og økonomiavdelinger som trenger transaksjonene fra en kontoutskrift i et regneark eller et regnskapssystem, uten å taste av og uten å gjette.",
     },
@@ -19,6 +19,8 @@ export const no: LocaleGuides = {
       ctaNote: "Ingen konto nødvendig. PDF-en behandles i minnet og lagres aldri.",
       faqTitle: "Ofte stilte spørsmål",
       related: "Flere guider",
+      checkLink: "Sjekk om en kontoutskrift stemmer",
+      accountantsLink: "Slik bruker regnskapsførere SaldoProof",
       proofTitle: "SaldoProof-kontrollen",
       proofBody:
         "Hver løpende saldo må følge av raden over, og hele utskriften må gå opp: inngående saldo + innskudd − uttak = utgående saldo, på øret. Blir ett tall lest feil, markeres raden.",
@@ -32,6 +34,7 @@ export const no: LocaleGuides = {
         {
           q: "Hvordan gjør jeg om en kontoutskrift fra PDF til Excel?",
           a: "Last ned kontoutskriften som PDF fra nettbanken og slipp den i SaldoProof. Motoren bygger opp kontoutskriften rad for rad, beviser hver saldo og lar deg laste ned en XLSX-fil med ekte tall og datoer, pluss et eget verifiseringsark.",
+          link: { to: "excel", label: "Se hva Excel-filen inneholder" },
         },
         {
           q: "Kan jeg verifisere flere måneder samtidig?",
@@ -44,6 +47,7 @@ export const no: LocaleGuides = {
         {
           q: "Lagres kontoutskriftene mine?",
           a: "Nei. PDF-filene behandles i minnet og forkastes så snart svaret er sendt. Ingenting skrives til disk, logges eller brukes til å trene modeller.",
+          link: { to: "privacy", label: "Les personvernerklæringen" },
         },
         {
           q: "Bruker SaldoProof KI eller OCR?",
@@ -52,6 +56,7 @@ export const no: LocaleGuides = {
         {
           q: "Hvilke banker støttes?",
           a: "SaldoProof leser digitale kontoutskrifter med kolonner for dato, forklaring og beløp eller ut/inn, slik norske banker som DNB, SpareBank 1, Nordea og Handelsbanken bruker. Formater som 1 250,50 og DD.MM.ÅÅÅÅ håndteres. Finner vi ikke kolonnene, sier vi fra i stedet for å gjette.",
+          link: { to: "contact", label: "Spør om oppsettet til banken din" },
         },
         {
           q: "Kan den lese skannede kontoutskrifter?",
@@ -123,6 +128,7 @@ export const no: LocaleGuides = {
     },
     {
       key: "csv",
+      updated: "2026-12-22",
       slug: "kontoutskrift-pdf-til-csv",
       name: "Kontoutskrift fra PDF til CSV",
       title: "Kontoutskrift fra PDF til CSV – klar for import | SaldoProof",
@@ -168,7 +174,7 @@ export const no: LocaleGuides = {
       faq: [
         {
           q: "Hvilket skilletegn bruker CSV-filen?",
-          a: "Semikolon og desimalkomma, slik norsk Excel og de fleste nordiske regnskapssystemer forventer.",
+          a: "Semikolon og desimalkomma, slik norsk Excel forventer. Noen regnskapssystemer krever et annet oppsett, så sjekk hva systemet ditt godtar før du importerer.",
         },
         {
           q: "Kan jeg konvertere kontoer i utenlandsk valuta?",
@@ -291,49 +297,62 @@ export const no: LocaleGuides = {
     },
     {
       key: "software",
+      updated: "2026-12-22",
       slug: "importer-kontoutskrift-tripletex-fiken",
       name: "Import i Tripletex, Fiken og PowerOffice",
-      title: "Importer kontoutskrift fra PDF i Tripletex og Fiken | SaldoProof",
+      title: "Importere kontoutskrift i Tripletex og PowerOffice | SaldoProof",
       description:
-        "Mangler bankintegrasjon? Gjør kontoutskriften fra PDF om til en kontrollert CSV og importer den i Tripletex, Fiken, PowerOffice Go eller Visma.",
+        "Hvilke filer kan Tripletex og PowerOffice Go lese, og hva gjør du når du bare har kontoutskriften som PDF? Se hva som fungerer, og hva som ikke gjør det.",
       eyebrow: "Import i regnskap",
-      h1: "Importer kontoutskrifter fra PDF i Tripletex, Fiken og PowerOffice",
-      lead: "Når en konto mangler bankintegrasjon, eller du trenger historikk fra før integrasjonen ble satt opp, er PDF-en alt du har. SaldoProof gjør den om til en kontrollert CSV-fil som du kan importere med regnskapssystemets egen import av kontoutskrift.",
+      h1: "Importere kontoutskrifter i Tripletex, Fiken og PowerOffice",
+      lead: "Når en konto mangler bankintegrasjon, eller du trenger historikk fra før integrasjonen ble satt opp, er PDF-en kanskje alt du har. SaldoProof gjør den om til kontrollerte Excel- og CSV-filer. Her ser du hva systemene godtar, og når du heller bør hente en fil fra banken.",
       sections: [
         {
-          h: "Slik passer det inn i arbeidsflyten",
+          h: "Slik ser filen fra SaldoProof ut",
           p: [
-            "SaldoProof kobler seg ikke til regnskapssystemet ditt, og trenger ikke det. De fleste norske systemer, som Tripletex, Fiken, PowerOffice Go og Visma eAccounting, lar deg importere bankutskrifter fra en fil med dato, tekst og beløp. SaldoProof lager den filen, kontrollert mot utskriftens egne saldoer.",
+            "SaldoProof kobler seg ikke til regnskapssystemet. Du får en CSV- eller Excel-fil med kolonnene Date, Value date, Description, Reference, Debit, Credit, Balance og Row verified. CSV-en har semikolon, desimalkomma og datoer som DD.MM.ÅÅÅÅ.",
+            "Trenger importen ett beløp med fortegn i stedet for egne kolonner for ut og inn? Åpne Excel-filen, legg til en kolonne med formelen =F2-E2 og kopier den nedover. Da blir inn positivt og ut negativt.",
           ],
         },
         {
-          h: "Tips for en ren import",
+          h: "Dette godtar systemene",
+          p: [
+            "Kontrollert i desember 2026. Formater endres, så sammenlign med systemets egen hjelpeside.",
+          ],
           list: [
-            "Sjekk hvilket datoformat systemet forventer, og koble datokolonnen riktig",
-            "Bruk enten én beløpskolonne med fortegn eller egne kolonner for ut og inn, slik importen ber om",
-            "Importer én periode om gangen og sammenlign utgående saldo med verifiseringsarket",
+            "Tripletex: bankavstemmingen leser .csv- og .txt-filer i formatet til banken du velger, ikke Excel. CSV-en fra SaldoProof har et annet oppsett, så last ned filen fra nettbanken når du kan.",
+            "PowerOffice Go: leser bare CAMT.053-filer fra banken. CSV og Excel kan ikke importeres som banktransaksjoner.",
+            "Fiken og Visma eAccounting: vi har ikke bekreftet at de leser filen vår. Sjekk hjelpesidene deres, og prøv med en kort periode først.",
+          ],
+        },
+        {
+          h: "Når du bare har PDF-en",
+          p: [],
+          list: [
+            "Spør banken om en CAMT.053- eller CSV-fil for perioden, også for avsluttede kontoer",
+            "Finnes det ingen fil, bruk Excel-filen som kontrollert grunnlag når du fører transaksjonene",
+            "Sammenlign utgående saldo i regnskapet med verifiseringsarket",
             "Ta vare på XLSX-filen med verifiseringsarket som dokumentasjon",
           ],
-          p: [],
         },
       ],
       steps: {
         h: "Fra PDF til regnskapet",
         items: [
           "Konverter utskriften i SaldoProof og sjekk at den er verifisert.",
-          "Last ned CSV-filen.",
-          "Åpne import av kontoutskrift i regnskapssystemet og velg filen.",
-          "Koble dato, tekst og beløp, og kontroller utgående saldo etter importen.",
+          "Last ned Excel-filen.",
+          "Tilpass kolonnene til importen systemet ditt har, eller bruk filen som grunnlag for føringen.",
+          "Kontroller at utgående saldo stemmer etterpå.",
         ],
       },
       faq: [
         {
           q: "Har SaldoProof direkte integrasjon med Tripletex eller Fiken?",
-          a: "Nei. Du laster ned en CSV- eller XLSX-fil og bruker systemets egen import. Da slipper du å gi tredjeparter tilgang til regnskapet.",
+          a: "Nei. Du laster ned en CSV- eller XLSX-fil. Da slipper du å gi tredjeparter tilgang til regnskapet.",
         },
         {
-          q: "Må jeg redigere CSV-filen først?",
-          a: "Som regel trenger du bare å koble kolonnene i importdialogen. Selve dataene er allerede ryddet og kontrollert.",
+          q: "Lager SaldoProof CAMT.053-filer?",
+          a: "Nei, SaldoProof eksporterer CSV og XLSX. Krever systemet ditt CAMT.053, må filen komme fra banken. Skriv gjerne til oss hvis du trenger formatet.",
         },
       ],
     },

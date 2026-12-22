@@ -19,9 +19,9 @@ export const da: Dictionary = {
   },
   hero: {
     eyebrow: "Til bogholdere, revisorer, økonomichefer og finansteams i hele Europa",
-    titleLine1: "Kontoudtog i PDF.",
+    titleLine1: "Kontoudtog fra PDF til Excel og CSV.",
     titleLine2: "Verificeret på øren.",
-    lead: "SaldoProof læser hvert beløb ud fra dets præcise placering på siden, genopbygger posteringerne kolonne for kolonne og beviser derefter, at de stemmer: hver løbende saldo skal følge af saldoen ovenover, og hele udtoget skal gå op på øren. Deterministisk udtræk – ingen AI, intet gætværk, ingen opdigtede tal.",
+    lead: "SaldoProof laver kontoudtog i PDF om til Excel- og CSV-filer og beviser, at de stemmer: hver løbende saldo skal følge af saldoen ovenover, og hele udtoget skal gå op på øren. Deterministisk udtræk – ingen AI, intet gætværk, ingen opdigtede tal.",
     proofLabel: "Saldobevis",
     tolerance: "tolerance < 0,01",
     forEachRow: "∀ række i",
@@ -271,6 +271,14 @@ export const da: Dictionary = {
       blurb: "Til bogføringsbureauer og revisionsfirmaer med mange kunder og selskaber.",
       features: ["Alt i Pro", "5 brugere", "Prioriteret support til nye banklayouts", "Fakturering med moms"],
     },
+  },
+  exportPreview: {
+    eyebrow: "Den færdige fil",
+    title: "Det får du i Excel-filen",
+    lead: "Rigtige tal og datoer, som du kan regne med, og et separat ark, der dokumenterer beviset. Dette er eksporten af det eksempeludtog, du kan indlæse ovenfor.",
+    ledger: "De første rækker i arket Ledger",
+    proof: "Arket Proof",
+    fictional: "Fiktive data",
   },
   method: {
     eyebrow: "Sådan verificerer vi",

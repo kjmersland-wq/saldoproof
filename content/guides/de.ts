@@ -5,9 +5,9 @@ export const de: LocaleGuides = {
     hub: {
       slug: "ratgeber",
       name: "Ratgeber",
-      title: "Ratgeber: Kontoauszug in Excel, CSV und DATEV | SaldoProof",
+      title: "Ratgeber: Kontoauszug in Excel und CSV | SaldoProof",
       description:
-        "Ratgeber für Steuerberater, Buchhalter und Finanzteams: Kontoauszüge von PDF in Excel und CSV umwandeln, in DATEV und lexoffice importieren, Salden prüfen.",
+        "Ratgeber für Steuerberater, Buchhalter und Finanzteams: Kontoauszüge von PDF in Excel und CSV umwandeln, in die Buchhaltung importieren, Salden prüfen.",
       h1: "Ratgeber: Kontoauszüge, Excel und geprüfte Zahlen",
       lead: "Praxisnahe Ratgeber für Steuerberater, Buchhalter und Finanzabteilungen, die die Umsätze eines Kontoauszugs in einer Tabelle oder Buchhaltungssoftware brauchen, ohne Abtippen und ohne Raten.",
     },
@@ -19,6 +19,8 @@ export const de: LocaleGuides = {
       ctaNote: "Kein Konto nötig. Das PDF wird im Arbeitsspeicher verarbeitet und nie gespeichert.",
       faqTitle: "Häufige Fragen",
       related: "Weitere Ratgeber",
+      checkLink: "Prüfen, ob ein Kontoauszug aufgeht",
+      accountantsLink: "So nutzen Steuerberater SaldoProof",
       proofTitle: "Die SaldoProof-Prüfung",
       proofBody:
         "Jeder laufende Saldo muss aus der Zeile darüber folgen, und der ganze Auszug muss aufgehen: Anfangssaldo + Gutschriften − Belastungen = Endsaldo, auf den Cent. Wird eine Zahl falsch gelesen, wird die Zeile markiert.",
@@ -32,6 +34,7 @@ export const de: LocaleGuides = {
         {
           q: "Wie wandle ich einen Kontoauszug von PDF in Excel um?",
           a: "Laden Sie den Kontoauszug als PDF aus dem Online-Banking herunter und ziehen Sie ihn in SaldoProof. Die Engine baut die Umsätze Zeile für Zeile nach, weist jeden Saldo nach und liefert eine XLSX-Datei mit echten Zahlen und Datumswerten sowie einem eigenen Prüfblatt.",
+          link: { to: "excel", label: "Ansehen, was die Excel-Datei enthält" },
         },
         {
           q: "Kann ich mehrere Monate auf einmal prüfen?",
@@ -44,6 +47,7 @@ export const de: LocaleGuides = {
         {
           q: "Werden meine Kontoauszüge gespeichert?",
           a: "Nein. Die PDFs werden im Arbeitsspeicher verarbeitet und verworfen, sobald die Antwort gesendet ist. Nichts wird auf die Festplatte geschrieben, protokolliert oder zum Training von Modellen verwendet.",
+          link: { to: "privacy", label: "Datenschutzerklärung lesen" },
         },
         {
           q: "Nutzt SaldoProof KI oder OCR?",
@@ -52,6 +56,7 @@ export const de: LocaleGuides = {
         {
           q: "Welche Banken werden unterstützt?",
           a: "SaldoProof liest digitale Kontoauszüge mit Spalten für Buchungstag, Verwendungszweck und Betrag oder Soll/Haben, wie sie Sparkassen, Volksbanken, Deutsche Bank, Commerzbank und viele andere verwenden. Formate wie 1.250,50- und TT.MM.JJJJ werden erkannt. Finden wir die Spalten nicht, sagen wir das, statt zu raten.",
+          link: { to: "contact", label: "Nach dem Format Ihrer Bank fragen" },
         },
         {
           q: "Kann SaldoProof eingescannte Kontoauszüge lesen?",
@@ -123,6 +128,7 @@ export const de: LocaleGuides = {
     },
     {
       key: "csv",
+      updated: "2026-12-22",
       slug: "kontoauszug-pdf-in-csv",
       name: "Kontoauszug von PDF in CSV",
       title: "Kontoauszug PDF in CSV umwandeln – bereit für den Import | SaldoProof",
@@ -168,7 +174,7 @@ export const de: LocaleGuides = {
       faq: [
         {
           q: "Welches Trennzeichen nutzt die CSV-Datei?",
-          a: "Semikolon und Dezimalkomma, so wie es deutsches Excel und die meisten europäischen Buchhaltungsprogramme erwarten.",
+          a: "Semikolon und Dezimalkomma, so wie es deutsches Excel erwartet. Manche Buchhaltungsprogramme verlangen einen anderen Aufbau. Prüfen Sie daher vor dem Import, was Ihre Software akzeptiert.",
         },
         {
           q: "Werden Fremdwährungskonten unterstützt?",
@@ -291,45 +297,58 @@ export const de: LocaleGuides = {
     },
     {
       key: "software",
+      updated: "2026-12-22",
       slug: "kontoauszug-datev-lexoffice-importieren",
-      name: "Import in DATEV, lexoffice und sevDesk",
-      title: "Kontoauszug als PDF in DATEV oder lexoffice importieren | SaldoProof",
+      name: "Import in Lexware Office, sevDesk und DATEV",
+      title: "PDF-Kontoauszug in Lexware Office oder DATEV importieren | SaldoProof",
       description:
-        "Kein Bankabruf? Kontoauszug von PDF in eine geprüfte CSV umwandeln und in DATEV, lexoffice, sevDesk oder jede Software mit CSV-Import einlesen.",
+        "Nur ein PDF vom Kontoauszug? In eine geprüfte CSV umwandeln und sehen, welche Spalten Lexware Office (lexoffice), sevDesk und DATEV für den Import brauchen.",
       eyebrow: "Import in die Buchhaltung",
-      h1: "Kontoauszüge als PDF in DATEV, lexoffice oder sevDesk importieren",
-      lead: "Wenn für ein Konto kein Bankabruf eingerichtet ist oder Sie Umsätze aus der Zeit davor brauchen, haben Sie nur das PDF. SaldoProof macht daraus eine geprüfte CSV-Datei, die Sie über den Umsatz-Import Ihrer Buchhaltungssoftware einlesen können.",
+      h1: "PDF-Kontoauszüge in Lexware Office, sevDesk oder DATEV importieren",
+      lead: "Wenn für ein Konto kein Bankabruf eingerichtet ist oder Sie Umsätze aus der Zeit davor brauchen, haben Sie oft nur das PDF. SaldoProof macht daraus geprüfte Excel- und CSV-Dateien. Hier sehen Sie, was die Programme erwarten und was Sie vor dem Import anpassen müssen.",
       sections: [
         {
-          h: "So passt es in Ihren Ablauf",
+          h: "So ist die Datei von SaldoProof aufgebaut",
           p: [
-            "SaldoProof verbindet sich nicht mit Ihrer Buchhaltungssoftware und muss es auch nicht. Viele Programme, darunter DATEV, lexoffice und sevDesk, können Bankumsätze aus einer CSV-Datei mit Datum, Verwendungszweck und Betrag einlesen, meist mit frei zuordenbaren Spalten. SaldoProof erstellt diese Datei, geprüft gegen die Salden des Auszugs.",
+            "SaldoProof verbindet sich nicht mit Ihrer Buchhaltungssoftware. Sie erhalten eine CSV- oder Excel-Datei mit den Spalten Date, Value date, Description, Reference, Debit, Credit, Balance und Row verified. Die CSV nutzt Semikolon, Dezimalkomma und Datumsangaben als TT.MM.JJJJ.",
+            "Verlangt der Import einen Betrag mit Vorzeichen, öffnen Sie die Excel-Datei, ergänzen eine Spalte mit der Formel =F2-E2 und kopieren sie nach unten. Eingänge werden positiv, Ausgänge negativ.",
+          ],
+        },
+        {
+          h: "Was die Programme erwarten",
+          p: [
+            "Stand Dezember 2026. Formate ändern sich, vergleichen Sie daher mit der Hilfeseite des Programms.",
+          ],
+          list: [
+            "Lexware Office (früher lexoffice): CSV mit frei zuordenbaren Spalten. Soll und Haben dürfen getrennt sein, das Datum steht als TT.MM.JJJJ. Pflicht ist auch Auftraggeber oder Empfänger. Diese Spalte ergänzen Sie in Excel. Nur Beträge in Euro.",
+            "sevDesk: CSV mit Spaltenzuordnung und einem Betrag mit Vorzeichen. Legen Sie den Aufbau vor dem ersten Import fest.",
+            "DATEV: erwartet beim Textimport einen fest vorgegebenen Spaltenaufbau. Die CSV von SaldoProof passt nicht unverändert. Klären Sie das Format vorab mit Ihrer Kanzlei.",
           ],
         },
         {
           h: "Tipps für einen sauberen Import",
-          list: [
-            "Das erwartete Datumsformat prüfen und die Datumsspalte entsprechend zuordnen",
-            "Je nach Import eine Betragsspalte mit Vorzeichen oder getrennte Soll- und Haben-Spalten verwenden",
-            "Einen Zeitraum nach dem anderen importieren und den Endsaldo mit dem Prüfblatt vergleichen",
-            "Die XLSX-Datei mit Prüfblatt als Dokumentation aufbewahren",
-          ],
           p: [],
+          list: [
+            "Bietet die Bank eine CAMT- oder CSV-Datei an, nutzen Sie diese für DATEV",
+            "Spalten, die der Import nicht braucht, nicht zuordnen oder löschen",
+            "Mit einem kurzen Zeitraum beginnen und den Endsaldo mit dem Prüfblatt vergleichen",
+            "Die ursprüngliche XLSX-Datei mit Prüfblatt als Dokumentation aufbewahren",
+          ],
         },
       ],
       steps: {
         h: "Vom PDF in die Buchhaltung",
         items: [
           "Den Auszug in SaldoProof umwandeln und prüfen, dass er nachgewiesen ist.",
-          "Die CSV-Datei herunterladen.",
-          "Den CSV- oder Umsatz-Import der Software öffnen und die Datei wählen.",
-          "Datum, Verwendungszweck und Betrag zuordnen und nach dem Import den Endsaldo kontrollieren.",
+          "Die Excel-Datei herunterladen und fehlende Spalten ergänzen.",
+          "Als CSV speichern und im Umsatz-Import der Software auswählen.",
+          "Die Spalten zuordnen und nach dem Import den Endsaldo kontrollieren.",
         ],
       },
       faq: [
         {
           q: "Gibt es eine direkte Schnittstelle zu DATEV?",
-          a: "Nein. Sie laden eine CSV- oder XLSX-Datei herunter und nutzen den Import der Software. So erhalten Dritte keinen Zugriff auf Ihre Buchhaltung.",
+          a: "Nein. Sie laden eine CSV- oder XLSX-Datei herunter. So erhalten Dritte keinen Zugriff auf Ihre Buchhaltung.",
         },
         {
           q: "Erstellt SaldoProof MT940- oder CAMT-Dateien?",

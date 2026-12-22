@@ -130,7 +130,7 @@ The language switcher navigates client-side, so a verified statement stays on sc
   pages (e.g. `bank-dnb`) exist only in their own market.
 * Structured data (`lib/schema.ts`): Organization, WebSite, SoftwareApplication with Free/Pro/Firm offers and FAQPage on
   the home page; WebPage, BreadcrumbList and FAQPage on every guide.
-* `app/sitemap.ts` lists every page with its hreflang alternates; `public/googleb69a69238e62ab6c.html` verifies Google
+* `app/sitemap.ts` lists every page with its hreflang alternates. When content changes, update `HOME_UPDATED` / `HUB_UPDATED` there or `updated` on the guide; `public/googleb69a69238e62ab6c.html` verifies Google
   Search Console (keep it).
 
 ## Payments and licences (Polar.sh)

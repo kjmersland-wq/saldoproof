@@ -20,6 +20,7 @@ export function organization(): Json {
     url: SITE_URL,
     logo: `${SITE_URL}/icons/icon-512.png`,
     email: OPERATOR.email,
+    contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: OPERATOR.email },
     founder: { "@type": "Person", name: OPERATOR.name },
   };
 }

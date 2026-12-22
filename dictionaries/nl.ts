@@ -19,9 +19,9 @@ export const nl: Dictionary = {
   },
   hero: {
     eyebrow: "Voor accountants, boekhouders, CFO’s en financeteams in heel Europa",
-    titleLine1: "Bankafschriften in PDF.",
+    titleLine1: "Bankafschrift van pdf naar Excel en CSV.",
     titleLine2: "Tot op de cent geverifieerd.",
-    lead: "SaldoProof leest elk bedrag aan de hand van de exacte positie op de pagina, bouwt de mutaties kolom voor kolom op en bewijst vervolgens dat ze kloppen: elk lopend saldo moet volgen uit de regel erboven en het hele afschrift moet tot op de cent sluiten. Deterministische extractie — geen AI, geen giswerk, geen verzonnen cijfers.",
+    lead: "SaldoProof zet bankafschriften in pdf om naar Excel- en CSV-bestanden en bewijst vervolgens dat ze kloppen: elk lopend saldo moet volgen uit de regel erboven en het hele afschrift moet tot op de cent sluiten. Deterministische extractie — geen AI, geen giswerk, geen verzonnen cijfers.",
     proofLabel: "Saldobewijs",
     tolerance: "tolerantie < 0,01",
     forEachRow: "∀ regel i",
@@ -271,6 +271,14 @@ export const nl: Dictionary = {
       blurb: "Voor administratiekantoren met veel klanten en entiteiten.",
       features: ["Alles uit Pro", "5 gebruikers", "Voorrangssupport voor nieuwe bankformaten", "Facturatie met btw"],
     },
+  },
+  exportPreview: {
+    eyebrow: "Het eindresultaat",
+    title: "Dit krijg je in het Excel-bestand",
+    lead: "Echte getallen en datums waarmee je kunt rekenen, en een tweede blad dat het bewijs vastlegt. Dit is de export van het voorbeeldafschrift dat je hierboven kunt laden.",
+    ledger: "De eerste regels van het blad Ledger",
+    proof: "Het blad Proof",
+    fictional: "Fictieve gegevens",
   },
   method: {
     eyebrow: "Zo werkt de verificatie",

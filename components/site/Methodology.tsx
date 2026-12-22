@@ -1,11 +1,14 @@
 import { Grid3x3, Landmark, Link2, Sigma } from "lucide-react";
+import { getGuides, guidePath } from "@/content/guides";
 import type { Dictionary } from "@/dictionaries/en";
+import type { Locale } from "@/lib/i18n";
 import { ChainDemoButton } from "./ChainDemoButton";
 
 const ICONS = [Grid3x3, Sigma, Landmark, Link2];
+const PROOF_PILLAR = 1;
 const CHAIN_PILLAR = 3;
 
-export function Methodology({ dict }: { dict: Dictionary }) {
+export function Methodology({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const m = dict.method;
   return (
     <section id="verification" className="scroll-mt-20 border-t border-line bg-surface">
@@ -36,6 +39,14 @@ export function Methodology({ dict }: { dict: Dictionary }) {
                     </li>
                   ))}
                 </ul>
+                {i === PROOF_PILLAR && (
+                  <a
+                    href={guidePath(locale, "check")}
+                    className="mt-5 text-[13px] font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink"
+                  >
+                    {getGuides(locale).ui.labels.checkLink}
+                  </a>
+                )}
                 {i === CHAIN_PILLAR && <ChainDemoButton label={m.chainDemo} />}
               </article>
             );

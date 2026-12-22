@@ -19,9 +19,9 @@ export const sv: Dictionary = {
   },
   hero: {
     eyebrow: "För redovisningskonsulter, ekonomichefer och finansteam i hela Europa",
-    titleLine1: "Kontoutdrag i PDF.",
-    titleLine2: "Verifierade på öret.",
-    lead: "SaldoProof läser varje belopp utifrån dess exakta position på sidan, bygger upp huvudboken kolumn för kolumn och bevisar sedan att den stämmer: varje löpande saldo måste följa av raden ovanför, och hela utdraget måste gå ihop på öret. Deterministisk extrahering – ingen AI, inga gissningar, inga påhittade siffror.",
+    titleLine1: "Kontoutdrag från PDF till Excel och CSV.",
+    titleLine2: "Verifierat på öret.",
+    lead: "SaldoProof gör om kontoutdrag i PDF till Excel- och CSV-filer och bevisar att de stämmer: varje löpande saldo måste följa av raden ovanför, och hela utdraget måste gå ihop på öret. Deterministisk extrahering – ingen AI, inga gissningar, inga påhittade siffror.",
     proofLabel: "Saldobevis",
     tolerance: "tolerans < 0,01",
     forEachRow: "∀ rad i",
@@ -271,6 +271,14 @@ export const sv: Dictionary = {
       blurb: "För redovisningsbyråer med många klienter och bolag.",
       features: ["Allt i Pro", "5 användare", "Prioriterad support för nya banklayouter", "Fakturering med moms"],
     },
+  },
+  exportPreview: {
+    eyebrow: "Den färdiga filen",
+    title: "Det här får du i Excel-filen",
+    lead: "Riktiga tal och datum som du kan räkna med, och ett eget blad som dokumenterar beviset. Det här är exporten av exempelutdraget som du kan läsa in ovan.",
+    ledger: "De första raderna i bladet Ledger",
+    proof: "Bladet Proof",
+    fictional: "Fiktiva uppgifter",
   },
   method: {
     eyebrow: "Så verifierar vi",

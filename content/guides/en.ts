@@ -19,6 +19,8 @@ export const en: LocaleGuides = {
       ctaNote: "No account needed. The PDF is processed in memory and never stored.",
       faqTitle: "Frequently asked questions",
       related: "More guides",
+      checkLink: "Check whether a statement adds up",
+      accountantsLink: "How accountants use SaldoProof",
       proofTitle: "The SaldoProof check",
       proofBody:
         "Every running balance must follow from the row above, and the statement must reconcile: opening balance + credits − debits = closing balance, to the cent. If one figure is misread, the row is flagged.",
@@ -32,6 +34,7 @@ export const en: LocaleGuides = {
         {
           q: "How do I convert a bank statement PDF to Excel?",
           a: "Download the statement as a PDF from your online bank and drop it into SaldoProof. The engine rebuilds the ledger, proves every balance and lets you download an XLSX file with real numbers and dates, plus a Verification Proof Sheet.",
+          link: { to: "excel", label: "See what the Excel file contains" },
         },
         {
           q: "Can I verify several months at once?",
@@ -44,6 +47,7 @@ export const en: LocaleGuides = {
         {
           q: "Are my bank statements stored?",
           a: "No. PDFs are parsed in memory and discarded as soon as the response is sent. Nothing is written to disk, logged or used for model training.",
+          link: { to: "privacy", label: "Read the privacy policy" },
         },
         {
           q: "Does SaldoProof use AI or OCR?",
@@ -52,6 +56,7 @@ export const en: LocaleGuides = {
         {
           q: "Which banks and countries are supported?",
           a: "SaldoProof reads digital statements with a date, description and amount or debit/credit columns, in Norwegian, Swedish, Danish, Polish, German, French, Spanish, Dutch, Finnish and English layouts. It handles NOK, SEK, DKK, EUR, PLN, GBP and more, decimal commas and European date formats.",
+          link: { to: "contact", label: "Ask about your bank’s layout" },
         },
         {
           q: "Can it read scanned statements?",
@@ -123,6 +128,7 @@ export const en: LocaleGuides = {
     },
     {
       key: "csv",
+      updated: "2026-12-22",
       slug: "bank-statement-pdf-to-csv",
       name: "Bank statement PDF to CSV",
       title: "Bank Statement PDF to CSV — Clean, Verified Data | SaldoProof",
@@ -168,7 +174,7 @@ export const en: LocaleGuides = {
       faq: [
         {
           q: "Which separator does the CSV use?",
-          a: "Semicolon with a decimal comma, the format European versions of Excel and most Nordic accounting systems expect.",
+          a: "Semicolon with a decimal comma, the format European versions of Excel expect. Some accounting systems need a different layout, so check what yours accepts before you import.",
         },
         {
           q: "Can I convert statements in different currencies?",
@@ -291,39 +297,53 @@ export const en: LocaleGuides = {
     },
     {
       key: "software",
+      updated: "2026-12-22",
       slug: "import-bank-statement-xero-quickbooks",
       name: "Import into Xero, QuickBooks and Sage",
       title: "Import PDF Bank Statements into Xero or QuickBooks | SaldoProof",
       description:
-        "No bank feed? Convert PDF bank statements to a verified CSV and import them into Xero, QuickBooks, Sage or any accounting system that accepts CSV.",
+        "No bank feed? Turn the PDF statement into a verified spreadsheet, and see which columns Xero, QuickBooks Online and Sage Accounting need for the import.",
       eyebrow: "Accounting import",
       h1: "Import PDF bank statements into Xero, QuickBooks or Sage",
-      lead: "When an account has no bank feed, or you need history from before the feed was connected, the statement PDF is all you have. SaldoProof turns it into a verified CSV that you can import with your accounting system’s statement import.",
+      lead: "When an account has no bank feed, or you need history from before the feed was connected, the statement PDF may be all you have. SaldoProof turns it into verified Excel and CSV files. Here is what each system expects, and what you need to adjust before the import.",
       sections: [
         {
-          h: "How it fits your workflow",
+          h: "What the SaldoProof file looks like",
           p: [
-            "SaldoProof doesn’t connect to your accounting system, and it doesn’t need to. Most systems, including Xero, QuickBooks Online and Sage, can import a bank statement from a CSV file with a date, description and amount. SaldoProof produces that file, checked against the statement’s own balances.",
+            "SaldoProof doesn’t connect to your accounting system. You get a CSV or Excel file with these columns: Date, Value date, Description, Reference, Debit, Credit, Balance and Row verified. The CSV uses semicolons, decimal commas and DD.MM.YYYY dates, which suits European Excel but not every import.",
+            "Many imports want one signed amount instead of separate debit and credit columns. Open the Excel file, add a column with the formula =F2-E2 and copy it down: money in becomes positive, money out negative.",
+          ],
+        },
+        {
+          h: "What each system expects",
+          p: [
+            "Checked in December 2026. Import formats change, so compare with the system’s own help page.",
+          ],
+          list: [
+            "Xero: one Amount column, negative for money out, with a decimal point rather than a comma. Adjust the file in Excel first.",
+            "QuickBooks Online: three columns (Date, Description, Amount) or four (Date, Description, Credit, Debit). Three columns with a signed amount is the easier choice.",
+            "Sage Accounting: Date, Description and Amount, or separate Money in and Money out columns. Amounts may contain numbers only.",
+            "Sage 50: accepted formats depend on the edition and country, so check before you convert.",
           ],
         },
         {
           h: "Tips for a clean import",
-          list: [
-            "Check the date format your system expects and map the date column accordingly",
-            "Use either one signed amount column or separate debit and credit columns, whichever the import asks for",
-            "Import one statement period at a time and compare the closing balance with the Proof Sheet",
-            "Keep the XLSX with the Proof Sheet as documentation of the import",
-          ],
           p: [],
+          list: [
+            "Need decimal points? Save the CSV from Excel on a computer whose region uses points, such as English (UK)",
+            "Delete the columns the import doesn’t ask for, including Balance and Row verified",
+            "Try one short period first, then compare the closing balance with the Proof sheet",
+            "Keep the original XLSX with the Proof sheet as documentation",
+          ],
         },
       ],
       steps: {
         h: "From PDF to your ledger",
         items: [
           "Convert the statement in SaldoProof and confirm it is verified.",
-          "Download the CSV.",
-          "Open the bank statement import in your accounting system and choose the file.",
-          "Map date, description and amount, then check the imported closing balance.",
+          "Download the Excel file and arrange the columns your system needs.",
+          "Save as CSV and open the bank statement import in your accounting system.",
+          "Map the columns, then check the imported closing balance.",
         ],
       },
       faq: [
@@ -333,7 +353,7 @@ export const en: LocaleGuides = {
         },
         {
           q: "Do I have to edit the CSV first?",
-          a: "Usually only the column mapping in the import dialog. The data itself is already clean and verified.",
+          a: "For Xero and QuickBooks Online, yes: they need one signed amount or their own column order. The figures themselves are already verified, so you only change the layout.",
         },
       ],
     },

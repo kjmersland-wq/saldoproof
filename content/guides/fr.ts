@@ -19,6 +19,8 @@ export const fr: LocaleGuides = {
       ctaNote: "Sans création de compte. Le PDF est traité en mémoire et n’est jamais conservé.",
       faqTitle: "Questions fréquentes",
       related: "Autres guides",
+      checkLink: "Vérifier qu’un relevé tombe juste",
+      accountantsLink: "Comment les experts-comptables utilisent SaldoProof",
       proofTitle: "Le contrôle SaldoProof",
       proofBody:
         "Chaque solde progressif doit découler de la ligne précédente, et le relevé entier doit s’équilibrer : solde d’ouverture + crédits − débits = solde de clôture, au centime près. Si un seul chiffre est mal lu, la ligne est signalée.",
@@ -32,6 +34,7 @@ export const fr: LocaleGuides = {
         {
           q: "Comment convertir un relevé bancaire PDF en Excel ?",
           a: "Téléchargez le relevé au format PDF depuis votre banque en ligne et déposez-le dans SaldoProof. Le moteur reconstitue les opérations ligne par ligne, prouve chaque solde et vous permet de télécharger un fichier XLSX avec de vrais nombres et de vraies dates, accompagné d’une feuille de vérification.",
+          link: { to: "excel", label: "Voir ce que contient le fichier Excel" },
         },
         {
           q: "Puis-je vérifier plusieurs mois à la fois ?",
@@ -44,6 +47,7 @@ export const fr: LocaleGuides = {
         {
           q: "Mes relevés sont-ils conservés ?",
           a: "Non. Les PDF sont traités en mémoire et supprimés dès l’envoi de la réponse. Rien n’est écrit sur disque, journalisé ou utilisé pour entraîner des modèles.",
+          link: { to: "privacy", label: "Lire la politique de confidentialité" },
         },
         {
           q: "SaldoProof utilise-t-il l’IA ou l’OCR ?",
@@ -52,6 +56,7 @@ export const fr: LocaleGuides = {
         {
           q: "Quelles banques sont prises en charge ?",
           a: "SaldoProof lit les relevés numériques comportant des colonnes date, libellé et montant ou débit/crédit, comme ceux de BNP Paribas, du Crédit Agricole, de la Société Générale ou de LCL. Les formats 1 250,50 et JJ/MM/AAAA sont reconnus. Si nous ne trouvons pas les colonnes, nous le disons au lieu de deviner.",
+          link: { to: "contact", label: "Demander si le format de votre banque est lu" },
         },
         {
           q: "Peut-il lire un relevé scanné ?",
@@ -123,6 +128,7 @@ export const fr: LocaleGuides = {
     },
     {
       key: "csv",
+      updated: "2026-12-22",
       slug: "releve-bancaire-pdf-csv",
       name: "Relevé bancaire PDF vers CSV",
       title: "Relevé bancaire PDF en CSV, prêt à importer | SaldoProof",
@@ -168,7 +174,7 @@ export const fr: LocaleGuides = {
       faq: [
         {
           q: "Quel séparateur utilise le fichier CSV ?",
-          a: "Le point-virgule avec la virgule décimale, comme l’attendent Excel en français et la plupart des logiciels comptables européens.",
+          a: "Le point-virgule avec la virgule décimale, comme l’attend Excel en français. Certains logiciels comptables exigent une autre présentation : vérifiez ce qu’accepte le vôtre avant l’import.",
         },
         {
           q: "Les comptes en devises sont-ils pris en charge ?",
@@ -291,39 +297,52 @@ export const fr: LocaleGuides = {
     },
     {
       key: "software",
+      updated: "2026-12-22",
       slug: "importer-releve-bancaire-logiciel-comptable",
       name: "Import dans Pennylane, Sage ou EBP",
-      title: "Importer un relevé bancaire PDF dans Pennylane ou Sage | SaldoProof",
+      title: "Importer un relevé bancaire PDF dans Pennylane | SaldoProof",
       description:
-        "Pas de synchronisation bancaire ? Convertissez le relevé PDF en CSV vérifié et importez-le dans Pennylane, Sage, EBP ou tout logiciel acceptant le CSV.",
+        "Vous n’avez que le relevé PDF ? Convertissez-le en CSV ou Excel vérifié, puis voyez ce qu’acceptent Pennylane, EBP et Sage pour l’import bancaire.",
       eyebrow: "Import comptable",
-      h1: "Importer un relevé bancaire PDF dans Pennylane, Sage ou EBP",
-      lead: "Quand un compte n’est pas synchronisé, ou qu’il vous faut l’historique antérieur à la synchronisation, le relevé PDF est tout ce dont vous disposez. SaldoProof le transforme en fichier CSV vérifié, à importer via la fonction d’import de relevés de votre logiciel comptable.",
+      h1: "Importer un relevé bancaire PDF dans votre logiciel comptable",
+      lead: "Quand un compte n’est pas synchronisé, ou qu’il vous faut l’historique antérieur à la synchronisation, le relevé PDF est parfois tout ce dont vous disposez. SaldoProof le transforme en fichiers Excel et CSV vérifiés. Voici ce qu’acceptent les logiciels et ce qu’il faut adapter avant l’import.",
       sections: [
         {
-          h: "Comment cela s’intègre à votre travail",
+          h: "À quoi ressemble le fichier SaldoProof",
           p: [
-            "SaldoProof ne se connecte pas à votre logiciel comptable, et n’en a pas besoin. De nombreux logiciels, dont Pennylane, Sage et EBP, savent importer des opérations bancaires à partir d’un fichier comportant date, libellé et montant, souvent avec une correspondance de colonnes. SaldoProof produit ce fichier, vérifié par rapport aux soldes du relevé.",
+            "SaldoProof ne se connecte pas à votre logiciel comptable. Vous obtenez un fichier CSV ou Excel avec les colonnes Date, Value date, Description, Reference, Debit, Credit, Balance et Row verified. Le CSV utilise le point-virgule, la virgule décimale et des dates JJ.MM.AAAA.",
+            "Si l’import demande un seul montant signé, ouvrez le fichier Excel, ajoutez une colonne avec la formule =F2-E2 et recopiez-la vers le bas. Les entrées deviennent positives et les sorties négatives.",
+          ],
+        },
+        {
+          h: "Ce qu’acceptent les logiciels",
+          p: [
+            "Vérifié en décembre 2026. Les formats évoluent : comparez avec l’aide de votre logiciel.",
+          ],
+          list: [
+            "Pennylane : CSV, XLS ou OFX. Il faut une date, un libellé et soit des colonnes débit et crédit séparées, soit un montant signé. Vous associez les colonnes après l’envoi. Choisissez le type « Transactions bancaires ».",
+            "EBP Comptabilité : OFX, QIF ou CFONB. L’aide d’EBP ne mentionne pas le CSV pour les relevés. Demandez donc l’un de ces formats à votre banque.",
+            "Sage : les formats dépendent du produit et de la version. Consultez l’aide de votre version avant de convertir.",
           ],
         },
         {
           h: "Conseils pour un import propre",
-          list: [
-            "Vérifiez le format de date attendu et associez la colonne date en conséquence",
-            "Utilisez une colonne montant signée ou des colonnes débit et crédit séparées, selon ce que demande l’import",
-            "Importez une période à la fois et comparez le solde de clôture avec la feuille de vérification",
-            "Conservez le fichier XLSX avec la feuille de vérification comme justificatif",
-          ],
           p: [],
+          list: [
+            "Supprimez les colonnes inutiles, par exemple Balance et Row verified : dans Pennylane, une colonne remplie mais non associée provoque une erreur",
+            "Commencez par une courte période et vérifiez les dates et les montants",
+            "Comparez le solde de clôture avec la feuille de vérification",
+            "Conservez le fichier XLSX d’origine avec la feuille de vérification comme justificatif",
+          ],
         },
       ],
       steps: {
         h: "Du PDF à la comptabilité",
         items: [
           "Convertissez le relevé dans SaldoProof et vérifiez qu’il est prouvé.",
-          "Téléchargez le fichier CSV.",
+          "Téléchargez le fichier et supprimez les colonnes inutiles.",
           "Ouvrez l’import de relevés bancaires de votre logiciel et choisissez le fichier.",
-          "Associez date, libellé et montant, puis contrôlez le solde de clôture après l’import.",
+          "Associez les colonnes, puis contrôlez le solde de clôture après l’import.",
         ],
       },
       faq: [

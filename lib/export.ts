@@ -6,15 +6,16 @@
  *  - XLSX: minimal Office Open XML workbook with real numeric and date cells
  */
 
-import type { LedgerRow, VerifyResult } from "./types";
+import type { LedgerRow, Money, VerifyResult } from "./types";
 
-const HEADERS = ["Date", "Value date", "Description", "Reference", "Debit", "Credit", "Balance", "Row verified"];
+/** Column headers of both the CSV and the Ledger sheet; also shown in the home page preview. */
+export const HEADERS = ["Date", "Value date", "Description", "Reference", "Debit", "Credit", "Balance", "Row verified"];
 
 function euDecimal(v: string | null): string {
   return v === null ? "" : v.replace(".", ",");
 }
 
-function euDate(iso: string | null): string {
+export function euDate(iso: string | null): string {
   if (!iso) return "";
   const [y, m, d] = iso.split("-");
   return `${d}.${m}.${y}`;
@@ -24,7 +25,7 @@ function csvCell(s: string): string {
   return /[;"\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-function verifiedLabel(v: boolean | null): string {
+export function verifiedLabel(v: boolean | null): string {
   return v === null ? "" : v ? "OK" : "MISMATCH";
 }
 
@@ -173,6 +174,32 @@ const STYLES =
   `<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>` +
   `</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
 
+export const PROOF_TITLE = "SaldoProof verification";
+
+export type ProofLine = { label: string; money: Money } | { label: string; text: string | null };
+
+/** Content of the Proof sheet, in order. */
+export function proofLines(result: VerifyResult, exportedRows: number): ProofLine[] {
+  const s = result.summary;
+  const st = result.statement;
+  return [
+    { label: "Status", text: result.status.toUpperCase() },
+    { label: "Account holder", text: st.account_holder },
+    { label: "IBAN", text: st.iban },
+    { label: "Currency", text: st.currency },
+    { label: "Period", text: `${st.period_start ?? ""} – ${st.period_end ?? ""}` },
+    { label: "Opening balance", money: s.opening_balance },
+    { label: "Sum of credits", money: s.total_credits },
+    { label: "Sum of debits", money: s.total_debits },
+    { label: "Calculated closing", money: s.calculated_closing },
+    { label: "Stated closing", money: s.stated_closing },
+    { label: "Discrepancy", money: s.discrepancy },
+    { label: "Rows verified", text: `${s.rows_verified} / ${s.transaction_count}` },
+    { label: "Rows in this export", text: String(exportedRows) },
+    { label: "Engine", text: `${result.engine.name} ${result.engine.version}` },
+  ];
+}
+
 export function buildXlsx(rows: LedgerRow[], result: VerifyResult): Blob {
   const DATE = 1;
   const MONEY = 2;
@@ -194,25 +221,10 @@ export function buildXlsx(rows: LedgerRow[], result: VerifyResult): Blob {
     ]),
   ];
 
-  const s = result.summary;
-  const st = result.statement;
   const text = (v: string | null | undefined): Cell => ({ t: "s", v: v ?? "" });
   const proof: Cell[][] = [
-    [{ t: "s", v: "SaldoProof verification", s: BOLD }, null],
-    [text("Status"), text(result.status.toUpperCase())],
-    [text("Account holder"), text(st.account_holder)],
-    [text("IBAN"), text(st.iban)],
-    [text("Currency"), text(st.currency)],
-    [text("Period"), text(`${st.period_start ?? ""} – ${st.period_end ?? ""}`)],
-    [text("Opening balance"), num(s.opening_balance)],
-    [text("Sum of credits"), num(s.total_credits)],
-    [text("Sum of debits"), num(s.total_debits)],
-    [text("Calculated closing"), num(s.calculated_closing)],
-    [text("Stated closing"), num(s.stated_closing)],
-    [text("Discrepancy"), num(s.discrepancy)],
-    [text("Rows verified"), text(`${s.rows_verified} / ${s.transaction_count}`)],
-    [text("Rows in this export"), text(String(rows.length))],
-    [text("Engine"), text(`${result.engine.name} ${result.engine.version}`)],
+    [{ t: "s", v: PROOF_TITLE, s: BOLD }, null],
+    ...proofLines(result, rows.length).map((l) => [text(l.label), "money" in l ? num(l.money) : text(l.text)]),
   ];
 
   const files = [
