@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { HomeGuides } from "@/components/guides/GuidePage";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ExportPreview } from "@/components/site/ExportPreview";
 import { Footer } from "@/components/site/Footer";
 import { HeroIntro } from "@/components/site/HeroIntro";
 import { Methodology } from "@/components/site/Methodology";
@@ -29,7 +30,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       <TopBar locale={locale} dict={dict} />
       <main className="flex-1">
         <Verifier intro={<HeroIntro dict={dict} />} />
-        <Methodology dict={dict} />
+        <ExportPreview locale={locale} dict={dict} />
+        <Methodology locale={locale} dict={dict} />
         <Pricing locale={locale} dict={dict} />
         <HomeGuides locale={locale} />
       </main>

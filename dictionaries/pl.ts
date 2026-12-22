@@ -19,9 +19,9 @@ export const pl: Dictionary = {
   },
   hero: {
     eyebrow: "Dla księgowych, dyrektorów finansowych i zespołów finansowych w całej Europie",
-    titleLine1: "Wyciągi bankowe w PDF.",
-    titleLine2: "Zweryfikowane matematycznie.",
-    lead: "SaldoProof odczytuje każdą kwotę na podstawie jej dokładnego położenia na stronie, odtwarza zestawienie operacji kolumna po kolumnie, a następnie dowodzi jego poprawności: każde saldo bieżące musi wynikać z poprzedniego, a cały wyciąg musi się zgadzać co do grosza. Deterministyczna ekstrakcja — bez AI, bez zgadywania, bez zmyślonych liczb.",
+    titleLine1: "Wyciąg bankowy z PDF do Excela i CSV.",
+    titleLine2: "Zweryfikowany matematycznie.",
+    lead: "SaldoProof zamienia wyciągi bankowe PDF na pliki Excel i CSV, a następnie dowodzi ich poprawności: każde saldo bieżące musi wynikać z poprzedniego, a cały wyciąg musi się zgadzać co do grosza. Deterministyczna ekstrakcja — bez AI, bez zgadywania, bez zmyślonych liczb.",
     proofLabel: "Dowód salda",
     tolerance: "tolerancja < 0,01",
     forEachRow: "∀ wiersz i",
@@ -280,6 +280,14 @@ export const pl: Dictionary = {
       blurb: "Dla biur rachunkowych obsługujących wielu klientów i spółek.",
       features: ["Wszystko z planu Pro", "5 stanowisk", "Priorytetowe wsparcie dla nowych układów wyciągów", "Faktura VAT"],
     },
+  },
+  exportPreview: {
+    eyebrow: "Gotowy plik",
+    title: "Co znajdziesz w pliku Excel",
+    lead: "Prawdziwe liczby i daty, na których można liczyć, oraz osobny arkusz dokumentujący dowód. To eksport przykładowego wyciągu, który możesz wczytać powyżej.",
+    ledger: "Pierwsze wiersze arkusza Ledger",
+    proof: "Arkusz Proof",
+    fictional: "Dane fikcyjne",
   },
   method: {
     eyebrow: "Jak działa weryfikacja",

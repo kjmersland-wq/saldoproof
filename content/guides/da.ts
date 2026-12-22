@@ -19,6 +19,8 @@ export const da: LocaleGuides = {
       ctaNote: "Ingen konto nødvendig. PDF’en behandles i hukommelsen og gemmes aldrig.",
       faqTitle: "Ofte stillede spørgsmål",
       related: "Flere vejledninger",
+      checkLink: "Tjek, om et kontoudtog stemmer",
+      accountantsLink: "Sådan bruger bogholdere SaldoProof",
       proofTitle: "SaldoProof-kontrollen",
       proofBody:
         "Hver løbende saldo skal følge af rækken ovenover, og hele udtoget skal gå op: indgående saldo + indsat − hævet = udgående saldo, på øren. Bliver ét tal læst forkert, markeres rækken.",
@@ -32,6 +34,7 @@ export const da: LocaleGuides = {
         {
           q: "Hvordan laver jeg et kontoudtog fra PDF om til Excel?",
           a: "Hent kontoudtoget som PDF i netbanken og slip det i SaldoProof. Motoren genopbygger posteringerne række for række, beviser hver saldo og lader dig downloade en XLSX-fil med rigtige tal og datoer samt et separat verificeringsark.",
+          link: { to: "excel", label: "Se, hvad Excel-filen indeholder" },
         },
         {
           q: "Kan jeg verificere flere måneder på én gang?",
@@ -44,6 +47,7 @@ export const da: LocaleGuides = {
         {
           q: "Bliver mine kontoudtog gemt?",
           a: "Nej. PDF-filerne behandles i hukommelsen og kasseres, så snart svaret er sendt. Intet skrives til disk, logges eller bruges til at træne modeller.",
+          link: { to: "privacy", label: "Læs privatlivspolitikken" },
         },
         {
           q: "Bruger SaldoProof AI eller OCR?",
@@ -52,6 +56,7 @@ export const da: LocaleGuides = {
         {
           q: "Hvilke banker understøttes?",
           a: "SaldoProof læser digitale kontoudtog med kolonner for dato, tekst og beløb eller indsat/hævet, som danske banker som Danske Bank, Nordea, Jyske Bank og Sydbank bruger. Formater som 1.250,50 og DD.MM.ÅÅÅÅ håndteres. Finder vi ikke kolonnerne, siger vi det i stedet for at gætte.",
+          link: { to: "contact", label: "Spørg om din banks format" },
         },
         {
           q: "Kan den læse scannede kontoudtog?",
@@ -123,6 +128,7 @@ export const da: LocaleGuides = {
     },
     {
       key: "csv",
+      updated: "2026-12-22",
       slug: "kontoudtog-pdf-til-csv",
       name: "Kontoudtog fra PDF til CSV",
       title: "Kontoudtog fra PDF til CSV – klar til import | SaldoProof",
@@ -168,7 +174,7 @@ export const da: LocaleGuides = {
       faq: [
         {
           q: "Hvilket skilletegn bruger CSV-filen?",
-          a: "Semikolon og decimalkomma, som dansk Excel og de fleste nordiske bogføringsprogrammer forventer.",
+          a: "Semikolon og decimalkomma, som dansk Excel forventer. Nogle bogføringsprogrammer kræver en anden opsætning, så tjek, hvad dit program accepterer, før du importerer.",
         },
         {
           q: "Kan jeg konvertere konti i udenlandsk valuta?",
@@ -291,38 +297,51 @@ export const da: LocaleGuides = {
     },
     {
       key: "software",
+      updated: "2026-12-22",
       slug: "importer-kontoudtog-e-conomic-dinero",
       name: "Import i e-conomic, Dinero og Billy",
       title: "Importér kontoudtog fra PDF i e-conomic og Dinero | SaldoProof",
       description:
-        "Mangler bankintegration? Lav kontoudtoget fra PDF om til en kontrolleret CSV og importér det i e-conomic, Dinero, Billy eller andet program.",
+        "Har du kun kontoudtoget som PDF? Lav det om til en kontrolleret Excel- eller CSV-fil, og se hvilke kolonner e-conomic, Dinero og Billy skal bruge.",
       eyebrow: "Import i bogføringen",
       h1: "Importér kontoudtog fra PDF i e-conomic, Dinero og Billy",
-      lead: "Når en konto mangler bankintegration, eller du skal bruge historik fra før integrationen blev sat op, er PDF’en alt, hvad du har. SaldoProof laver den om til en kontrolleret CSV-fil, som du kan importere med bogføringsprogrammets egen import af kontoudtog.",
+      lead: "Når en konto mangler bankintegration, eller du skal bruge historik fra før integrationen blev sat op, er PDF’en måske alt, hvad du har. SaldoProof laver den om til kontrollerede Excel- og CSV-filer. Her ser du, hvad programmerne forventer, og hvad du skal tilpasse før importen.",
       sections: [
         {
-          h: "Sådan passer det ind i arbejdsgangen",
+          h: "Sådan ser filen fra SaldoProof ud",
           p: [
-            "SaldoProof forbinder sig ikke til dit bogføringsprogram og behøver det ikke. Mange programmer, som e-conomic, Dinero og Billy, kan indlæse bankposteringer fra en fil med dato, tekst og beløb. SaldoProof laver den fil, kontrolleret mod udtogets egne saldi.",
+            "SaldoProof forbinder sig ikke til dit bogføringsprogram. Du får en CSV- eller Excel-fil med kolonnerne Date, Value date, Description, Reference, Debit, Credit, Balance og Row verified. CSV-filen har semikolon, decimalkomma og datoer som DD.MM.ÅÅÅÅ.",
+            "e-conomic og Billy bruger én beløbskolonne i stedet for separate kolonner for hævet og indsat. Åbn Excel-filen, tilføj en kolonne med formlen =F2-E2, og kopiér den nedad. Så bliver indsat positivt og hævet negativt.",
+          ],
+        },
+        {
+          h: "Det forventer programmerne",
+          p: [
+            "Kontrolleret i december 2026. Formater ændrer sig, så sammenlign med programmets egen hjælpeside.",
+          ],
+          list: [
+            "e-conomic: semikolonsepareret CSV med mindst dato, tekst og beløb. Du tilknytter kolonnerne i importen. På pc skal datoer have bindestreger, for eksempel 14-01-2026.",
+            "Billy: CSV med mindst tre kolonner: Dato, Beskrivelse og Beløb.",
+            "Dinero: bankfiler kræver Dinero Pro eller Total, og andre CSV-filer skal tilpasses Dineros skabelon.",
           ],
         },
         {
           h: "Tips til en ren import",
-          list: [
-            "Tjek, hvilket datoformat programmet forventer, og tilknyt datokolonnen korrekt",
-            "Brug enten én beløbskolonne med fortegn eller separate kolonner for hævet og indsat, som importen kræver",
-            "Importér én periode ad gangen og sammenlign udgående saldo med verificeringsarket",
-            "Gem XLSX-filen med verificeringsarket som dokumentation",
-          ],
           p: [],
+          list: [
+            "Fjern kolonner, som importen ikke beder om, for eksempel Balance og Row verified",
+            "Spring overskriftsrækken over, hvis programmet beder om det",
+            "Start med en kort periode, og sammenlign udgående saldo med verificeringsarket",
+            "Gem den oprindelige XLSX-fil med verificeringsarket som dokumentation",
+          ],
         },
       ],
       steps: {
         h: "Fra PDF til bogføringen",
         items: [
           "Konvertér udtoget i SaldoProof og tjek, at det er verificeret.",
-          "Download CSV-filen.",
-          "Åbn importen af kontoudtog eller bankposteringer i programmet og vælg filen.",
+          "Download Excel-filen, og lav én kolonne med beløb og fortegn.",
+          "Gem som semikolonsepareret CSV, og vælg filen i programmets bankimport.",
           "Tilknyt dato, tekst og beløb, og kontrollér udgående saldo efter importen.",
         ],
       },
@@ -332,8 +351,8 @@ export const da: LocaleGuides = {
           a: "Nej. Du downloader en CSV- eller XLSX-fil og bruger programmets egen import. Så slipper du for at give tredjeparter adgang til bogføringen.",
         },
         {
-          q: "Skal jeg redigere CSV-filen først?",
-          a: "Som regel skal du kun tilknytte kolonnerne i importdialogen. Selve dataene er allerede ryddet og kontrolleret.",
+          q: "Skal jeg redigere filen først?",
+          a: "Ja, som regel skal du samle hævet og indsat i én beløbskolonne og rette datoformatet. Selve tallene er allerede kontrolleret, så du ændrer kun opsætningen.",
         },
       ],
     },

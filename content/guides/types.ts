@@ -12,8 +12,18 @@ export interface GuideSection {
   list?: string[];
 }
 
+/** Question and answer; home page items can point to a page that goes into detail. */
+export interface FaqItem {
+  q: string;
+  a: string;
+  /** `to` is a guide key, or one of the fixed pages. */
+  link?: { to: "excel" | "contact" | "privacy"; label: string };
+}
+
 export interface Guide {
   key: string;
+  /** ISO date of the last content change, for the sitemap. Defaults to GUIDES_PUBLISHED. */
+  updated?: string;
   slug: string;
   /** <title>, ~60 characters, keyword first. */
   title: string;
@@ -40,13 +50,16 @@ export interface GuideUi {
     ctaNote: string;
     faqTitle: string;
     related: string;
+    /** Home page links into the guides. */
+    checkLink: string;
+    accountantsLink: string;
     proofTitle: string;
     proofBody: string;
     bottomTitle: string;
     bottomBody: string;
   };
   /** FAQ shown on the home page (and emitted as FAQPage structured data). */
-  homeFaq: { title: string; items: { q: string; a: string }[] };
+  homeFaq: { title: string; items: FaqItem[] };
 }
 
 export interface LocaleGuides {

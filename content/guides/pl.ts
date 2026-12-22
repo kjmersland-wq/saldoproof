@@ -19,6 +19,8 @@ export const pl: LocaleGuides = {
       ctaNote: "Bez zakładania konta. PDF jest przetwarzany w pamięci i nigdy nie jest zapisywany.",
       faqTitle: "Najczęściej zadawane pytania",
       related: "Więcej poradników",
+      checkLink: "Sprawdź, czy wyciąg się zgadza",
+      accountantsLink: "Jak biura rachunkowe używają SaldoProof",
       proofTitle: "Kontrola SaldoProof",
       proofBody:
         "Każde saldo bieżące musi wynikać z wiersza powyżej, a cały wyciąg musi się bilansować: saldo początkowe + uznania − obciążenia = saldo końcowe, co do grosza. Jeśli jedna liczba zostanie odczytana błędnie, wiersz jest oznaczany.",
@@ -32,6 +34,7 @@ export const pl: LocaleGuides = {
         {
           q: "Jak przekonwertować wyciąg bankowy z PDF do Excela?",
           a: "Pobierz wyciąg jako PDF z bankowości internetowej i upuść go w SaldoProof. Silnik odtwarza operacje wiersz po wierszu, udowadnia każde saldo i pozwala pobrać plik XLSX z prawdziwymi liczbami i datami oraz osobnym arkuszem weryfikacji.",
+          link: { to: "excel", label: "Zobacz, co zawiera plik Excel" },
         },
         {
           q: "Czy mogę zweryfikować kilka miesięcy naraz?",
@@ -44,6 +47,7 @@ export const pl: LocaleGuides = {
         {
           q: "Czy moje wyciągi są przechowywane?",
           a: "Nie. Pliki PDF są przetwarzane w pamięci i usuwane zaraz po wysłaniu odpowiedzi. Nic nie jest zapisywane na dysku, logowane ani używane do trenowania modeli.",
+          link: { to: "privacy", label: "Przeczytaj politykę prywatności" },
         },
         {
           q: "Czy SaldoProof używa AI lub OCR?",
@@ -52,6 +56,7 @@ export const pl: LocaleGuides = {
         {
           q: "Które banki są obsługiwane?",
           a: "SaldoProof odczytuje cyfrowe wyciągi z kolumnami daty, opisu i kwoty lub obciążeń/uznań, jakich używają polskie banki, takie jak PKO BP, mBank, Pekao czy Santander Bank Polska. Obsługuje formaty 1 250,50 i DD.MM.RRRR. Jeśli nie znajdziemy kolumn, powiemy o tym zamiast zgadywać.",
+          link: { to: "contact", label: "Zapytaj o format swojego banku" },
         },
         {
           q: "Czy można wczytać zeskanowany wyciąg?",
@@ -123,6 +128,7 @@ export const pl: LocaleGuides = {
     },
     {
       key: "csv",
+      updated: "2026-12-22",
       slug: "wyciag-bankowy-pdf-do-csv",
       name: "Wyciąg bankowy z PDF do CSV",
       title: "Wyciąg bankowy z PDF do CSV – gotowy do importu | SaldoProof",
@@ -168,7 +174,7 @@ export const pl: LocaleGuides = {
       faq: [
         {
           q: "Jakiego separatora używa plik CSV?",
-          a: "Średnika i przecinka dziesiętnego, tak jak oczekuje polska wersja Excela i większość europejskich programów księgowych.",
+          a: "Średnika i przecinka dziesiętnego, tak jak oczekuje polska wersja Excela. Niektóre programy księgowe wymagają innego układu, więc przed importem sprawdź, co przyjmuje Twój program.",
         },
         {
           q: "Czy obsługiwane są rachunki walutowe?",
@@ -291,39 +297,52 @@ export const pl: LocaleGuides = {
     },
     {
       key: "software",
+      updated: "2026-12-22",
       slug: "import-wyciagu-do-programu-ksiegowego",
       name: "Import do programu księgowego",
       title: "Import wyciągu bankowego z PDF do programu księgowego | SaldoProof",
       description:
-        "Masz tylko PDF? Zamień wyciąg na sprawdzony plik CSV i zaimportuj go do Comarch Optima, Symfonii, wFirmy, inFaktu lub innego programu.",
+        "Masz tylko PDF? Zamień wyciąg na sprawdzony plik Excel lub CSV i zobacz, jakie formaty przyjmują wFirma, Comarch ERP Optima i Symfonia.",
       eyebrow: "Import do księgowości",
       h1: "Import wyciągu bankowego z PDF do programu księgowego",
-      lead: "Gdy bank nie udostępnia pliku MT940 albo potrzebujesz historii sprzed podłączenia rachunku, masz tylko PDF. SaldoProof zamienia go na sprawdzony plik CSV, który możesz zaimportować przez funkcję importu wyciągów w swoim programie księgowym.",
+      lead: "Gdy bank nie udostępnia pliku MT940 albo potrzebujesz historii sprzed podłączenia rachunku, czasem masz tylko PDF. SaldoProof zamienia go na sprawdzone pliki Excel i CSV. Zobacz, co przyjmują programy księgowe i kiedy lepiej poprosić bank o plik.",
       sections: [
         {
-          h: "Jak to pasuje do Twojej pracy",
+          h: "Jak wygląda plik z SaldoProof",
           p: [
-            "SaldoProof nie łączy się z Twoim programem księgowym i nie musi. Wiele programów, takich jak Comarch ERP Optima, Symfonia, wFirma czy inFakt, pozwala wczytać operacje bankowe z pliku z datą, opisem i kwotą, często z możliwością dopasowania kolumn. SaldoProof przygotowuje ten plik, sprawdzony względem sald z wyciągu.",
+            "SaldoProof nie łączy się z Twoim programem księgowym. Otrzymujesz plik CSV lub Excel z kolumnami Date, Value date, Description, Reference, Debit, Credit, Balance i Row verified. Plik CSV ma średniki, przecinek dziesiętny i daty DD.MM.RRRR.",
+            "Jeśli import wymaga jednej kwoty ze znakiem, otwórz plik Excel, dodaj kolumnę z formułą =F2-E2 i skopiuj ją w dół. Wpływy będą dodatnie, a wypływy ujemne.",
+          ],
+        },
+        {
+          h: "Co przyjmują programy",
+          p: [
+            "Sprawdzono w grudniu 2026. Formaty się zmieniają, więc porównaj z pomocą danego programu.",
+          ],
+          list: [
+            "wFirma: CSV i MT940. Uniwersalny import sam rozpoznaje układ pliku, więc możesz wypróbować plik CSV z SaldoProof.",
+            "Comarch ERP Optima: MT940 oraz płaskie pliki tekstowe (txt, csv) o układzie zgodnym z wybranym formatem wymiany. Plik CSV z SaldoProof może wymagać dopasowania.",
+            "Symfonia Finanse i Księgowość: pliki .txt i .mt940. Import wyciągów nie przewiduje pliku CSV.",
           ],
         },
         {
           h: "Wskazówki do czystego importu",
+          p: [],
           list: [
-            "Sprawdź, jakiego formatu daty oczekuje program, i odpowiednio przypisz kolumnę daty",
-            "Użyj jednej kolumny kwoty ze znakiem albo osobnych kolumn obciążeń i uznań, zależnie od wymagań importu",
-            "Importuj jeden okres naraz i porównaj saldo końcowe z arkuszem weryfikacji",
+            "Jeśli bank udostępnia MT940, użyj tego pliku",
+            "Zacznij od krótkiego okresu i sprawdź, czy daty i znaki kwot są poprawne",
+            "Porównaj saldo końcowe z arkuszem weryfikacji",
             "Zachowaj plik XLSX z arkuszem weryfikacji jako dokumentację",
           ],
-          p: [],
         },
       ],
       steps: {
         h: "Z PDF do ksiąg",
         items: [
           "Przekonwertuj wyciąg w SaldoProof i sprawdź, czy jest zweryfikowany.",
-          "Pobierz plik CSV.",
+          "Pobierz plik CSV lub Excel i w razie potrzeby dopasuj kolumny.",
           "Otwórz import wyciągu bankowego w programie i wybierz plik.",
-          "Przypisz datę, opis i kwotę, a po imporcie sprawdź saldo końcowe.",
+          "Po imporcie sprawdź saldo końcowe.",
         ],
       },
       faq: [

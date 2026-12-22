@@ -19,9 +19,9 @@ export const fr: Dictionary = {
   },
   hero: {
     eyebrow: "Pour les experts-comptables, DAF et équipes finance de toute l’Europe",
-    titleLine1: "Relevés bancaires PDF.",
-    titleLine2: "Vérifiés au centime près.",
-    lead: "SaldoProof lit chaque montant à partir de sa position exacte sur la page, reconstitue les opérations colonne par colonne, puis prouve qu’elles sont justes : chaque solde progressif doit découler de la ligne précédente, et le relevé entier doit tomber juste au centime près. Une extraction déterministe — sans IA, sans approximation, sans chiffre inventé.",
+    titleLine1: "Relevé bancaire PDF en Excel et CSV.",
+    titleLine2: "Vérifié au centime près.",
+    lead: "SaldoProof convertit vos relevés bancaires PDF en fichiers Excel et CSV, puis prouve qu’ils sont justes : chaque solde progressif doit découler de la ligne précédente, et le relevé entier doit tomber juste au centime près. Une extraction déterministe — sans IA, sans approximation, sans chiffre inventé.",
     proofLabel: "Preuve des soldes",
     tolerance: "tolérance < 0,01",
     forEachRow: "∀ ligne i",
@@ -271,6 +271,14 @@ export const fr: Dictionary = {
       blurb: "Pour les cabinets comptables qui gèrent de nombreux clients et entités.",
       features: ["Tout ce qu’offre Pro", "5 utilisateurs", "Support prioritaire pour les nouveaux formats bancaires", "Facturation avec TVA"],
     },
+  },
+  exportPreview: {
+    eyebrow: "Le fichier final",
+    title: "Ce que contient le fichier Excel",
+    lead: "De vrais nombres et de vraies dates, prêts pour vos calculs, et une seconde feuille qui documente la preuve. Voici l’export du relevé d’exemple que vous pouvez charger ci-dessus.",
+    ledger: "Premières lignes de la feuille Ledger",
+    proof: "La feuille Proof",
+    fictional: "Données fictives",
   },
   method: {
     eyebrow: "Comment fonctionne la vérification",

@@ -3,7 +3,7 @@ import { PageAlternates } from "@/components/i18n/PageAlternates";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Footer } from "@/components/site/Footer";
 import { TopBar } from "@/components/site/TopBar";
-import { counterparts, type Guide, getGuides } from "@/content/guides";
+import { counterparts, type FaqItem, type Guide, getGuides, guidePath } from "@/content/guides";
 import { getDictionary } from "@/dictionaries";
 import { LOCALES, type Locale, localePath } from "@/lib/i18n";
 import { breadcrumbs, faqPage, graph, organization, webPage } from "@/lib/schema";
@@ -77,18 +77,33 @@ function GuideCards({ locale, guides }: { locale: Locale; guides: Guide[] }) {
   );
 }
 
-export function Faq({ title, items, id = "faq" }: { title: string; items: { q: string; a: string }[]; id?: string }) {
+function faqHref(locale: Locale, to: NonNullable<FaqItem["link"]>["to"]) {
+  if (to === "contact") return `${base(locale)}/contact`;
+  if (to === "privacy") return `${base(locale)}/legal/privacy`;
+  return guidePath(locale, to);
+}
+
+export function Faq({ locale, title, items, id = "faq" }: { locale: Locale; title: string; items: FaqItem[]; id?: string }) {
   return (
     <section id={id} className="scroll-mt-20">
       <h2 className="text-[24px] font-semibold tracking-[-0.02em] text-ink">{title}</h2>
       <div className="mt-6 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
-        {items.map(({ q, a }) => (
+        {items.map(({ q, a, link }) => (
           <details key={q} className="group px-6 py-1">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[15px] font-medium text-ink [&::-webkit-details-marker]:hidden">
               <h3>{q}</h3>
               <ChevronDown className="h-4 w-4 shrink-0 text-muted transition-transform group-open:rotate-180" aria-hidden />
             </summary>
-            <p className="pb-5 text-[14.5px] leading-relaxed text-ink-soft">{a}</p>
+            <div className="space-y-2 pb-5 text-[14.5px] leading-relaxed text-ink-soft">
+              <p>{a}</p>
+              {link && (
+                <p>
+                  <a href={faqHref(locale, link.to)} className="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">
+                    {link.label}
+                  </a>
+                </p>
+              )}
+            </div>
           </details>
         ))}
       </div>
@@ -207,7 +222,7 @@ export function GuidePage({ locale, guide }: { locale: Locale; guide: Guide }) {
             </section>
           )}
 
-          <Faq title={labels.faqTitle} items={guide.faq} />
+          <Faq locale={locale} title={labels.faqTitle} items={guide.faq} />
 
           <section className="rounded-2xl bg-navy p-8 text-white sm:p-10">
             <h2 className="text-[24px] font-semibold tracking-[-0.02em]">{labels.bottomTitle}</h2>
@@ -262,7 +277,7 @@ export function GuideHub({ locale }: { locale: Locale }) {
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16">
         <GuideCards locale={locale} guides={guides} />
         <div className="mx-auto mt-16 max-w-4xl">
-          <Faq title={ui.homeFaq.title} items={ui.homeFaq.items} />
+          <Faq locale={locale} title={ui.homeFaq.title} items={ui.homeFaq.items} />
         </div>
       </div>
     </Shell>
@@ -276,7 +291,7 @@ export function HomeGuides({ locale }: { locale: Locale }) {
     <section className="border-t border-line bg-surface">
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
         <div className="mx-auto max-w-4xl">
-          <Faq title={ui.homeFaq.title} items={ui.homeFaq.items} />
+          <Faq locale={locale} title={ui.homeFaq.title} items={ui.homeFaq.items} />
         </div>
         <div className="mt-20 flex items-end justify-between gap-4">
           <h2 className="text-[24px] font-semibold tracking-[-0.02em] text-ink">{ui.labels.guides}</h2>

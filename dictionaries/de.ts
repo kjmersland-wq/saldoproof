@@ -19,9 +19,9 @@ export const de: Dictionary = {
   },
   hero: {
     eyebrow: "Für Steuerberater, Buchhalter, CFOs und Finanzteams in ganz Europa",
-    titleLine1: "Kontoauszüge als PDF.",
+    titleLine1: "Kontoauszug von PDF in Excel und CSV.",
     titleLine2: "Mathematisch geprüft.",
-    lead: "SaldoProof liest jeden Betrag anhand seiner exakten Position auf der Seite, baut die Umsatzliste Spalte für Spalte nach und weist anschließend nach, dass sie stimmt: Jeder laufende Saldo muss sich aus der Zeile darüber ergeben, und der gesamte Auszug muss auf den Cent aufgehen. Deterministische Extraktion – keine KI, keine Schätzungen, keine erfundenen Zahlen.",
+    lead: "SaldoProof wandelt Kontoauszüge im PDF-Format in Excel- und CSV-Dateien um und weist nach, dass sie stimmen: Jeder laufende Saldo muss sich aus der Zeile darüber ergeben, und der gesamte Auszug muss auf den Cent aufgehen. Deterministische Extraktion – keine KI, keine Schätzungen, keine erfundenen Zahlen.",
     proofLabel: "Saldonachweis",
     tolerance: "Toleranz < 0,01",
     forEachRow: "∀ Zeile i",
@@ -271,6 +271,14 @@ export const de: Dictionary = {
       blurb: "Für Steuerkanzleien und Buchhaltungsbüros mit vielen Mandanten.",
       features: ["Alles aus Pro", "5 Arbeitsplätze", "Bevorzugter Support für neue Bankformate", "Rechnung mit ausgewiesener USt."],
     },
+  },
+  exportPreview: {
+    eyebrow: "Die fertige Datei",
+    title: "Das steht in der Excel-Datei",
+    lead: "Echte Zahlen und Datumswerte, mit denen Sie rechnen können, und ein zweites Blatt, das den Nachweis dokumentiert. Das ist der Export des Beispielauszugs, den Sie oben laden können.",
+    ledger: "Die ersten Zeilen des Blatts Ledger",
+    proof: "Das Blatt Proof",
+    fictional: "Fiktive Daten",
   },
   method: {
     eyebrow: "So funktioniert die Prüfung",

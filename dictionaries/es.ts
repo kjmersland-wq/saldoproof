@@ -19,9 +19,9 @@ export const es: Dictionary = {
   },
   hero: {
     eyebrow: "Para asesores contables, directores financieros y equipos de finanzas de toda Europa",
-    titleLine1: "Extractos bancarios en PDF.",
-    titleLine2: "Verificados al céntimo.",
-    lead: "SaldoProof lee cada importe a partir de su posición exacta en la página, reconstruye los movimientos columna a columna y después demuestra que cuadran: cada saldo debe derivarse del de la fila anterior y el extracto completo debe cuadrar al céntimo. Extracción determinista: sin IA, sin suposiciones, sin cifras inventadas.",
+    titleLine1: "Extracto bancario de PDF a Excel y CSV.",
+    titleLine2: "Verificado al céntimo.",
+    lead: "SaldoProof convierte extractos bancarios en PDF en archivos Excel y CSV, y después demuestra que cuadran: cada saldo debe derivarse del de la fila anterior y el extracto completo debe cuadrar al céntimo. Extracción determinista: sin IA, sin suposiciones, sin cifras inventadas.",
     proofLabel: "Prueba de saldos",
     tolerance: "tolerancia < 0,01",
     forEachRow: "∀ fila i",
@@ -271,6 +271,14 @@ export const es: Dictionary = {
       blurb: "Para asesorías y despachos que gestionan muchos clientes y sociedades.",
       features: ["Todo lo de Pro", "5 usuarios", "Soporte prioritario para nuevos formatos bancarios", "Factura con IVA"],
     },
+  },
+  exportPreview: {
+    eyebrow: "El archivo final",
+    title: "Qué incluye el archivo Excel",
+    lead: "Números y fechas reales con los que puedes calcular, y una segunda hoja que documenta la prueba. Es la exportación del extracto de ejemplo que puedes cargar arriba.",
+    ledger: "Primeras filas de la hoja Ledger",
+    proof: "La hoja Proof",
+    fictional: "Datos ficticios",
   },
   method: {
     eyebrow: "Cómo funciona la verificación",

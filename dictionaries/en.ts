@@ -22,9 +22,9 @@ export const en = {
   },
   hero: {
     eyebrow: "For accountants, CFOs and finance teams across Europe",
-    titleLine1: "Bank Statement PDFs.",
+    titleLine1: "Bank Statement PDF to Excel and CSV.",
     titleLine2: "Mathematically Verified.",
-    lead: "SaldoProof reads every figure by its exact position on the page, rebuilds the ledger column by column, then proves it: each running balance must follow from the one above, and the statement must close to the cent. Deterministic extraction — no AI, no guesswork, no invented numbers.",
+    lead: "SaldoProof turns bank statement PDFs into Excel and CSV files, then proves them: each running balance must follow from the one above, and the statement must close to the cent. Deterministic extraction — no AI, no guesswork, no invented numbers.",
     proofLabel: "Balance proof",
     tolerance: "tolerance < 0.01",
     forEachRow: "∀ row i",
@@ -274,6 +274,14 @@ export const en = {
       blurb: "For bureaus handling many clients and entities.",
       features: ["Everything in Pro", "5 seats", "Priority support for new bank layouts", "Invoice billing with EU VAT"],
     },
+  },
+  exportPreview: {
+    eyebrow: "The finished file",
+    title: "What you get in the Excel file",
+    lead: "Real numbers and dates you can calculate with, and a second sheet that documents the proof. This is the export of the sample statement you can load above.",
+    ledger: "First rows of the Ledger sheet",
+    proof: "The Proof sheet",
+    fictional: "Fictional data",
   },
   method: {
     eyebrow: "How verification works",

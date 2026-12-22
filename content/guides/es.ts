@@ -19,6 +19,8 @@ export const es: LocaleGuides = {
       ctaNote: "Sin crear cuenta. El PDF se procesa en memoria y nunca se guarda.",
       faqTitle: "Preguntas frecuentes",
       related: "Más guías",
+      checkLink: "Comprobar si un extracto cuadra",
+      accountantsLink: "Cómo usan SaldoProof las asesorías",
       proofTitle: "La comprobación de SaldoProof",
       proofBody:
         "Cada saldo debe derivarse de la fila anterior y el extracto completo debe cuadrar: saldo inicial + abonos − cargos = saldo final, al céntimo. Si una sola cifra se lee mal, la fila queda marcada.",
@@ -32,6 +34,7 @@ export const es: LocaleGuides = {
         {
           q: "¿Cómo convierto un extracto bancario en PDF a Excel?",
           a: "Descarga el extracto en PDF desde tu banca online y arrástralo a SaldoProof. El motor reconstruye los movimientos fila a fila, demuestra cada saldo y te permite descargar un archivo XLSX con números y fechas reales, además de una hoja de verificación.",
+          link: { to: "excel", label: "Ver qué contiene el archivo Excel" },
         },
         {
           q: "¿Puedo verificar varios meses a la vez?",
@@ -44,6 +47,7 @@ export const es: LocaleGuides = {
         {
           q: "¿Se guardan mis extractos?",
           a: "No. Los PDF se procesan en memoria y se descartan en cuanto se envía la respuesta. No se escribe nada en disco, no se registra ni se usa para entrenar modelos.",
+          link: { to: "privacy", label: "Leer la política de privacidad" },
         },
         {
           q: "¿SaldoProof usa IA u OCR?",
@@ -52,6 +56,7 @@ export const es: LocaleGuides = {
         {
           q: "¿Qué bancos son compatibles?",
           a: "SaldoProof lee extractos digitales con columnas de fecha, concepto e importe o cargo/abono, como los de Santander, BBVA, CaixaBank o Sabadell. Reconoce formatos como 1.250,50 y DD/MM/AAAA. Si no encontramos las columnas, te lo decimos en lugar de adivinar.",
+          link: { to: "contact", label: "Preguntar por el formato de tu banco" },
         },
         {
           q: "¿Puede leer extractos escaneados?",
@@ -123,6 +128,7 @@ export const es: LocaleGuides = {
     },
     {
       key: "csv",
+      updated: "2026-12-22",
       slug: "extracto-bancario-pdf-a-csv",
       name: "Extracto bancario de PDF a CSV",
       title: "Extracto bancario PDF a CSV, listo para importar | SaldoProof",
@@ -168,7 +174,7 @@ export const es: LocaleGuides = {
       faq: [
         {
           q: "¿Qué separador usa el CSV?",
-          a: "Punto y coma con coma decimal, como esperan Excel en español y la mayoría de programas de contabilidad europeos.",
+          a: "Punto y coma con coma decimal, como espera Excel en español. Algunos programas de contabilidad exigen otra estructura, así que comprueba qué acepta el tuyo antes de importar.",
         },
         {
           q: "¿Se admiten cuentas en divisa?",
@@ -291,39 +297,52 @@ export const es: LocaleGuides = {
     },
     {
       key: "software",
+      updated: "2026-12-22",
       slug: "importar-extracto-programa-contabilidad",
-      name: "Importar en a3, Holded o Contasol",
+      name: "Importar en Contasol, Holded o a3",
       title: "Importar un extracto bancario PDF en tu contabilidad | SaldoProof",
       description:
-        "¿Sin Norma 43 ni conexión bancaria? Convierte el extracto PDF en un CSV verificado e impórtalo en a3, Holded, Contasol, Sage o cualquier programa con importación CSV.",
+        "¿Solo tienes el extracto en PDF? Conviértelo en un Excel o CSV verificado y mira qué columnas necesitan Contasol y Holded, y cuándo usar Norma 43.",
       eyebrow: "Importación contable",
-      h1: "Importa un extracto bancario en PDF en a3, Holded o Contasol",
-      lead: "Cuando no tienes el fichero Norma 43 ni conexión bancaria, o necesitas movimientos anteriores, el PDF es todo lo que hay. SaldoProof lo convierte en un CSV verificado que puedes importar con la función de importación de extractos de tu programa de contabilidad.",
+      h1: "Importa un extracto bancario en PDF en tu programa de contabilidad",
+      lead: "Cuando no tienes el fichero Norma 43 ni conexión bancaria, o necesitas movimientos anteriores, a veces solo queda el PDF. SaldoProof lo convierte en archivos Excel y CSV verificados. Aquí ves qué aceptan los programas y qué debes adaptar antes de importar.",
       sections: [
         {
-          h: "Cómo encaja en tu trabajo",
+          h: "Cómo es el archivo de SaldoProof",
           p: [
-            "SaldoProof no se conecta a tu programa de contabilidad y no le hace falta. Muchos programas, como a3, Holded, Contasol o Sage, permiten importar movimientos bancarios desde un archivo con fecha, concepto e importe, normalmente asignando las columnas. SaldoProof genera ese archivo, verificado frente a los saldos del extracto.",
+            "SaldoProof no se conecta a tu programa de contabilidad. Obtienes un CSV o Excel con las columnas Date, Value date, Description, Reference, Debit, Credit, Balance y Row verified. El CSV usa punto y coma, coma decimal y fechas DD.MM.AAAA.",
+            "Si la importación pide un solo importe con signo, abre el archivo Excel, añade una columna con la fórmula =F2-E2 y cópiala hacia abajo. Los abonos quedan en positivo y los cargos en negativo.",
+          ],
+        },
+        {
+          h: "Qué aceptan los programas",
+          p: [
+            "Comprobado en diciembre de 2026. Los formatos cambian, así que compáralos con la ayuda de tu programa.",
+          ],
+          list: [
+            "Contasol: Norma 43, Excel u ODS. El Excel lleva cinco columnas: fecha de operación, fecha de valor, concepto, documento e importe. Las cuatro primeras coinciden con el archivo de SaldoProof; el importe se calcula con la fórmula anterior.",
+            "Holded: admite archivos CSV y Excel con fecha, concepto e importe. Compara tu archivo con la plantilla de Holded antes de subirlo.",
+            "a3: no hemos confirmado qué archivos de Excel o CSV admite cada versión. Si el banco te da el fichero Norma 43, úsalo.",
           ],
         },
         {
           h: "Consejos para una importación limpia",
-          list: [
-            "Comprueba qué formato de fecha espera el programa y asigna la columna de fecha en consecuencia",
-            "Usa una columna de importe con signo o columnas separadas de cargo y abono, según pida la importación",
-            "Importa un periodo cada vez y compara el saldo final con la hoja de verificación",
-            "Guarda el XLSX con la hoja de verificación como justificante",
-          ],
           p: [],
+          list: [
+            "Elimina las columnas que la importación no pide, como Balance y Row verified",
+            "Empieza con un periodo corto y revisa fechas y signos",
+            "Compara el saldo final con la hoja de verificación",
+            "Guarda el XLSX original con la hoja de verificación como justificante",
+          ],
         },
       ],
       steps: {
         h: "Del PDF a la contabilidad",
         items: [
           "Convierte el extracto en SaldoProof y comprueba que está verificado.",
-          "Descarga el archivo CSV.",
-          "Abre la importación de extractos o movimientos bancarios de tu programa y elige el archivo.",
-          "Asigna fecha, concepto e importe y, tras importar, comprueba el saldo final.",
+          "Descarga el archivo Excel y ordena las columnas que pide tu programa.",
+          "Abre la importación de extractos o movimientos bancarios y elige el archivo.",
+          "Tras importar, comprueba el saldo final.",
         ],
       },
       faq: [

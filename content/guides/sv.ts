@@ -19,6 +19,8 @@ export const sv: LocaleGuides = {
       ctaNote: "Inget konto behövs. PDF:en bearbetas i minnet och sparas aldrig.",
       faqTitle: "Vanliga frågor",
       related: "Fler guider",
+      checkLink: "Kontrollera om ett kontoutdrag stämmer",
+      accountantsLink: "Så använder redovisningskonsulter SaldoProof",
       proofTitle: "SaldoProof-kontrollen",
       proofBody:
         "Varje löpande saldo måste följa av raden ovanför, och hela utdraget måste gå ihop: ingående saldo + insättningar − uttag = utgående saldo, på öret. Läses en siffra fel flaggas raden.",
@@ -32,6 +34,7 @@ export const sv: LocaleGuides = {
         {
           q: "Hur gör jag om ett kontoutdrag från PDF till Excel?",
           a: "Ladda ner kontoutdraget som PDF från internetbanken och släpp det i SaldoProof. Motorn bygger upp transaktionerna rad för rad, bevisar varje saldo och låter dig ladda ner en XLSX-fil med riktiga tal och datum, plus ett eget verifieringsblad.",
+          link: { to: "excel", label: "Se vad Excel-filen innehåller" },
         },
         {
           q: "Kan jag verifiera flera månader samtidigt?",
@@ -44,6 +47,7 @@ export const sv: LocaleGuides = {
         {
           q: "Sparas mina kontoutdrag?",
           a: "Nej. PDF-filerna bearbetas i minnet och kastas så snart svaret har skickats. Ingenting skrivs till disk, loggas eller används för att träna modeller.",
+          link: { to: "privacy", label: "Läs integritetspolicyn" },
         },
         {
           q: "Använder SaldoProof AI eller OCR?",
@@ -52,6 +56,7 @@ export const sv: LocaleGuides = {
         {
           q: "Vilka banker stöds?",
           a: "SaldoProof läser digitala kontoutdrag med kolumner för datum, text och belopp eller insättning/uttag, som svenska banker som Handelsbanken, Swedbank, SEB och Nordea använder. Format som 1 250,50 och ÅÅÅÅ-MM-DD hanteras. Hittar vi inte kolumnerna säger vi det i stället för att gissa.",
+          link: { to: "contact", label: "Fråga om din banks format" },
         },
         {
           q: "Kan den läsa skannade kontoutdrag?",
@@ -123,6 +128,7 @@ export const sv: LocaleGuides = {
     },
     {
       key: "csv",
+      updated: "2026-12-22",
       slug: "kontoutdrag-pdf-till-csv",
       name: "Kontoutdrag från PDF till CSV",
       title: "Kontoutdrag från PDF till CSV – redo för import | SaldoProof",
@@ -168,7 +174,7 @@ export const sv: LocaleGuides = {
       faq: [
         {
           q: "Vilken avgränsare använder CSV-filen?",
-          a: "Semikolon och decimalkomma, som svensk Excel och de flesta nordiska bokföringsprogram förväntar sig.",
+          a: "Semikolon och decimalkomma, som svensk Excel förväntar sig. Vissa bokföringsprogram kräver ett annat upplägg, så kontrollera vad ditt program godtar före importen.",
         },
         {
           q: "Kan jag konvertera konton i utländsk valuta?",
@@ -291,39 +297,52 @@ export const sv: LocaleGuides = {
     },
     {
       key: "software",
+      updated: "2026-12-22",
       slug: "importera-kontoutdrag-fortnox-visma",
       name: "Import i Fortnox, Visma och Bokio",
       title: "Importera kontoutdrag från PDF i Fortnox och Visma | SaldoProof",
       description:
-        "Saknas bankkoppling? Gör om kontoutdraget från PDF till en kontrollerad CSV och importera det i Fortnox, Visma eEkonomi, Bokio eller annat program.",
+        "Bara kontoutdraget som PDF? Gör om det till en kontrollerad Excel- eller CSV-fil och se vilka kolumner Fortnox, Visma eEkonomi och Bokio behöver.",
       eyebrow: "Import i bokföringen",
       h1: "Importera kontoutdrag från PDF i Fortnox, Visma och Bokio",
-      lead: "När ett konto saknar bankkoppling, eller du behöver historik från innan kopplingen sattes upp, är PDF:en allt du har. SaldoProof gör om den till en kontrollerad CSV-fil som du kan importera med bokföringsprogrammets egen import av kontoutdrag.",
+      lead: "När ett konto saknar bankkoppling, eller du behöver historik från innan kopplingen sattes upp, är PDF:en kanske allt du har. SaldoProof gör om den till kontrollerade Excel- och CSV-filer. Här ser du vad programmen förväntar sig och vad du behöver anpassa före importen.",
       sections: [
         {
-          h: "Så passar det in i arbetsflödet",
+          h: "Så ser filen från SaldoProof ut",
           p: [
-            "SaldoProof kopplar inte upp sig mot ditt bokföringsprogram, och behöver inte det. Många program, som Fortnox, Visma eEkonomi och Bokio, kan läsa in banktransaktioner från en fil med datum, text och belopp. SaldoProof skapar den filen, kontrollerad mot utdragets egna saldon.",
+            "SaldoProof kopplar inte upp sig mot ditt bokföringsprogram. Du får en CSV- eller Excel-fil med kolumnerna Date, Value date, Description, Reference, Debit, Credit, Balance och Row verified. CSV-filen har semikolon, decimalkomma och datum som DD.MM.ÅÅÅÅ.",
+            "Fortnox, Visma och Bokio vill ha ett belopp med tecken i stället för separata kolumner. Öppna Excel-filen, lägg till en kolumn med formeln =F2-E2 och kopiera den nedåt. Insättningar blir positiva och uttag negativa.",
+          ],
+        },
+        {
+          h: "Det här förväntar sig programmen",
+          p: [
+            "Kontrollerat i december 2026. Format ändras, så jämför med programmets egen hjälpsida.",
+          ],
+          list: [
+            "Fortnox: läser bankernas egna filformat. För flera banker klistrar du in uppgifterna i Fortnox exempelfil med kolumner för datum, beskrivning och belopp. Bara konton i SEK stöds.",
+            "Visma eEkonomi (nu Spiris Bokföring): CSV med datum, till exempel ÅÅÅÅ-MM-DD, referens och ett belopp där uttag har minustecken.",
+            "Bokio: klistra in rader från Excel med kolumnerna Datum, Meddelande och Belopp. Datum ska vara ÅÅÅÅ-MM-DD och tusentalsavgränsaren avstängd.",
           ],
         },
         {
           h: "Tips för en ren import",
-          list: [
-            "Kontrollera vilket datumformat programmet förväntar sig och koppla datumkolumnen rätt",
-            "Använd antingen en beloppskolumn med tecken eller separata kolumner för uttag och insättning, som importen kräver",
-            "Importera en period i taget och jämför utgående saldo med verifieringsbladet",
-            "Spara XLSX-filen med verifieringsbladet som dokumentation",
-          ],
           p: [],
+          list: [
+            "Ändra datumkolumnen till ÅÅÅÅ-MM-DD i Excel",
+            "Ta bort kolumner som importen inte frågar efter, till exempel Balance och Row verified",
+            "Börja med en kort period och jämför utgående saldo med verifieringsbladet",
+            "Spara den ursprungliga XLSX-filen med verifieringsbladet som dokumentation",
+          ],
         },
       ],
       steps: {
         h: "Från PDF till bokföringen",
         items: [
           "Konvertera utdraget i SaldoProof och kontrollera att det är verifierat.",
-          "Ladda ner CSV-filen.",
-          "Öppna importen av kontoutdrag eller banktransaktioner i programmet och välj filen.",
-          "Koppla datum, text och belopp, och kontrollera utgående saldo efter importen.",
+          "Ladda ner Excel-filen och gör en kolumn med belopp och tecken.",
+          "Anpassa datum och kolumner till programmet och importera eller klistra in raderna.",
+          "Kontrollera utgående saldo efter importen.",
         ],
       },
       faq: [
@@ -332,8 +351,8 @@ export const sv: LocaleGuides = {
           a: "Nej. Du laddar ner en CSV- eller XLSX-fil och använder programmets egen import. Då slipper du ge tredje part åtkomst till bokföringen.",
         },
         {
-          q: "Måste jag redigera CSV-filen först?",
-          a: "Oftast behöver du bara koppla kolumnerna i importdialogen. Själva datan är redan städad och kontrollerad.",
+          q: "Måste jag redigera filen först?",
+          a: "Ja, för Fortnox, Visma eEkonomi och Bokio behöver du ett belopp med tecken och rätt datumformat. Själva siffrorna är redan kontrollerade, så du ändrar bara upplägget.",
         },
       ],
     },

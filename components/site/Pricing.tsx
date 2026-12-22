@@ -1,4 +1,5 @@
 import { Check } from "lucide-react";
+import { getGuides, guidePath } from "@/content/guides";
 import type { Dictionary } from "@/dictionaries/en";
 import { PRICES } from "@/lib/checkout";
 import { type Locale, localePath } from "@/lib/i18n";
@@ -54,6 +55,14 @@ export function Pricing({ locale, dict }: { locale: Locale; dict: Dictionary }) 
                     </li>
                   ))}
                 </ul>
+                {tier.id === "firm" && (
+                  <a
+                    href={guidePath(locale, "accountants")}
+                    className="mt-5 text-[13px] font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink"
+                  >
+                    {getGuides(locale).ui.labels.accountantsLink}
+                  </a>
+                )}
                 {tier.id === "free" ? (
                   <a
                     href={`${localePath(locale)}#verify`}

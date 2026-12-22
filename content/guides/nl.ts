@@ -7,7 +7,7 @@ export const nl: LocaleGuides = {
       name: "Gidsen",
       title: "Gidsen: bankafschrift naar Excel, CSV en boekhouding | SaldoProof",
       description:
-        "Gidsen voor boekhouders, accountants en financiële teams: bankafschriften van PDF naar Excel en CSV, importeren in Exact of Moneybird en saldi controleren.",
+        "Gidsen voor boekhouders, accountants en financiële teams: bankafschriften van PDF naar Excel en CSV, importeren in je boekhoudpakket en saldi controleren.",
       h1: "Gidsen: bankafschriften, Excel en geverifieerde cijfers",
       lead: "Praktische gidsen voor boekhouders, accountants en financiële afdelingen die de transacties van een bankafschrift in een spreadsheet of boekhoudpakket nodig hebben, zonder overtypen en zonder gissen.",
     },
@@ -19,6 +19,8 @@ export const nl: LocaleGuides = {
       ctaNote: "Geen account nodig. De pdf wordt in het geheugen verwerkt en nooit opgeslagen.",
       faqTitle: "Veelgestelde vragen",
       related: "Meer gidsen",
+      checkLink: "Controleer of een afschrift klopt",
+      accountantsLink: "Zo gebruiken boekhouders SaldoProof",
       proofTitle: "De SaldoProof-controle",
       proofBody:
         "Elk lopend saldo moet volgen uit de regel erboven, en het hele afschrift moet sluiten: beginsaldo + bij − af = eindsaldo, tot op de cent. Wordt één cijfer verkeerd gelezen, dan wordt de regel gemarkeerd.",
@@ -32,6 +34,7 @@ export const nl: LocaleGuides = {
         {
           q: "Hoe zet ik een bankafschrift van pdf om naar Excel?",
           a: "Download het afschrift als pdf uit je internetbankieren en sleep het in SaldoProof. De engine bouwt de transacties regel voor regel op, bewijst elk saldo en laat je een XLSX-bestand downloaden met echte getallen en datums, plus een apart verificatieblad.",
+          link: { to: "excel", label: "Bekijk wat er in het Excel-bestand staat" },
         },
         {
           q: "Kan ik meerdere maanden tegelijk controleren?",
@@ -44,6 +47,7 @@ export const nl: LocaleGuides = {
         {
           q: "Worden mijn afschriften opgeslagen?",
           a: "Nee. Pdf’s worden in het geheugen verwerkt en verwijderd zodra het antwoord is verstuurd. Er wordt niets naar schijf geschreven, gelogd of gebruikt om modellen te trainen.",
+          link: { to: "privacy", label: "Lees de privacyverklaring" },
         },
         {
           q: "Gebruikt SaldoProof AI of OCR?",
@@ -52,6 +56,7 @@ export const nl: LocaleGuides = {
         {
           q: "Welke banken worden ondersteund?",
           a: "SaldoProof leest digitale afschriften met kolommen voor datum, omschrijving en bedrag of af/bij, zoals die van ING, Rabobank, ABN AMRO en de Volksbank. Formaten als 1.250,50 en DD-MM-JJJJ worden herkend. Vinden we de kolommen niet, dan zeggen we dat in plaats van te gokken.",
+          link: { to: "contact", label: "Vraag naar het formaat van je bank" },
         },
         {
           q: "Kan het gescande afschriften lezen?",
@@ -123,6 +128,7 @@ export const nl: LocaleGuides = {
     },
     {
       key: "csv",
+      updated: "2026-12-22",
       slug: "bankafschrift-pdf-naar-csv",
       name: "Bankafschrift van pdf naar CSV",
       title: "Bankafschrift pdf naar CSV, klaar voor import | SaldoProof",
@@ -168,7 +174,7 @@ export const nl: LocaleGuides = {
       faq: [
         {
           q: "Welk scheidingsteken gebruikt de CSV?",
-          a: "Een puntkomma met decimale komma, zoals Nederlandse Excel en de meeste Europese boekhoudpakketten verwachten.",
+          a: "Een puntkomma met decimale komma, zoals Nederlandse Excel verwacht. Sommige boekhoudpakketten vragen een andere indeling, dus controleer vóór de import wat jouw pakket accepteert.",
         },
         {
           q: "Worden rekeningen in vreemde valuta ondersteund?",
@@ -291,49 +297,72 @@ export const nl: LocaleGuides = {
     },
     {
       key: "software",
+      updated: "2026-12-22",
       slug: "bankafschrift-importeren-exact-moneybird",
-      name: "Importeren in Exact, Moneybird en e-Boekhouden",
-      title: "Pdf-bankafschrift importeren in Exact of Moneybird | SaldoProof",
+      name: "Bankafschriften importeren in Exact Online",
+      title: "Bankafschriften importeren in Exact Online | SaldoProof",
       description:
-        "Geen bankkoppeling of MT940? Zet het pdf-afschrift om naar een gecontroleerde CSV en importeer het in Exact Online, Moneybird, e-Boekhouden.nl of Twinfield.",
+        "Bankafschriften importeren in Exact Online gaat met MT940 of CAMT.053, niet met CSV of pdf. Lees wat je doet als je bank alleen een pdf geeft.",
       eyebrow: "Importeren in de boekhouding",
-      h1: "Pdf-bankafschriften importeren in Exact, Moneybird en e-Boekhouden",
-      lead: "Als een rekening geen bankkoppeling heeft, of je transacties van vóór de koppeling nodig hebt, is de pdf alles wat je hebt. SaldoProof maakt er een gecontroleerd CSV-bestand van dat je met de importfunctie voor bankafschriften van je boekhoudpakket kunt inlezen.",
+      h1: "Bankafschriften importeren in Exact Online, Twinfield en Moneybird",
+      lead: "Exact Online leest bankafschriften in als MT940 of CAMT.053. Een pdf of CSV werkt daar niet. Hieronder lees je welk bestand je nodig hebt, wat andere pakketten accepteren en wat je kunt doen als je alleen een pdf hebt.",
       sections: [
         {
-          h: "Zo past het in je werk",
+          h: "Bankafschriften importeren in Exact Online",
           p: [
-            "SaldoProof maakt geen verbinding met je boekhoudpakket en hoeft dat ook niet. Veel pakketten, zoals Exact Online, Moneybird, e-Boekhouden.nl en Twinfield, kunnen banktransacties inlezen uit een bestand met datum, omschrijving en bedrag, meestal met vrij te koppelen kolommen. SaldoProof maakt dat bestand, gecontroleerd tegen de saldi van het afschrift.",
+            "Download in je internetbankieren een MT940- of CAMT.053-bestand voor de juiste rekening en periode. Dat bestand importeer je in Exact Online bij de bankafschriften. Controleer eerst of Exact jouw bank en formaat ondersteunt.",
+          ],
+          list: [
+            "Het IBAN en de valuta in het bestand moeten overeenkomen met het bankdagboek",
+            "Het bestand mag niet meer dan één kalenderjaar beslaan",
+            "De periodes moeten in je administratie bestaan",
+            "Vergelijk na de import het eindsaldo met het afschrift",
           ],
         },
         {
-          h: "Tips voor een schone import",
-          list: [
-            "Controleer welk datumformaat het pakket verwacht en koppel de datumkolom daarop",
-            "Gebruik één bedragkolom met teken of aparte kolommen voor af en bij, afhankelijk van wat de import vraagt",
-            "Importeer één periode tegelijk en vergelijk het eindsaldo met het verificatieblad",
-            "Bewaar het XLSX-bestand met het verificatieblad als onderbouwing",
+          h: "Wat andere pakketten accepteren",
+          p: [
+            "Gecontroleerd in december 2026. Formaten veranderen, dus vergelijk met de hulppagina van je pakket.",
           ],
-          p: [],
+          list: [
+            "Moneybird: MT940 of CAMT.053 van de bank. CSV wordt niet ondersteund.",
+            "Twinfield: MT940, CAMT.053, CSV en XML. Voor een CSV maak je een eigen importsjabloon, dus daar kun je het bestand van SaldoProof voor gebruiken.",
+            "e-Boekhouden.nl: raadt MT940 aan en noemt ook .csv. Controleer welke kolommen de import verwacht.",
+          ],
+        },
+        {
+          h: "Als je alleen een pdf hebt",
+          p: [
+            "Vraag je bank eerst om een MT940- of CAMT.053-bestand, ook voor een oudere periode of een opgeheven rekening. Lukt dat niet, dan zet SaldoProof de pdf om naar Excel en CSV en controleert het elk saldo. SaldoProof maakt zelf geen MT940 of CAMT.053, dus het bestand kan niet rechtstreeks in Exact Online of Moneybird.",
+            "Je gebruikt het Excel-bestand dan als gecontroleerde basis om de transacties handmatig te boeken, met het verificatieblad als onderbouwing. Heb je één bedrag met teken nodig, voeg dan in Excel een kolom toe met de formule =F2-E2: bij wordt positief, af negatief.",
+          ],
         },
       ],
       steps: {
         h: "Van pdf naar de boekhouding",
         items: [
-          "Zet het afschrift om in SaldoProof en controleer dat het geverifieerd is.",
-          "Download het CSV-bestand.",
-          "Open de import van bankafschriften of banktransacties in je pakket en kies het bestand.",
-          "Koppel datum, omschrijving en bedrag, en controleer na de import het eindsaldo.",
+          "Vraag bij je bank na of er een MT940- of CAMT.053-bestand is. Zo ja, gebruik dat.",
+          "Zo nee, zet de pdf om in SaldoProof en controleer dat het afschrift geverifieerd is.",
+          "Download het Excel- of CSV-bestand en boek of importeer de transacties op de manier die je pakket ondersteunt.",
+          "Vergelijk het eindsaldo in je boekhouding met het verificatieblad.",
         ],
       },
       faq: [
         {
-          q: "Heeft SaldoProof een directe koppeling met Exact of Moneybird?",
-          a: "Nee. Je downloadt een CSV- of XLSX-bestand en gebruikt de import van je pakket. Zo geef je geen derde partij toegang tot je boekhouding.",
+          q: "Kan ik een CSV-bestand importeren in Exact Online?",
+          a: "Niet als bankafschrift. Daarvoor heb je MT940 of CAMT.053 nodig.",
+        },
+        {
+          q: "Kan ik afschriften van KBC, BNP Paribas, Belfius of Argenta importeren in Exact Online?",
+          a: "Dat hangt af van het bestand dat je bank levert. Kijk in je internetbankieren of je MT940 of CAMT.053 kunt exporteren en controleer in Exact of jouw bank wordt ondersteund. Hetzelfde geldt voor buitenlandse banken en betaaldiensten.",
         },
         {
           q: "Maakt SaldoProof MT940- of CAMT.053-bestanden?",
-          a: "Nee, SaldoProof exporteert CSV en XLSX. Accepteert je pakket alleen MT940 of CAMT.053, laat ons dan weten welk formaat je nodig hebt.",
+          a: "Nee, SaldoProof exporteert CSV en XLSX. Laat ons weten welk formaat je nodig hebt.",
+        },
+        {
+          q: "Heeft SaldoProof een directe koppeling met Exact of Moneybird?",
+          a: "Nee. Je downloadt een bestand en geeft dus geen derde partij toegang tot je boekhouding.",
         },
       ],
     },
