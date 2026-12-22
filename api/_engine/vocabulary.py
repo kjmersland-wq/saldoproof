@@ -31,17 +31,17 @@ _RAW_COLUMNS: dict[str, list[str]] = {
         "bokføringsdato", "transaksjonsdato", "datum", "bokföringsdag", "bokföringsdatum",
         "transaktionsdag", "transaktionsdatum", "buchungstag", "buchungsdatum", "data",
         "data operacji", "data księgowania", "date opération", "date operation", "päivämäärä",
-        "kirjauspäivä", "boekdatum", "bogføringsdato", "fecha", "fecha operación", "fecha contable", "f operación",
+        "kirjauspäivä", "boekdatum", "boekingsdatum", "datum verrichting", "date comptable", "bogføringsdato", "fecha", "fecha operación", "fecha contable", "f operación",
     ],
     "value_date": [
         "value date", "valuedate", "rentedato", "valør", "valuta", "valutadag", "valutadatum",
-        "wertstellung", "valuta datum", "data waluty", "date valeur", "arvopäivä", "rentedag", "fecha valor", "f valor",
+        "wertstellung", "valuta datum", "data waluty", "date valeur", "rentedatum", "date de valeur", "arvopäivä", "rentedag", "fecha valor", "f valor",
     ],
     "description": [
         "description", "details", "transaction details", "narrative", "particulars", "beskrivelse",
         "tekst", "forklaring", "transaksjon", "text", "beskrivning", "transaktion", "specifikation",
         "verwendungszweck", "buchungstext", "vorgang", "opis", "opis operacji", "tytuł", "tytul",
-        "libellé", "libelle", "omschrijving", "selite", "posteringstekst", "concepto", "descripción", "movimiento",
+        "libellé", "libelle", "omschrijving", "naam omschrijving", "omschrijving verrichting", "mededeling", "communication", "selite", "posteringstekst", "concepto", "descripción", "movimiento",
     ],
     "reference": [
         "reference", "ref", "ref no", "ref nr", "nr ref", "referanse", "arkivref", "arkivreferanse",
@@ -51,13 +51,13 @@ _RAW_COLUMNS: dict[str, list[str]] = {
     "debit": [
         "debit", "debits", "withdrawal", "withdrawals", "paid out", "money out", "out", "debet",
         "ut", "ut av konto", "uttak", "belastning", "uttag", "utbetalning", "soll", "lastschrift",
-        "belastungen", "obciążenia", "obciążenie", "wypływ", "wypływy", "débit", "af", "nosto",
+        "belastungen", "obciążenia", "obciążenie", "wypływ", "wypływy", "débit", "af", "bedrag af", "nosto",
         "hævet", "cargo", "cargos", "debe",
     ],
     "credit": [
         "credit", "credits", "deposit", "deposits", "paid in", "money in", "in", "kredit",
         "inn", "inn på konto", "innskudd", "insättning", "inbetalning", "haben", "gutschrift",
-        "gutschriften", "uznania", "uznanie", "wpływ", "wpływy", "crédit", "bij", "pano",
+        "gutschriften", "uznania", "uznanie", "wpływ", "wpływy", "crédit", "bij", "bedrag bij", "pano",
         "indsat", "abono", "abonos", "haber",
     ],
     "amount": [
@@ -82,12 +82,12 @@ _OPENING = [
     "opening balance", "balance at start", "start balance", "inngående saldo", "ingående saldo",
     "ingående balans", "startsaldo", "saldo fra forrige", "saldo forrige utskrift", "alter kontostand",
     "anfangssaldo", "alter saldo", "saldo początkowe", "saldo otwarcia", "solde initial",
-    "solde précédent", "beginsaldo", "alkusaldo", "primo saldo", "indgående saldo", "saldo inicial", "saldo anterior",
+    "solde précédent", "beginsaldo", "vorig saldo", "oud saldo", "ancien solde", "alkusaldo", "primo saldo", "indgående saldo", "saldo inicial", "saldo anterior",
 ]
 _CLOSING = [
     "closing balance", "balance at end", "end balance", "utgående saldo", "utgående balans",
     "slutsaldo", "neuer kontostand", "endsaldo", "neuer saldo", "saldo końcowe", "saldo zamknięcia",
-    "solde final", "nouveau solde", "eindsaldo", "loppusaldo", "ultimo saldo", "udgående saldo", "saldo final",
+    "solde final", "nouveau solde", "eindsaldo", "nieuw saldo", "loppusaldo", "ultimo saldo", "udgående saldo", "saldo final",
 ]
 
 OPENING_KEYS = [norm(k) for k in _OPENING]

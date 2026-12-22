@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test:engine": "python3 tests/test_parser.py",
     "test:chain": "node --experimental-strip-types --test tests/chain.test.ts",
+    "test:camt": "node --experimental-strip-types --test tests/camt.test.ts && python3 tests/test_camt.py",
     "samples": "python3 samples/generate_sample.py"
   },
   "dependencies": {
